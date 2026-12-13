@@ -232,12 +232,12 @@ button, input, select {
 .stage-viewport {
   position: relative;
   width: 100%;
-  height: 196px;
-  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.11), transparent 72%);
+  height: 192px;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.11), transparent 72%);
 }
 
 @media (min-width: 960px) {
-  .stage-viewport { height: 410px; }
+  .stage-viewport { height: 400px; }
 }
 
 #cube-canvas {
@@ -251,56 +251,48 @@ button, input, select {
 
 .stage-hint-corner {
   position: absolute;
-  bottom: 6px;
-  right: 8px;
-  font-size: 10.5px;
-  background: rgba(15, 23, 42, 0.62);
-  color: #e2e8f0;
-  padding: 2px 7px;
+  bottom: 4px;
+  right: 6px;
+  font-size: 9.5px;
+  background: rgba(15, 23, 42, 0.52);
+  color: #cbd5e1;
+  padding: 2px 6px;
   border-radius: 999px;
   pointer-events: none;
 }
 
+/* Dedicated top move bar ABOVE 3D canvas — NEVER overlaps the 3D cube! */
 .stage-move-hud {
-  position: absolute;
-  top: 6px;
-  left: 8px;
-  right: 8px;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 8px;
-  background: rgba(15, 23, 42, 0.88);
-  color: #f8fafc;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  border-radius: 10px;
-  padding: 5px 9px;
-  opacity: 0;
-  transform: translateY(-5px);
-  pointer-events: none;
-  transition: all 0.18s ease;
+  background: var(--bg-elev);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding: 5px 10px;
 }
 .stage-move-hud.visible {
-  opacity: 1;
-  transform: translateY(0);
+  display: flex;
 }
 
 .hud-move-code {
-  min-width: 36px;
-  height: 28px;
+  min-width: 34px;
+  height: 26px;
   padding: 0 8px;
   border-radius: 7px;
-  background: #38bdf8;
+  background: var(--accent);
   color: #0b1120;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .hud-move-desc {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -1646,12 +1638,12 @@ button, input, select {
     <!-- Left / Top Compact Hero 3D Interactive Stage -->
     <section class="stage-column">
       <div class="stage-card">
+        <div id="stage-move-hud" class="stage-move-hud">
+          <div id="hud-move-code" class="hud-move-code">R</div>
+          <div id="hud-move-desc" class="hud-move-desc">Mặt Phải • 90° thuận KĐH</div>
+        </div>
         <div class="stage-viewport">
           <canvas id="cube-canvas"></canvas>
-          <div id="stage-move-hud" class="stage-move-hud">
-            <div id="hud-move-code" class="hud-move-code">R</div>
-            <div id="hud-move-desc" class="hud-move-desc">Mặt Phải • 90° thuận KĐH</div>
-          </div>
           <div id="stage-hint-corner" class="stage-hint-corner">Vuốt xoay 3D</div>
         </div>
         <div class="stage-toolbar">
