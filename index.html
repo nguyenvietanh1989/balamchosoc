@@ -478,33 +478,94 @@ button, input, select {
 .wizard-guide-banner {
   background: var(--accent-soft);
   border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 9px;
-  padding: 7px 10px;
+  border-radius: 10px;
+  padding: 7px 9px;
   margin-bottom: 9px;
+}
+
+.wizard-guide-banner.visual {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wiz-anim-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wiz-anim-icon svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.wiz-arrow-down { animation: arrowBounceDown 1.15s ease-in-out infinite; }
+.wiz-arrow-left { animation: arrowBounceLeft 1.15s ease-in-out infinite; }
+.wiz-arrow-up   { animation: arrowBounceUp 1.15s ease-in-out infinite; }
+
+@keyframes arrowBounceDown {
+  0%, 100% { transform: translateY(-3px); opacity: 0.7; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+@keyframes arrowBounceLeft {
+  0%, 100% { transform: translateX(3px); opacity: 0.7; }
+  50% { transform: translateX(-3px); opacity: 1; }
+}
+@keyframes arrowBounceUp {
+  0%, 100% { transform: translateY(3px); opacity: 0.7; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+.wizard-guide-body {
+  flex: 1;
+  min-width: 0;
 }
 
 .wizard-guide-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   font-size: 12.5px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .wizard-cell-progress {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   background: var(--bg-card);
   color: var(--accent);
   padding: 2px 7px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
-.wizard-turn-hint {
+.wizard-turn-short {
   font-size: 12px;
-  color: var(--text);
-  line-height: 1.38;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.btn-wiz-replay {
+  flex-shrink: 0;
+  border: 1px solid var(--accent);
+  background: var(--bg-card);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .wizard-grid-row {
@@ -853,15 +914,21 @@ button, input, select {
 .solve-cta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 7px;
+}
+.solve-cta-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 360px) {
+  .solve-cta-grid.three { grid-template-columns: 1fr; }
 }
 
 .btn-cta {
   min-height: 46px;
   border: none;
   border-radius: 11px;
-  padding: 9px 10px;
-  font-size: 13px;
+  padding: 8px 6px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -871,10 +938,15 @@ button, input, select {
   gap: 2px;
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
-.btn-cta small { font-size: 10px; font-weight: 600; opacity: 0.9; text-align: center; }
+.btn-cta small { font-size: 9.5px; font-weight: 600; opacity: 0.9; text-align: center; }
 .btn-cta:active { transform: scale(0.98); }
 .btn-cta:disabled { opacity: 0.42; cursor: not-allowed; }
 
+.btn-cta.simple {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(99, 102, 241, 0.34);
+}
 .btn-cta.fast {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: #ffffff;
@@ -953,6 +1025,109 @@ button, input, select {
   background: var(--amber);
   border-color: var(--amber);
   color: #0b1120;
+}
+
+/* Simple Visual Solve Card (Minimal Text, Big Turn Diagram + Next Strip) */
+.simple-visual-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 9px;
+}
+
+.simple-visual-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.simple-turn-svg {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.simple-turn-svg svg {
+  width: 58px;
+  height: 58px;
+  display: block;
+}
+
+.simple-move-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.simple-move-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.simple-move-code {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.simple-split-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--purple-soft);
+  color: var(--purple);
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+.simple-move-short {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.simple-next-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.simple-next-strip::-webkit-scrollbar { display: none; }
+
+.next-strip-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-right: 2px;
+}
+
+.solve-switches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mode-switch-bar.compact {
+  margin-bottom: 0;
+  padding: 3px;
+}
+.mode-switch-bar.compact .mode-pill {
+  padding: 6px 4px;
+  font-size: 11px;
 }
 
 /* Commentary Card */
@@ -1475,7 +1650,7 @@ button, input, select {
           <canvas id="cube-canvas"></canvas>
           <div id="stage-move-hud" class="stage-move-hud">
             <div id="hud-move-code" class="hud-move-code">R</div>
-            <div id="hud-move-desc" class="hud-move-desc">Xoay mặt Phải 90° theo chiều kim đồng hồ</div>
+            <div id="hud-move-desc" class="hud-move-desc">Mặt Phải • 90° thuận KĐH</div>
           </div>
           <div id="stage-hint-corner" class="stage-hint-corner">Vuốt xoay 3D</div>
         </div>
@@ -1493,11 +1668,11 @@ button, input, select {
     <section class="panel-card">
       <nav class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="input">🎨 Nhập màu</button>
-        <button type="button" class="nav-tab" data-tab="solve">▶ Giải &amp; Bình luận</button>
+        <button type="button" class="nav-tab" data-tab="solve">▶ Giải Rubik</button>
         <button type="button" class="nav-tab" data-tab="guide">📖 Ký hiệu</button>
       </nav>
 
-      <!-- TAB 1: COLOR INPUT (GUIDED WIZARD + FULL 2D NET) -->
+      <!-- TAB 1: COLOR INPUT (GUIDED WIZARD WITH TURN ANIMATION + FULL 2D NET) -->
       <div id="pane-input" class="tab-pane active">
         <div class="input-mode-row">
           <div class="input-submode-tabs">
@@ -1514,12 +1689,17 @@ button, input, select {
         <div id="wizard-section" class="wizard-section">
           <div id="wizard-face-pills" class="wizard-face-pills"></div>
 
-          <div class="wizard-guide-banner">
-            <div class="wizard-guide-head">
-              <strong id="wizard-face-title">Mặt 1/6: Mặt Trên (U)</strong>
-              <span id="wizard-cell-progress" class="wizard-cell-progress">Ô 1/9</span>
+          <!-- VISUAL ANIMATED CUBE-TURN GUIDE (REPLACES LONG TEXT!) -->
+          <div class="wizard-guide-banner visual">
+            <div id="wizard-anim-icon" class="wiz-anim-icon" aria-hidden="true"></div>
+            <div class="wizard-guide-body">
+              <div class="wizard-guide-head">
+                <strong id="wizard-face-title">Mặt 1/6 · Trên (U)</strong>
+                <span id="wizard-cell-progress" class="wizard-cell-progress">Ô 1/9</span>
+              </div>
+              <div id="wizard-turn-hint" class="wizard-turn-short">Nhập từ trên xuống</div>
             </div>
-            <div id="wizard-turn-hint" class="wizard-turn-hint"></div>
+            <button id="btn-wiz-replay" type="button" class="btn-wiz-replay" title="Xem lại hoạt ảnh xoay khối trên mô hình 3D">🔄 Xem xoay</button>
           </div>
 
           <div class="wizard-grid-row">
@@ -1529,10 +1709,6 @@ button, input, select {
             </div>
             <button id="btn-wiz-next" type="button" class="wiz-nav-btn" aria-label="Mặt tiếp theo">▶</button>
           </div>
-
-          <div class="wizard-helper-tip">
-            Chạm màu bên dưới để điền tự động vào ô đang sáng — hoặc chạm vào bất kỳ ô nào trên lưới để sửa.
-          </div>
         </div>
 
         <!-- FULL 2D UNFOLDED NET (ALTERNATIVE MODE) -->
@@ -1540,12 +1716,12 @@ button, input, select {
           <svg id="net-svg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
 
-        <!-- COLOR PALETTE (SHARED BY WIZARD, 2D NET & 3D TAP) -->
+        <!-- COLOR PALETTE -->
         <div id="palette-bar" class="palette-bar"></div>
 
         <!-- SECONDARY UTILITY ACTIONS -->
         <div class="action-strip compact">
-          <button id="btn-clear-all" type="button" class="btn-tool">🧹 Nhập mới (Xoá hết)</button>
+          <button id="btn-clear-all" type="button" class="btn-tool">🧹 Nhập mới</button>
           <button id="btn-reset" type="button" class="btn-tool">🔄 Đã giải</button>
           <button id="btn-undo-paint" type="button" class="btn-tool">↩ Hoàn tác</button>
           <button id="btn-bookmark" type="button" class="btn-tool">💾 Lưu</button>
@@ -1562,28 +1738,33 @@ button, input, select {
         <div id="valid-banner" class="valid-banner info"></div>
         <div id="diag-panel" class="diag-panel" style="display:none;"></div>
 
-        <div class="solve-cta-grid">
+        <!-- 3 CLEAR SOLVE ENTRY BUTTONS (SIMPLE VISUAL / FAST / CLASSIC) -->
+        <div class="solve-cta-grid three">
+          <button id="btn-solve-simple" type="button" class="btn-cta simple">
+            <span>👁️ Giải đơn giản</span>
+            <small>Ít chữ • Trực quan 3D</small>
+          </button>
           <button id="btn-solve-fast" type="button" class="btn-cta fast">
             <span>⚡ Giải nhanh nhất</span>
-            <small>Ít bước nhất (Kociemba / Tối ưu)</small>
+            <small>Ít bước nhất (Kociemba)</small>
           </button>
           <button id="btn-solve-classic" type="button" class="btn-cta classic">
-            <span>🎓 Hướng dẫn cổ điển</span>
-            <small>Từ mặt Trắng • Từng tầng có bình luận</small>
+            <span>🎓 Cổ điển chi tiết</span>
+            <small>Từ mặt Trắng • Bình luận</small>
           </button>
         </div>
       </div>
 
-      <!-- TAB 2: SOLVER & STEP-BY-STEP COMMENTARY (CONTROLS AT VERY TOP FOR ZERO-SCROLL MOBILE!) -->
+      <!-- TAB 2: SOLVER (SIMPLE VISUAL MODE & DETAILED COMMENTARY MODE) -->
       <div id="pane-solve" class="tab-pane">
         <div id="solve-empty" class="solve-empty">
           <p style="font-size:26px;margin:0 0 6px;">🧩</p>
           <p style="margin:0 0 6px;font-weight:700;color:var(--text);">Chưa có lời giải nào được tạo</p>
-          <p style="margin:0;font-size:12.5px;">Sang tab <strong>🎨 Nhập màu</strong>, nhập từng mặt (hoặc bấm <strong>Xáo trộn</strong>) rồi chọn <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong>.</p>
+          <p style="margin:0;font-size:12.5px;">Sang tab <strong>🎨 Nhập màu</strong>, nhập từng mặt (hoặc bấm <strong>Xáo trộn</strong>) rồi chọn chế độ giải.</p>
         </div>
 
         <div id="solve-content" style="display:none;">
-          <!-- TOP COMPACT BAR: STEP COUNTER + MODE SWITCH -->
+          <!-- TOP COMPACT BAR: STEP COUNTER -->
           <div class="solve-top-compact">
             <div class="progress-wrap compact">
               <div class="progress-meta">
@@ -1603,7 +1784,22 @@ button, input, select {
             <button id="btn-last" type="button" class="ctrl-btn" title="Tới cuối">⏭</button>
           </div>
 
-          <!-- COMPACT COMMENTARY CARD -->
+          <!-- SIMPLE VISUAL CARD (SHOWN WHEN SIMPLE MODE IS ON — MINIMAL TEXT, BIG VISUALS!) -->
+          <div id="simple-visual-card" class="simple-visual-card" style="display:none;">
+            <div class="simple-visual-main">
+              <div id="simple-turn-svg" class="simple-turn-svg" aria-hidden="true"></div>
+              <div class="simple-move-info">
+                <div class="simple-move-top">
+                  <span id="simple-move-code" class="simple-move-code">R</span>
+                  <span id="simple-split-pill" class="simple-split-pill" style="display:none;">nhịp 1/2</span>
+                </div>
+                <div id="simple-move-short" class="simple-move-short">Mặt Phải · Thuận KĐH</div>
+              </div>
+            </div>
+            <div id="simple-next-strip" class="simple-next-strip"></div>
+          </div>
+
+          <!-- DETAILED COMMENTARY CARD (SHOWN WHEN DETAILED MODE IS ON) -->
           <article id="comment-card" class="comment-card">
             <div class="comment-head-row">
               <div id="comment-stage-badge" class="comment-stage-badge"></div>
@@ -1615,32 +1811,45 @@ button, input, select {
             <div id="comment-move-chips" class="move-chips"></div>
           </article>
 
-          <!-- MODE SWITCH & SPEED CONTROLS BELOW COMMENTARY -->
-          <div class="mode-switch-bar">
-            <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Nhanh nhất</button>
-            <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Cổ điển (Mặt Trắng)</button>
+          <!-- DISPLAY VIEW SWITCH (SIMPLE VISUAL vs DETAILED COMMENTARY) + ALGORITHM SWITCH -->
+          <div class="solve-switches-grid">
+            <div class="mode-switch-bar compact">
+              <button id="btn-view-simple" type="button" class="mode-pill">👁️ Đơn giản</button>
+              <button id="btn-view-detail" type="button" class="mode-pill">📖 Chi tiết</button>
+            </div>
+            <div class="mode-switch-bar compact">
+              <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Nhanh nhất</button>
+              <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Cổ điển</button>
+            </div>
           </div>
 
+          <!-- SPEED & 180-SPLIT SETTINGS -->
           <div class="speed-row">
             <div class="speed-group">
               <span>Tốc độ:</span>
-              <input id="speed-range" type="range" min="140" max="750" step="30" value="360" />
-              <strong id="speed-label">Vừa phải</strong>
+              <input id="speed-range" type="range" min="280" max="1100" step="40" value="620" />
+              <strong id="speed-label">Chậm vừa</strong>
             </div>
             <label class="tilt-toggle">
+              <input id="chk-split-180" type="checkbox" checked />
+              <span>Tách 180° → 2×90°</span>
+            </label>
+            <label class="tilt-toggle">
               <input id="chk-auto-tilt" type="checkbox" checked />
-              <span>Tự xoay góc nhìn</span>
+              <span>Tự xoay góc</span>
             </label>
           </div>
 
-          <!-- Embedded Notation Guide directly inside Classic Mode -->
-          <details id="inline-notation-box" class="inline-notation-box">
-            <summary>📖 Định nghĩa ký hiệu xoay (Bấm để mở &amp; xem xoay thử 3D)</summary>
-            <div id="inline-notation-grid" class="inline-notation-grid"></div>
-          </details>
+          <!-- DETAILED EXTRAS (HIDDEN IN SIMPLE MODE!) -->
+          <div id="detailed-extras">
+            <details id="inline-notation-box" class="inline-notation-box">
+              <summary>📖 Định nghĩa ký hiệu xoay (Bấm để mở &amp; xem xoay thử 3D)</summary>
+              <div id="inline-notation-grid" class="inline-notation-grid"></div>
+            </details>
 
-          <h2 class="section-label">Danh sách toàn bộ các giai đoạn</h2>
-          <div id="stages-list"></div>
+            <h2 class="section-label">Danh sách toàn bộ các giai đoạn</h2>
+            <div id="stages-list"></div>
+          </div>
         </div>
       </div>
 
@@ -1883,8 +2092,21 @@ const OfflineStorage = {
   },
 };
 
+// Expand 180-degree moves (e.g. U2, Rw2, 2R2) into two 90-degree moves for easier visual tracking
+function expandHalfTurnMove(mv) {
+  if (mv && mv.endsWith('2')) {
+    const base = mv.slice(0, -1);
+    return [
+      { move: base, originMove: mv, splitPart: 1, splitTotal: 2 },
+      { move: base, originMove: mv, splitPart: 2, splitTotal: 2 },
+    ];
+  }
+  return [{ move: mv, originMove: mv, splitPart: 0, splitTotal: 1 }];
+}
+
 // Flatten stages into a linear sequence of steps with rich metadata for the player UI
-function buildTimeline(puzzle, initialState, stages) {
+function buildTimeline(puzzle, initialState, stages, options = {}) {
+  const split180 = options.split180 !== false; // Default ON: split 180° turns into two 90° steps!
   const timeline = [];
   let cur = puzzle.cloneState(initialState);
   let globalMoveIdx = 0;
@@ -1893,13 +2115,16 @@ function buildTimeline(puzzle, initialState, stages) {
   timeline.push({
     stepIndex: 0,
     move: null,
+    originMove: null,
+    splitPart: 0,
+    splitTotal: 1,
     stageIndex: 0,
     stageTitle: stages[0]?.title || 'Bắt đầu',
     stageSummary: stages[0]?.summary || '',
     subStepIndex: 0,
     subStepTitle: 'Trạng thái ban đầu',
     formulaName: '',
-    comment: 'Đặt mặt Trắng lên trên cùng (U) và mặt Xanh lá hướng về phía bạn (F). Bấm "Tiếp" hoặc "Phát" để bắt đầu từng bước.',
+    comment: 'Đặt mặt Trắng lên trên cùng (U) và mặt Xanh lá hướng về phía bạn (F). Bấm "Tiếp" hoặc "Tự chạy" để bắt đầu.',
     tip: '',
     highlightStickers: stages[0]?.steps?.[0]?.highlightStickers || [],
     preferredView: stages[0]?.steps?.[0]?.preferredView || null,
@@ -1911,14 +2136,24 @@ function buildTimeline(puzzle, initialState, stages) {
 
   stages.forEach((stage, stageIdx) => {
     stage.steps.forEach((sub, subIdx) => {
-      const moves = sub.moves || [];
-      moves.forEach((mv, mIdx) => {
+      const rawMoves = sub.moves || [];
+      const expanded = [];
+      for (const mv of rawMoves) {
+        if (split180) expanded.push(...expandHalfTurnMove(mv));
+        else expanded.push({ move: mv, originMove: mv, splitPart: 0, splitTotal: 1 });
+      }
+      const flatMoves = expanded.map(e => e.move);
+
+      expanded.forEach((entry, mIdx) => {
         const before = puzzle.cloneState(cur);
-        cur = puzzle.applyMove(cur, mv);
+        cur = puzzle.applyMove(cur, entry.move);
         globalMoveIdx++;
         timeline.push({
           stepIndex: globalMoveIdx,
-          move: mv,
+          move: entry.move,
+          originMove: entry.originMove,
+          splitPart: entry.splitPart,
+          splitTotal: entry.splitTotal,
           stageIndex: stageIdx,
           stageTitle: stage.title,
           stageSummary: stage.summary || '',
@@ -1931,7 +2166,7 @@ function buildTimeline(puzzle, initialState, stages) {
           preferredView: sub.preferredView || null,
           stateBefore: before,
           stateAfter: puzzle.cloneState(cur),
-          subStepMoves: moves,
+          subStepMoves: flatMoves,
           moveInSubStep: mIdx,
         });
       });
@@ -1941,7 +2176,7 @@ function buildTimeline(puzzle, initialState, stages) {
   return { timeline, finalState: cur, totalMoves: globalMoveIdx };
 }
 
-return { CUBE_COLORS, PYRA_COLORS, FACE_NAMES_VI, invertStandardMove, parseMoveBase, simplifyCubeMoves, simplifyTriMoves, permParity, OfflineStorage, buildTimeline };
+return { CUBE_COLORS, PYRA_COLORS, FACE_NAMES_VI, invertStandardMove, parseMoveBase, simplifyCubeMoves, simplifyTriMoves, permParity, OfflineStorage, expandHalfTurnMove, buildTimeline };
 })();
 
 
@@ -7732,6 +7967,7 @@ class CubeRenderer3D {
     // Active move animation
     this.anim = null; // { move, axis, inLayer, angle, startTime, duration, onComplete }
     this.previewMove = null; // Static arrow preview for current/next move
+    this.guideTurn = null; // { dir: 'down'|'left'|'up', startTime, duration } — animated whole-cube turn cue!
 
     // Last rendered visible sticker polygons (front-to-back) for 3D tap hit-testing
     this.hitPolys = [];
@@ -7788,7 +8024,27 @@ class CubeRenderer3D {
     }
   }
 
-  animateMove(moveStr, durationMs = 340, onComplete = null) {
+  playGuideTurn(dir, fromView, toView, durationMs = 1350) {
+    if (fromView) {
+      this.rx = fromView.rx;
+      this.ry = fromView.ry;
+    }
+    if (toView) {
+      this.targetRx = toView.rx;
+      this.targetRy = toView.ry;
+    }
+    if (dir && dir !== 'none') {
+      this.guideTurn = { dir, startTime: performance.now(), duration: durationMs };
+    } else {
+      this.guideTurn = null;
+    }
+  }
+
+  clearGuideTurn() {
+    this.guideTurn = null;
+  }
+
+  animateMove(moveStr, durationMs = 600, onComplete = null) {
     if (!this.puzzle || !moveStr) {
       if (onComplete) onComplete();
       return;
@@ -7798,13 +8054,14 @@ class CubeRenderer3D {
       if (onComplete) onComplete();
       return;
     }
+    const isDouble = Math.abs(spec.angle) > Math.PI * 0.85;
     this.anim = {
       move: moveStr,
       axis: spec.axis,
       inLayer: spec.inLayer,
       angle: spec.angle,
       startTime: performance.now(),
-      duration: Math.max(80, durationMs),
+      duration: Math.max(120, Math.round(durationMs * (isDouble ? 1.45 : 1))),
       onComplete,
     };
   }
@@ -7896,14 +8153,21 @@ class CubeRenderer3D {
 
   _update(now) {
     if (this.targetRx !== null && this.targetRy !== null) {
-      this.rx += (this.targetRx - this.rx) * 0.12;
-      this.ry += (this.targetRy - this.ry) * 0.12;
-      if (Math.abs(this.targetRx - this.rx) < 0.25 && Math.abs(this.targetRy - this.ry) < 0.25) {
+      // Shortest angular path for yaw `ry` so 180 -> -90 never spins the long way!
+      let dRy = ((this.targetRy - this.ry + 540) % 360) - 180;
+      const dRx = this.targetRx - this.rx;
+      this.rx += dRx * 0.085;
+      this.ry += dRy * 0.085;
+      if (Math.abs(dRx) < 0.25 && Math.abs(dRy) < 0.25) {
         this.rx = this.targetRx;
         this.ry = this.targetRy;
         this.targetRx = null;
         this.targetRy = null;
       }
+    }
+
+    if (this.guideTurn && now - this.guideTurn.startTime >= this.guideTurn.duration) {
+      this.guideTurn = null;
     }
 
     if (this.anim) {
@@ -8102,6 +8366,85 @@ class CubeRenderer3D {
       this._drawFaceBadges(ctx, w, h, scale);
     }
 
+    // Draw animated whole-cube rotation guide arrow when transitioning faces in Wizard!
+    if (this.guideTurn) {
+      this._drawGuideTurnOverlay(ctx, w, h, now);
+    }
+
+    ctx.restore();
+  }
+
+  _drawGuideTurnOverlay(ctx, w, h, now) {
+    const { dir, startTime, duration } = this.guideTurn;
+    const t = Math.min(1, (now - startTime) / duration);
+    // Smooth fade-in then fade-out
+    const alpha = t < 0.15 ? t / 0.15 : t > 0.78 ? (1 - t) / 0.22 : 1;
+    // Animated sweep phase along arrow
+    const slide = Math.sin(t * Math.PI * 2.5) * 8;
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const r = Math.min(w, h) * 0.34;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, alpha * 0.94);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    let x0, y0, cpx, cpy, x1, y1;
+    if (dir === 'left') {
+      // Curved horizontal arrow sweeping right -> left across cube
+      x0 = cx + r * 0.95 + slide;
+      y0 = cy - r * 0.08;
+      cpx = cx + slide;
+      cpy = cy + r * 0.28;
+      x1 = cx - r * 0.95 + slide;
+      y1 = cy - r * 0.08;
+    } else if (dir === 'down') {
+      // Curved vertical arrow sweeping top -> bottom
+      x0 = cx + r * 0.08;
+      y0 = cy - r * 0.85 + slide;
+      cpx = cx + r * 0.35;
+      cpy = cy + slide;
+      x1 = cx + r * 0.08;
+      y1 = cy + r * 0.85 + slide;
+    } else {
+      // 'up': Curved vertical arrow sweeping bottom -> top
+      x0 = cx + r * 0.08;
+      y0 = cy + r * 0.85 - slide;
+      cpx = cx + r * 0.35;
+      cpy = cy - slide;
+      x1 = cx + r * 0.08;
+      y1 = cy - r * 0.85 - slide;
+    }
+
+    // Dark outline for contrast
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo(cpx, cpy, x1, y1);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.75)';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    // Glowing cyan/amber guide arc
+    ctx.strokeStyle = '#38BDF8';
+    ctx.lineWidth = 5;
+    ctx.shadowColor = '#38BDF8';
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+
+    // Tangent direction at end of quadratic bezier (x1 - cpx, y1 - cpy)
+    const ang = Math.atan2(y1 - cpy, x1 - cpx);
+    const hl = 15;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - hl * Math.cos(ang - 0.52), y1 - hl * Math.sin(ang - 0.52));
+    ctx.lineTo(x1 - hl * Math.cos(ang + 0.52), y1 - hl * Math.sin(ang + 0.52));
+    ctx.closePath();
+    ctx.fillStyle = '#38BDF8';
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -8662,62 +9005,176 @@ const STORAGE_KEY_PREFS = 'rubik_offline_prefs_v1';
 const STORAGE_KEY_STATES = 'rubik_offline_states_v1';
 const STORAGE_KEY_SAVED = 'rubik_offline_bookmarks_v1';
 
-// Natural physical cube-turning order for Guided Face-by-Face Input
+// Natural physical cube-turning order for Guided Face-by-Face Input (visual turnDir + ultra-short label)
 const CUBE_WIZARD_ORDER = [
   {
-    faceIdx: 0, code: 'U', short: '1·Trên', title: 'Mặt 1/6: Mặt Trên (U)',
-    turnHint: 'Cầm khối Rubik tự do (bất kỳ mặt nào ở trên). Nhìn thẳng vào MẶT TRÊN và chạm màu lần lượt từ trái qua phải, trên xuống dưới.',
+    faceIdx: 0, code: 'U', short: '1·Trên', title: 'Mặt 1/6 · Trên (U)',
+    turnDir: 'none', turnShort: 'Nhìn thẳng mặt Trên',
     view: { rx: 68, ry: 0 },
   },
   {
-    faceIdx: 2, code: 'F', short: '2·Trước', title: 'Mặt 2/6: Mặt Trước (F)',
-    turnHint: '⬇️ Xoay khối về phía trước 90° (để mặt vừa nhập nằm ở cạnh TRÊN) và nhập MẶT TRƯỚC đang hướng về bạn.',
+    faceIdx: 2, code: 'F', short: '2·Trước', title: 'Mặt 2/6 · Trước (F)',
+    turnDir: 'down', turnShort: '⬇️ Xoay xuống 90°',
     view: { rx: 8, ry: 0 },
   },
   {
-    faceIdx: 1, code: 'R', short: '3·Phải', title: 'Mặt 3/6: Mặt Phải (R)',
-    turnHint: '⬅️ Xoay ngang cả khối sang TRÁI 90° (giữ nguyên cạnh trên) để nhìn thẳng vào MẶT PHẢI.',
+    faceIdx: 1, code: 'R', short: '3·Phải', title: 'Mặt 3/6 · Phải (R)',
+    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
     view: { rx: 8, ry: -90 },
   },
   {
-    faceIdx: 5, code: 'B', short: '4·Sau', title: 'Mặt 4/6: Mặt Sau (B)',
-    turnHint: '⬅️ Tiếp tục xoay ngang cả khối sang TRÁI 90° để nhìn thẳng vào MẶT SAU.',
+    faceIdx: 5, code: 'B', short: '4·Sau', title: 'Mặt 4/6 · Sau (B)',
+    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
     view: { rx: 8, ry: 180 },
   },
   {
-    faceIdx: 4, code: 'L', short: '5·Trái', title: 'Mặt 5/6: Mặt Trái (L)',
-    turnHint: '⬅️ Tiếp tục xoay ngang cả khối sang TRÁI 90° để nhìn thẳng vào MẶT TRÁI.',
+    faceIdx: 4, code: 'L', short: '5·Trái', title: 'Mặt 5/6 · Trái (L)',
+    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
     view: { rx: 8, ry: 90 },
   },
   {
-    faceIdx: 3, code: 'D', short: '6·Dưới', title: 'Mặt 6/6: Mặt Dưới (D)',
-    turnHint: '⬅️ Xoay sang TRÁI 90° về lại Mặt Trước, sau đó ⬆️ ngửa đáy lên 90° để nhập MẶT DƯỚI cuối cùng!',
+    faceIdx: 3, code: 'D', short: '6·Dưới', title: 'Mặt 6/6 · Dưới (D)',
+    turnDir: 'up', turnShort: '⬅️ Về Trước → ⬆️ Ngửa đáy',
     view: { rx: -68, ry: 0 },
   },
 ];
 
 const PYRA_WIZARD_ORDER = [
   {
-    faceIdx: 0, code: 'F', short: '1·Trước', title: 'Mặt 1/4: Mặt Trước (F)',
-    turnHint: 'Cầm đỉnh U hướng lên trên, nhìn thẳng vào MẶT TRƯỚC và nhập lần lượt 9 tam giác từ đỉnh xuống đáy.',
+    faceIdx: 0, code: 'F', short: '1·Trước', title: 'Mặt 1/4 · Trước (F)',
+    turnDir: 'none', turnShort: 'Đỉnh U lên trên',
     view: { rx: 14, ry: 0 },
   },
   {
-    faceIdx: 2, code: 'R', short: '2·Phải', title: 'Mặt 2/4: Mặt Phải (R)',
-    turnHint: '⬅️ Xoay ngang khối sang TRÁI 120° (giữ đỉnh U ở trên) để nhìn thẳng vào MẶT PHẢI.',
+    faceIdx: 2, code: 'R', short: '2·Phải', title: 'Mặt 2/4 · Phải (R)',
+    turnDir: 'left', turnShort: '⬅️ Xoay trái 120°',
     view: { rx: 14, ry: -120 },
   },
   {
-    faceIdx: 1, code: 'L', short: '3·Trái', title: 'Mặt 3/4: Mặt Trái (L)',
-    turnHint: '⬅️ Tiếp tục xoay ngang khối sang TRÁI 120° để nhìn thẳng vào MẶT TRÁI.',
+    faceIdx: 1, code: 'L', short: '3·Trái', title: 'Mặt 3/4 · Trái (L)',
+    turnDir: 'left', turnShort: '⬅️ Xoay trái 120°',
     view: { rx: 14, ry: 120 },
   },
   {
-    faceIdx: 3, code: 'D', short: '4·Đáy', title: 'Mặt 4/4: Mặt Đáy (D)',
-    turnHint: '⬅️ Xoay sang TRÁI 120° về lại Mặt Trước rồi ⬆️ ngửa đáy lên để nhập MẶT ĐÁY cuối cùng!',
+    faceIdx: 3, code: 'D', short: '4·Đáy', title: 'Mặt 4/4 · Đáy (D)',
+    turnDir: 'up', turnShort: '⬆️ Ngửa mặt đáy lên',
     view: { rx: -72, ry: 0 },
   },
 ];
+
+// Animated mini-SVG showing how to physically turn the cube to the next face
+function renderWizardAnimSvg(dir) {
+  const cubeBase = `<rect x="11" y="11" width="20" height="20" rx="4" fill="rgba(56,189,248,0.16)" stroke="#94a3b8" stroke-width="1.6"/>`;
+  if (dir === 'down') {
+    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-down"><path d="M21 6 V31 M14 24 L21 32 L28 24" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  }
+  if (dir === 'left') {
+    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-left"><path d="M35 21 H10 M17 14 L9 21 L17 28" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  }
+  if (dir === 'up') {
+    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-up"><path d="M21 36 V11 M14 18 L21 10 L28 18" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  }
+  return `<svg viewBox="0 0 42 42">${cubeBase}<circle cx="21" cy="21" r="4.5" fill="#38bdf8"/></svg>`;
+}
+
+// Short 3-word visual cue for Simple Mode
+function shortMoveCue(puzzleId, mv) {
+  if (!mv) return 'Sẵn sàng • Bấm Tiếp ▶';
+  const isPrime = mv.endsWith("'");
+  const isDouble = mv.endsWith('2');
+  const base = isPrime || isDouble ? mv.slice(0, -1) : mv;
+
+  if (puzzleId === 'pyraminx') {
+    const isTip = base === base.toLowerCase();
+    const n = { U: 'Đỉnh Trên', L: 'Đỉnh Trái', R: 'Đỉnh Phải', B: 'Đỉnh Sau' }[base.toUpperCase()] || base;
+    return `${isTip ? 'Chóp ' : ''}${n} · ${isPrime ? 'Ngược KĐH' : 'Thuận KĐH'}`;
+  }
+  if (puzzleId === 'skewb') {
+    const n = { R: 'Góc Phải', L: 'Góc Trái', U: 'Góc Trên', B: 'Góc Sau' }[base] || base;
+    return `${n} · ${isPrime ? 'Ngược KĐH' : 'Thuận KĐH'}`;
+  }
+
+  const map = {
+    R: isDouble ? 'Phải · 180°' : isPrime ? 'Phải · Kéo xuống ↓' : 'Phải · Đẩy lên ↑',
+    L: isDouble ? 'Trái · 180°' : isPrime ? 'Trái · Đẩy lên ↑' : 'Trái · Kéo xuống ↓',
+    U: isDouble ? 'Trên · 180°' : isPrime ? 'Trên · Sang phải →' : 'Trên · Sang trái ←',
+    D: isDouble ? 'Dưới · 180°' : isPrime ? 'Dưới · Sang trái ←' : 'Dưới · Sang phải →',
+    F: isDouble ? 'Trước · 180°' : isPrime ? 'Trước · Ngược KĐH ↺' : 'Trước · Thuận KĐH ↻',
+    B: isDouble ? 'Sau · 180°' : isPrime ? 'Sau · Ngược KĐH ↺' : 'Sau · Thuận KĐH ↻',
+  };
+  if (base.startsWith('2')) return `Lớp giữa ${map[base[1]] || mv}`;
+  if (base.endsWith('w')) return `2 lớp ${map[base[0]] || mv}`;
+  return map[base] || mv;
+}
+
+// Visual SVG diagram showing WHICH layer turns & WHICH direction (intuitive even without knowing letters!)
+function renderMoveDiagramSvg(puzzleId, mv) {
+  if (!mv) {
+    return `<svg viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="8" fill="rgba(34,197,94,0.16)" stroke="#22c55e" stroke-width="2.5"/><path d="M22 30 L28 36 L40 23" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  const isPrime = mv.endsWith("'");
+  const base = isPrime || mv.endsWith('2') ? mv.slice(0, -1) : mv;
+
+  if (puzzleId === 'pyraminx') {
+    const dirArc = isPrime
+      ? `<path d="M40 26 A12 12 0 1 0 22 36" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><path d="M21 30 L21 37 L28 36" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>`
+      : `<path d="M20 26 A12 12 0 1 1 38 36" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><path d="M39 30 L39 37 L32 36" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 60 60"><polygon points="30,8 8,50 52,50" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>${dirArc}</svg>`;
+  }
+
+  // Standard 3x3 schematic grid highlighting the active slice + directional arrow
+  const face = base.startsWith('2') ? base[1] : base[0];
+  const isWide = base.endsWith('w');
+  const isInner = base.startsWith('2');
+
+  let highlight = '';
+  let arrow = '';
+
+  if (face === 'R') {
+    const x = isWide ? 24 : isInner ? 24 : 36;
+    const w = isWide ? 24 : 12;
+    highlight = `<rect x="${x}" y="12" width="${w}" height="36" rx="3" fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="1.6"/>`;
+    arrow = isPrime
+      ? `<path d="M${x + w / 2} 17 V43 M${x + w / 2 - 5} 37 L${x + w / 2} 44 L${x + w / 2 + 5} 37" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M${x + w / 2} 43 V17 M${x + w / 2 - 5} 23 L${x + w / 2} 16 L${x + w / 2 + 5} 23" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (face === 'L') {
+    const x = isInner ? 24 : 12;
+    const w = isWide ? 24 : 12;
+    highlight = `<rect x="${x}" y="12" width="${w}" height="36" rx="3" fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="1.6"/>`;
+    arrow = isPrime
+      ? `<path d="M${x + w / 2} 43 V17 M${x + w / 2 - 5} 23 L${x + w / 2} 16 L${x + w / 2 + 5} 23" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M${x + w / 2} 17 V43 M${x + w / 2 - 5} 37 L${x + w / 2} 44 L${x + w / 2 + 5} 37" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (face === 'U') {
+    const y = isInner ? 24 : 12;
+    const h = isWide ? 24 : 12;
+    highlight = `<rect x="12" y="${y}" width="36" height="${h}" rx="3" fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="1.6"/>`;
+    arrow = isPrime
+      ? `<path d="M17 ${y + h / 2} H43 M37 ${y + h / 2 - 5} L44 ${y + h / 2} L37 ${y + h / 2 + 5}" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M43 ${y + h / 2} H17 M23 ${y + h / 2 - 5} L16 ${y + h / 2} L23 ${y + h / 2 + 5}" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (face === 'D') {
+    const y = isWide ? 24 : isInner ? 24 : 36;
+    const h = isWide ? 24 : 12;
+    highlight = `<rect x="12" y="${y}" width="36" height="${h}" rx="3" fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="1.6"/>`;
+    arrow = isPrime
+      ? `<path d="M43 ${y + h / 2} H17 M23 ${y + h / 2 - 5} L16 ${y + h / 2} L23 ${y + h / 2 + 5}" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M17 ${y + h / 2} H43 M37 ${y + h / 2 - 5} L44 ${y + h / 2} L37 ${y + h / 2 + 5}" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else {
+    // F or B: whole face circular arrow (dashed border for Back!)
+    const dash = face === 'B' ? 'stroke-dasharray="4 3"' : '';
+    highlight = `<rect x="12" y="12" width="36" height="36" rx="5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.8" ${dash}/>`;
+    const cw = face === 'F' ? !isPrime : isPrime;
+    arrow = cw
+      ? `<path d="M21 23 A11 11 0 1 1 22 38" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/><path d="M26 37 L20 39 L21 33" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>`
+      : `<path d="M39 23 A11 11 0 1 0 38 38" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/><path d="M34 37 L40 39 L39 33" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>`;
+  }
+
+  return `<svg viewBox="0 0 60 60">
+    <rect x="12" y="12" width="36" height="36" rx="4" fill="rgba(148,163,184,0.1)" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M24 12 V48 M36 12 V48 M12 24 H48 M12 36 H48" stroke="#475569" stroke-width="1"/>
+    ${highlight}
+    ${arrow}
+  </svg>`;
+}
 
 function describeMoveVi(puzzleId, mv) {
   if (!mv) return '';
@@ -8758,9 +9215,15 @@ function describeMoveVi(puzzleId, mv) {
 
 function initApp() {
   const prefs = Object.assign(
-    { puzzleId: '3x3', theme: 'dark', speedMs: 360, autoTilt: true, showLabels: true, lock3D: false, inputSubMode: 'wizard' },
+    { puzzleId: '3x3', theme: 'dark', speedMs: 620, autoTilt: true, showLabels: true, lock3D: false, inputSubMode: 'wizard', simpleMode: false, split180: true },
     OfflineStorage.get(STORAGE_KEY_PREFS, {})
   );
+  // One-time migration from older fast default (360ms) to calmer 620ms default
+  if (!prefs.speedMigratedV5) {
+    if (prefs.speedMs <= 400) prefs.speedMs = 620;
+    prefs.speedMigratedV5 = true;
+    OfflineStorage.set(STORAGE_KEY_PREFS, prefs);
+  }
   const savedStatesByPuzzle = OfflineStorage.get(STORAGE_KEY_STATES, {}) || {};
   let bookmarks = OfflineStorage.get(STORAGE_KEY_SAVED, []) || [];
 
@@ -8815,9 +9278,11 @@ function initApp() {
     wizardSection: $('wizard-section'),
     netSection: $('net-section'),
     wizardFacePills: $('wizard-face-pills'),
+    wizardAnimIcon: $('wizard-anim-icon'),
     wizardFaceTitle: $('wizard-face-title'),
     wizardCellProgress: $('wizard-cell-progress'),
     wizardTurnHint: $('wizard-turn-hint'),
+    btnWizReplay: $('btn-wiz-replay'),
     wizardFaceSvg: $('wizard-face-svg'),
     btnWizPrev: $('btn-wiz-prev'),
     btnWizNext: $('btn-wiz-next'),
@@ -8834,12 +9299,15 @@ function initApp() {
     btnBookmark: $('btn-bookmark'),
     customMoveInput: $('custom-move-input'),
     btnApplyCustomMoves: $('btn-apply-custom-moves'),
+    btnSolveSimple: $('btn-solve-simple'),
     btnSolveFast: $('btn-solve-fast'),
     btnSolveClassic: $('btn-solve-classic'),
 
     // Solve pane
     solveEmpty: $('solve-empty'),
     solveContent: $('solve-content'),
+    btnViewSimple: $('btn-view-simple'),
+    btnViewDetail: $('btn-view-detail'),
     btnModeFast: $('btn-mode-fast'),
     btnModeClassic: $('btn-mode-classic'),
     solveSummaryStat: $('solve-summary-stat'),
@@ -8852,7 +9320,16 @@ function initApp() {
     btnLast: $('btn-last'),
     speedRange: $('speed-range'),
     speedLabel: $('speed-label'),
+    chkSplit180: $('chk-split-180'),
     chkAutoTilt: $('chk-auto-tilt'),
+
+    simpleVisualCard: $('simple-visual-card'),
+    simpleTurnSvg: $('simple-turn-svg'),
+    simpleMoveCode: $('simple-move-code'),
+    simpleSplitPill: $('simple-split-pill'),
+    simpleMoveShort: $('simple-move-short'),
+    simpleNextStrip: $('simple-next-strip'),
+    detailedExtras: $('detailed-extras'),
 
     commentCard: $('comment-card'),
     commentStageBadge: $('comment-stage-badge'),
@@ -8891,6 +9368,7 @@ function initApp() {
   dom.storageBadge.textContent = 'Offline · Cache';
   dom.storageBadge.title = `Lưu dữ liệu cục bộ bằng ${OfflineStorage.mode()}`;
   dom.speedRange.value = String(prefs.speedMs);
+  dom.chkSplit180.checked = prefs.split180 !== false;
   dom.chkAutoTilt.checked = !!prefs.autoTilt;
   updateSpeedLabel();
 
@@ -9082,11 +9560,13 @@ function initApp() {
     renderer.setHighlights([globalIdx]);
   }
 
-  function selectWizardStep(idx, autoFindFirstEmpty = false) {
+  function selectWizardStep(idx, autoFindFirstEmpty = false, playTurnAnim = true) {
     const order = getWizardOrder();
     clearTimeout(wizardAutoTimer);
+    const prevIdx = wizardStepIdx;
     wizardStepIdx = Math.max(0, Math.min(order.length - 1, idx));
     const step = order[wizardStepIdx];
+    const prevStep = order[prevIdx];
     const perFace = puzzle.faces[step.faceIdx].count;
     if (autoFindFirstEmpty) {
       let firstEmpty = 0;
@@ -9098,11 +9578,31 @@ function initApp() {
       wizardCellIdx = 0;
     }
     renderWizard();
-    focusWizardFaceOn3D();
+    if (playTurnAnim && step.turnDir !== 'none' && activeTab === 'input' && inputSubMode === 'wizard') {
+      const fromV = prevStep && prevIdx !== wizardStepIdx ? prevStep.view : order[Math.max(0, wizardStepIdx - 1)].view;
+      renderer.playGuideTurn(step.turnDir, fromV, step.view, 1400);
+      highlightActiveWizardFace3D();
+    } else {
+      renderer.clearGuideTurn();
+      focusWizardFaceOn3D();
+    }
   }
 
-  dom.btnWizPrev.addEventListener('click', () => selectWizardStep(wizardStepIdx - 1, false));
-  dom.btnWizNext.addEventListener('click', () => selectWizardStep(wizardStepIdx + 1, true));
+  dom.btnWizPrev.addEventListener('click', () => selectWizardStep(wizardStepIdx - 1, false, false));
+  dom.btnWizNext.addEventListener('click', () => selectWizardStep(wizardStepIdx + 1, true, true));
+  dom.btnWizReplay.addEventListener('click', () => {
+    const order = getWizardOrder();
+    const step = order[wizardStepIdx];
+    const prevStep = order[Math.max(0, wizardStepIdx - 1)];
+    if (!step) return;
+    if (step.turnDir === 'none') {
+      renderer.setView(step.view.rx, step.view.ry, true);
+      showToast('Nhìn thẳng vào Mặt 1 (Mặt Trên)');
+    } else {
+      renderer.playGuideTurn(step.turnDir, prevStep.view, step.view, 1500);
+      showToast(step.turnShort);
+    }
+  });
 
   // ---------- RENDER GUIDED SINGLE-FACE WIZARD ----------
   function renderWizard() {
@@ -9129,10 +9629,12 @@ function initApp() {
       btn.addEventListener('click', () => selectWizardStep(Number(btn.dataset.widx), true));
     });
 
-    // 2. Banner text & nav buttons
+    // 2. Animated visual turn icon + short label & nav buttons
+    dom.wizardAnimIcon.innerHTML = renderWizardAnimSvg(step.turnDir);
     dom.wizardFaceTitle.textContent = step.title;
     dom.wizardCellProgress.textContent = `Ô ${wizardCellIdx + 1}/${perFace}`;
-    dom.wizardTurnHint.textContent = step.turnHint;
+    dom.wizardTurnHint.textContent = step.turnShort;
+    dom.btnWizReplay.style.display = step.turnDir === 'none' ? 'none' : 'inline-block';
     dom.btnWizPrev.disabled = wizardStepIdx === 0;
     dom.btnWizNext.disabled = wizardStepIdx === order.length - 1;
 
@@ -9494,6 +9996,7 @@ function initApp() {
         dom.validBanner.className = 'valid-banner ok';
         dom.validBanner.innerHTML = '✅ <strong>Trạng thái hợp lệ 100%!</strong> Bấm <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong> bên dưới.';
       }
+      dom.btnSolveSimple.disabled = false;
       dom.btnSolveFast.disabled = false;
       dom.btnSolveClassic.disabled = false;
       if (activeTab === 'input' && inputSubMode === 'wizard') highlightActiveWizardFace3D();
@@ -9525,6 +10028,7 @@ function initApp() {
       if (activeTab === 'input' && diagExpanded && lastDiag.highlightStickers.length > 0) {
         renderer.setHighlights(lastDiag.highlightStickers, 'error');
       }
+      dom.btnSolveSimple.disabled = true;
       dom.btnSolveFast.disabled = true;
       dom.btnSolveClassic.disabled = true;
     }
@@ -9629,7 +10133,7 @@ function initApp() {
   });
 
   // ---------- SOLVING ----------
-  function runSolve(mode) {
+  function runSolve(mode, forceSimpleMode = null) {
     const v = puzzle.validate(editorState);
     if (!v.valid) {
       showToast(v.error);
@@ -9641,6 +10145,10 @@ function initApp() {
     }
 
     solveMode = mode;
+    if (forceSimpleMode !== null) {
+      prefs.simpleMode = !!forceSimpleMode;
+      persistPrefs();
+    }
     stopPlayback();
 
     showToast(mode === 'fast' ? 'Đang tìm lời giải ngắn nhất...' : 'Đang tạo hướng dẫn cổ điển từ mặt Trắng...');
@@ -9651,10 +10159,10 @@ function initApp() {
         return;
       }
       const startState = res.startState ? puzzle.cloneState(res.startState) : puzzle.cloneState(editorState);
-      const built = buildTimeline(puzzle, startState, res.stages);
+      const built = buildTimeline(puzzle, startState, res.stages, { split180: prefs.split180 !== false });
       if (res.wasReoriented && built.timeline[0]) {
         built.timeline[0].comment =
-          '🧭 Ứng dụng đã tự động xoay khối 3D đưa mặt tâm TRẮNG lên trên cùng (U) và tâm XANH LÁ hướng về phía bạn (F) để đúng chuẩn phương pháp cổ điển. Hãy cầm khối Rubik thật khớp theo hình 3D rồi bấm "Tiếp ▶"!';
+          '🧭 Đã xoay khối 3D đưa tâm TRẮNG lên trên (U) và tâm XANH LÁ ra trước (F). Cầm khối khớp hình 3D rồi bấm Tiếp ▶!';
       }
       solution = {
         mode,
@@ -9663,34 +10171,49 @@ function initApp() {
         totalMoves: built.totalMoves,
         timeMs: res.timeMs,
         initialState: startState,
+        wasReoriented: !!res.wasReoriented,
       };
       currentStep = 0;
+      renderer.clearGuideTurn();
       switchTab('solve');
       refreshSolveUI();
       renderCurrentStepVisual(false);
-      // Scroll gently to top so 3D + controls are perfectly framed
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(
-        mode === 'fast'
-          ? `⚡ Xong! ${built.totalMoves} bước (${res.timeMs}ms)`
-          : `🎓 Xong! ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
+        prefs.simpleMode
+          ? `👁️ Chế độ đơn giản: ${built.totalMoves} nhịp xoay 90°`
+          : mode === 'fast'
+            ? `⚡ Xong! ${built.totalMoves} bước (${res.timeMs}ms)`
+            : `🎓 Xong! ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
       );
     }, 20);
   }
 
-  dom.btnSolveFast.addEventListener('click', () => runSolve('fast'));
-  dom.btnSolveClassic.addEventListener('click', () => runSolve('classic'));
+  dom.btnSolveSimple.addEventListener('click', () => runSolve('fast', true));
+  dom.btnSolveFast.addEventListener('click', () => runSolve('fast', false));
+  dom.btnSolveClassic.addEventListener('click', () => runSolve('classic', false));
   dom.btnModeFast.addEventListener('click', () => { if (solveMode !== 'fast') runSolve('fast'); });
   dom.btnModeClassic.addEventListener('click', () => { if (solveMode !== 'classic') runSolve('classic'); });
+  dom.btnViewSimple.addEventListener('click', () => {
+    prefs.simpleMode = true;
+    persistPrefs();
+    refreshSolveUI();
+  });
+  dom.btnViewDetail.addEventListener('click', () => {
+    prefs.simpleMode = false;
+    persistPrefs();
+    refreshSolveUI();
+  });
 
   // ---------- PLAYBACK ENGINE ----------
-  function updateStageHud(mv) {
+  function updateStageHud(mv, item = null) {
     if (!mv) {
       dom.stageMoveHud.classList.remove('visible');
       return;
     }
     dom.hudMoveCode.textContent = mv;
-    dom.hudMoveDesc.textContent = describeMoveVi(activePuzzleId, mv);
+    const splitNote = item && item.splitTotal === 2 ? ` (${item.splitPart}/2)` : '';
+    dom.hudMoveDesc.textContent = (prefs.simpleMode ? shortMoveCue(activePuzzleId, mv) : describeMoveVi(activePuzzleId, mv)) + splitNote;
     dom.stageMoveHud.classList.add('visible');
   }
 
@@ -9713,7 +10236,7 @@ function initApp() {
       renderer.setState(item.stateBefore);
       renderer.setHighlights(item.highlightStickers);
       renderer.setPreviewMove(null);
-      updateStageHud(item.move);
+      updateStageHud(item.move, item);
       renderer.animateMove(item.move, prefs.speedMs, () => {
         isAnimating = false;
         renderer.setState(item.stateAfter);
@@ -9727,12 +10250,12 @@ function initApp() {
         renderer.setState(undoneItem.stateAfter);
         const inv = puzzle.invertMove(undoneItem.move);
         updateStageHud(inv);
-        renderer.animateMove(inv, Math.min(260, prefs.speedMs), () => {
+        renderer.animateMove(inv, Math.min(420, prefs.speedMs), () => {
           isAnimating = false;
           renderer.setState(item.stateAfter);
           renderer.setHighlights(item.highlightStickers);
           renderer.setPreviewMove(nextItem ? nextItem.move : null);
-          updateStageHud(nextItem ? nextItem.move : null);
+          updateStageHud(nextItem ? nextItem.move : null, nextItem);
         });
       }
     } else {
@@ -9741,7 +10264,7 @@ function initApp() {
       renderer.setState(item.stateAfter);
       renderer.setHighlights(nextItem ? nextItem.highlightStickers : item.highlightStickers);
       renderer.setPreviewMove(nextItem ? nextItem.move : null);
-      updateStageHud(item.move || (nextItem ? nextItem.move : null));
+      updateStageHud(item.move || (nextItem ? nextItem.move : null), item.move ? item : nextItem);
     }
 
     updateSolveStepUI();
@@ -9821,13 +10344,28 @@ function initApp() {
 
   function updateSpeedLabel() {
     const ms = prefs.speedMs;
-    dom.speedLabel.textContent = ms <= 220 ? 'Nhanh' : ms >= 520 ? 'Chậm' : 'Vừa';
+    dom.speedLabel.textContent = ms <= 380 ? 'Nhanh' : ms >= 820 ? 'Rất chậm' : ms >= 560 ? 'Chậm vừa' : 'Vừa';
   }
 
   dom.speedRange.addEventListener('input', () => {
     prefs.speedMs = Number(dom.speedRange.value);
     updateSpeedLabel();
     persistPrefs();
+  });
+
+  dom.chkSplit180.addEventListener('change', () => {
+    prefs.split180 = dom.chkSplit180.checked;
+    persistPrefs();
+    if (solution) {
+      stopPlayback();
+      const built = buildTimeline(puzzle, solution.initialState, solution.stages, { split180: prefs.split180 });
+      solution.timeline = built.timeline;
+      solution.totalMoves = built.totalMoves;
+      currentStep = 0;
+      refreshSolveUI();
+      renderCurrentStepVisual(false);
+      showToast(prefs.split180 ? 'Đã tách các bước 180° thành 2 nhịp 90° dễ nhìn!' : 'Đã gộp lại các bước 180°.');
+    }
   });
 
   dom.chkAutoTilt.addEventListener('change', () => {
@@ -9845,13 +10383,19 @@ function initApp() {
     dom.solveEmpty.style.display = 'none';
     dom.solveContent.style.display = 'block';
 
+    dom.btnViewSimple.classList.toggle('active', !!prefs.simpleMode);
+    dom.btnViewDetail.classList.toggle('active', !prefs.simpleMode);
     dom.btnModeFast.classList.toggle('active', solution.mode === 'fast');
     dom.btnModeClassic.classList.toggle('active', solution.mode === 'classic');
 
+    dom.simpleVisualCard.style.display = prefs.simpleMode ? 'block' : 'none';
+    dom.commentCard.style.display = prefs.simpleMode ? 'none' : 'block';
+    dom.detailedExtras.style.display = prefs.simpleMode ? 'none' : 'block';
+
     dom.solveSummaryStat.textContent =
       solution.mode === 'fast'
-        ? `⚡ Nhanh nhất (${solution.totalMoves} bước · ${solution.timeMs}ms)`
-        : `🎓 Cổ điển (${solution.stages.length} giai đoạn)`;
+        ? `⚡ ${solution.totalMoves} bước`
+        : `🎓 Cổ điển · ${solution.stages.length} giai đoạn`;
 
     dom.inlineNotationBox.style.display = solution.mode === 'classic' ? 'block' : 'none';
     if (solution.mode === 'classic') {
@@ -9872,22 +10416,32 @@ function initApp() {
       });
     }
 
+    // Build clickable Stage Accordion list (using expanded moves when split180 is ON!)
     let stepCursor = 1;
     dom.stagesList.innerHTML = solution.stages
       .map((st, sIdx) => {
         const stageStart = stepCursor;
         const subItemsHtml = st.steps
           .map(sub => {
+            const dispMoves = [];
+            for (const m of sub.moves) {
+              if (prefs.split180 !== false && m.endsWith('2')) {
+                const b = m.slice(0, -1);
+                dispMoves.push(b, b);
+              } else {
+                dispMoves.push(m);
+              }
+            }
             const subStart = stepCursor;
-            const subEnd = stepCursor + sub.moves.length - 1;
-            stepCursor += sub.moves.length;
+            const subEnd = stepCursor + dispMoves.length - 1;
+            stepCursor += dispMoves.length;
             return `
               <button type="button" class="substep-row" data-start="${subStart}" data-end="${subEnd}">
                 <div class="substep-row-top">
                   <span class="substep-title">${sub.title}</span>
-                  <span class="substep-count">${sub.moves.length} bước</span>
+                  <span class="substep-count">${dispMoves.length} nhịp</span>
                 </div>
-                <div class="substep-moves">${sub.moves.join(' ')}</div>
+                <div class="substep-moves">${dispMoves.join(' ')}</div>
               </button>`;
           })
           .join('');
@@ -9923,6 +10477,42 @@ function initApp() {
     dom.btnPrev.disabled = currentStep === 0;
     dom.btnNext.disabled = currentStep >= solution.totalMoves;
     dom.btnLast.disabled = currentStep >= solution.totalMoves;
+
+    // Update Simple Visual Card (minimal text, big SVG diagram + upcoming moves!)
+    const nextItem = solution.timeline[currentStep + 1] || null;
+    const focusItem = currentStep === 0 ? nextItem : item;
+    const isFinished = currentStep >= solution.totalMoves && solution.totalMoves > 0;
+    if (isFinished) {
+      dom.simpleTurnSvg.innerHTML = renderMoveDiagramSvg(activePuzzleId, null);
+      dom.simpleMoveCode.textContent = '✓ Xong!';
+      dom.simpleSplitPill.style.display = 'none';
+      dom.simpleMoveShort.textContent = 'Hoàn tất khối Rubik!';
+    } else if (focusItem && focusItem.move) {
+      dom.simpleTurnSvg.innerHTML = renderMoveDiagramSvg(activePuzzleId, focusItem.move);
+      dom.simpleMoveCode.textContent = focusItem.move;
+      if (focusItem.splitTotal === 2) {
+        dom.simpleSplitPill.style.display = 'inline-block';
+        dom.simpleSplitPill.textContent = `nhịp ${focusItem.splitPart}/2 của ${focusItem.originMove}`;
+      } else {
+        dom.simpleSplitPill.style.display = 'none';
+      }
+      dom.simpleMoveShort.textContent =
+        (currentStep === 0 ? 'Bước 1: ' : '') + shortMoveCue(activePuzzleId, focusItem.move);
+    }
+
+    // Build upcoming 6-move strip for Simple Mode
+    const stripStart = Math.max(1, currentStep);
+    const stripEnd = Math.min(solution.totalMoves, stripStart + 6);
+    let stripHtml = '<span class="next-strip-label">Tiếp theo:</span>';
+    for (let sIdx = stripStart; sIdx <= stripEnd; sIdx++) {
+      const m = solution.timeline[sIdx].move;
+      const cls = sIdx === currentStep ? 'active' : sIdx < currentStep ? 'done' : '';
+      stripHtml += `<button type="button" class="move-chip ${cls}" data-step="${sIdx}">${m}</button>`;
+    }
+    dom.simpleNextStrip.innerHTML = stripHtml;
+    dom.simpleNextStrip.querySelectorAll('.move-chip').forEach(btn => {
+      btn.addEventListener('click', () => jumpToStep(Number(btn.dataset.step)));
+    });
 
     const activeInfo = currentStep === 0 && solution.timeline[1] ? solution.timeline[1] : item;
     dom.commentStageBadge.textContent = activeInfo.stageTitle;
