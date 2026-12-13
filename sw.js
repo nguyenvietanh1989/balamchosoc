@@ -1,5 +1,5 @@
-// Service Worker for Rubik Master Offline PWA
-const CACHE_NAME = 'rubik-master-pwa-v1';
+// Service Worker for Rubik Master Offline PWA (iOS Safari hardened)
+const CACHE_NAME = 'rubik-master-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -25,8 +25,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  // Always serve cached index.html for page navigations (handles iOS Home Screen launch reliably offline)
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./index.html', { ignoreSearch: true })
+        .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
+        .then((cached) => cached || fetch(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((resp) => {
         if (resp && resp.status === 200) {
@@ -34,7 +45,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./index.html', { ignoreSearch: true }));
     })
   );
 });

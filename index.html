@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <title>Rubik Master Offline — Giải Nhanh &amp; Hướng Dẫn Cổ Điển 3D</title>
-  <style>/* Rubik Master Offline — Mobile-First Responsive UI (Dark & Light Themes) */
+  <style>/* Rubik Master Offline — Compact Mobile-First UI (Zero-Scroll Solve Controls + Face Wizard + Dark/Light) */
 
 :root {
   --bg: #0b1120;
@@ -34,7 +34,7 @@
   --red-soft: rgba(239, 68, 68, 0.16);
   --purple: #a78bfa;
   --purple-soft: rgba(167, 139, 250, 0.16);
-  --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  --shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
   --radius: 14px;
   --radius-sm: 10px;
 }
@@ -59,7 +59,7 @@
   --red-soft: rgba(220, 38, 38, 0.12);
   --purple: #7c3aed;
   --purple-soft: rgba(124, 58, 237, 0.12);
-  --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
 }
 
 * {
@@ -73,7 +73,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.48;
+  line-height: 1.42;
   min-height: 100vh;
 }
 
@@ -82,7 +82,7 @@ button, input, select {
   color: inherit;
 }
 
-/* Header */
+/* Header (Compact for iPhone) */
 .app-header {
   position: sticky;
   top: 0;
@@ -96,67 +96,62 @@ button, input, select {
 .header-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 10px 14px;
+  padding: 6px 12px 7px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand-logo {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   background: linear-gradient(135deg, #38bdf8, #818cf8);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5px;
-  padding: 5px;
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+  gap: 2px;
+  padding: 4px;
+  box-shadow: 0 3px 10px rgba(56, 189, 248, 0.35);
 }
 
-.brand-logo span:nth-child(1) { background: #f8fafc; border-radius: 2px; }
-.brand-logo span:nth-child(2) { background: #ef4444; border-radius: 2px; }
-.brand-logo span:nth-child(3) { background: #22c55e; border-radius: 2px; }
-.brand-logo span:nth-child(4) { background: #facc15; border-radius: 2px; }
+.brand-logo span:nth-child(1) { background: #f8fafc; border-radius: 1.5px; }
+.brand-logo span:nth-child(2) { background: #ef4444; border-radius: 1.5px; }
+.brand-logo span:nth-child(3) { background: #22c55e; border-radius: 1.5px; }
+.brand-logo span:nth-child(4) { background: #facc15; border-radius: 1.5px; }
 
 .brand-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin: 0;
 }
 
-.brand-sub {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .storage-badge {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--green);
   background: var(--green-soft);
-  padding: 4px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -165,68 +160,67 @@ button, input, select {
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
-  padding: 6px 10px;
-  border-radius: 9px;
-  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .puzzle-tabs {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
-  padding-bottom: 2px;
   scrollbar-width: none;
 }
 .puzzle-tabs::-webkit-scrollbar { display: none; }
 
 .puzzle-pill {
   flex: 1 1 auto;
-  min-width: 52px;
+  min-width: 50px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-muted);
-  padding: 7px 9px;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.16s ease;
+  transition: all 0.15s ease;
 }
 
 .puzzle-pill.active {
   background: var(--accent);
   color: #0b1120;
   border-color: var(--accent);
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 3px 10px rgba(56, 189, 248, 0.32);
 }
 
 /* Main Workspace */
 .workspace {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 10px calc(28px + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 8px;
 }
 
 @media (min-width: 960px) {
   .workspace {
     grid-template-columns: minmax(380px, 46%) 1fr;
     align-items: start;
-    padding: 18px 20px 44px;
-    gap: 20px;
+    padding: 16px 20px 44px;
+    gap: 18px;
   }
   .stage-column {
     position: sticky;
-    top: 112px;
+    top: 94px;
   }
 }
 
-/* 3D Stage Card */
+/* 3D Stage Card — Compact on Mobile so Solve Controls sit inside 1 screen! */
 .stage-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -238,12 +232,12 @@ button, input, select {
 .stage-viewport {
   position: relative;
   width: 100%;
-  height: 310px;
-  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.12), transparent 70%);
+  height: 196px;
+  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.11), transparent 72%);
 }
 
 @media (min-width: 960px) {
-  .stage-viewport { height: 430px; }
+  .stage-viewport { height: 410px; }
 }
 
 #cube-canvas {
@@ -257,34 +251,33 @@ button, input, select {
 
 .stage-hint-corner {
   position: absolute;
-  bottom: 8px;
-  right: 10px;
-  font-size: 11px;
-  color: var(--text-muted);
-  background: rgba(15, 23, 42, 0.55);
+  bottom: 6px;
+  right: 8px;
+  font-size: 10.5px;
+  background: rgba(15, 23, 42, 0.62);
   color: #e2e8f0;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   pointer-events: none;
 }
 
 .stage-move-hud {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
+  top: 6px;
+  left: 8px;
+  right: 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(15, 23, 42, 0.86);
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.88);
   color: #f8fafc;
   border: 1px solid rgba(56, 189, 248, 0.45);
-  border-radius: 12px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 5px 9px;
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   pointer-events: none;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 .stage-move-hud.visible {
   opacity: 1;
@@ -292,13 +285,13 @@ button, input, select {
 }
 
 .hud-move-code {
-  min-width: 44px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 9px;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
   background: #38bdf8;
   color: #0b1120;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -306,29 +299,31 @@ button, input, select {
 }
 
 .hud-move-desc {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .stage-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 4px;
+  padding: 6px 8px;
   border-top: 1px solid var(--border);
   background: var(--bg-elev);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.stage-toolbar::-webkit-scrollbar { display: none; }
 
 .view-btn {
   flex: 1 1 auto;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
-  padding: 6px 9px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 600;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -336,6 +331,11 @@ button, input, select {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
+}
+#btn-lock-3d.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
 /* Control Panel & Nav Tabs */
@@ -358,8 +358,8 @@ button, input, select {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  padding: 12px 6px;
-  font-size: 13px;
+  padding: 9px 4px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   border-bottom: 2.5px solid transparent;
@@ -374,96 +374,276 @@ button, input, select {
 
 .tab-pane {
   display: none;
-  padding: 14px;
+  padding: 10px;
 }
 .tab-pane.active { display: block; }
 
-/* Action Row */
-.action-strip {
+/* Input Submode Row */
+.input-mode-row {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 9px;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 12px;
 }
 
-.btn-tool {
-  flex: 1 1 auto;
-  min-height: 38px;
+.input-submode-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-elev);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.submode-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.submode-pill.active {
+  background: var(--accent);
+  color: #0b1120;
+}
+
+.quick-mini-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-mini-tool {
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
 }
-.btn-tool:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-tool.cam {
+.btn-mini-tool.cam {
   background: var(--purple-soft);
   border-color: var(--purple);
   color: var(--purple);
 }
 
+/* Guided Face-by-Face Wizard */
+.wizard-section {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px;
+  margin-bottom: 10px;
+}
+
+.wizard-face-pills {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.wizard-face-pills::-webkit-scrollbar { display: none; }
+
+.wiz-face-pill {
+  flex: 1 1 auto;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+.wiz-face-pill.done {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--green);
+  background: var(--green-soft);
+}
+.wiz-face-pill.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0b1120;
+}
+
+.wizard-guide-banner {
+  background: var(--accent-soft);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 9px;
+  padding: 7px 10px;
+  margin-bottom: 9px;
+}
+
+.wizard-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  margin-bottom: 3px;
+}
+
+.wizard-cell-progress {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--bg-card);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.wizard-turn-hint {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.38;
+}
+
+.wizard-grid-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.wiz-nav-btn {
+  width: 38px;
+  height: 54px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wiz-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.wizard-face-box {
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#wizard-face-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wiz-cell {
+  cursor: pointer;
+  transition: opacity 0.1s ease;
+}
+.wiz-cell:hover { opacity: 0.88; }
+.wiz-cell-cursor {
+  pointer-events: none;
+  animation: wizPulse 1.1s ease-in-out infinite;
+}
+@keyframes wizPulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+.wizard-helper-tip {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Action Row */
+.action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.btn-tool {
+  flex: 1 1 auto;
+  min-height: 34px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.btn-tool:disabled { opacity: 0.45; cursor: not-allowed; }
+
 /* Palette */
 .section-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin: 0 0 8px;
+  margin: 0 0 7px;
 }
 
 .palette-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-bottom: 14px;
+  gap: 6px;
+  margin-bottom: 10px;
 }
-@media (min-width: 520px) {
+@media (min-width: 480px) {
   .palette-bar { grid-template-columns: repeat(6, 1fr); }
 }
 
 .swatch-btn {
   border: 2px solid var(--border);
   background: var(--bg-elev);
-  border-radius: 11px;
-  padding: 7px 5px;
+  border-radius: 10px;
+  padding: 6px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  transition: transform 0.1s ease, border-color 0.12s ease;
 }
+.swatch-btn:active { transform: scale(0.95); }
 .swatch-btn.selected {
   border-color: var(--accent);
   background: var(--accent-soft);
-  transform: translateY(-2px);
 }
 
 .swatch-dot {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   border: 2px solid rgba(0, 0, 0, 0.25);
   box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.16);
 }
 
 .swatch-name {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 
 .swatch-cnt {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 999px;
 }
 .swatch-cnt.ok { background: var(--green-soft); color: var(--green); }
@@ -473,52 +653,60 @@ button, input, select {
 .net-box {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px;
-  margin-bottom: 12px;
+  border-radius: 11px;
+  padding: 8px;
+  margin-bottom: 10px;
 }
 
 #net-svg {
   width: 100%;
-  max-height: 255px;
+  max-height: 220px;
   display: block;
   margin: 0 auto;
 }
 
-.net-cell {
-  cursor: pointer;
-  transition: opacity 0.1s ease;
-}
+.net-cell { cursor: pointer; }
 .net-cell:hover { opacity: 0.85; }
-.net-cell.fixed { cursor: default; }
-
 .net-face-label {
   fill: var(--text-muted);
   font-weight: 700;
   pointer-events: none;
 }
 
-/* Custom move input */
-.custom-move-row {
-  display: flex;
-  gap: 7px;
-  margin-bottom: 12px;
-}
-.custom-move-row input {
-  flex: 1;
+/* Extra Moves Details */
+.extra-moves-details {
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 9px 11px;
-  font-size: 13px;
+  padding: 7px 10px;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+.extra-moves-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.custom-move-row {
+  display: flex;
+  gap: 6px;
+}
+.custom-move-row input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12.5px;
 }
 
 /* Validation Banner */
 .valid-banner {
-  border-radius: 11px;
-  padding: 10px 12px;
-  font-size: 12.5px;
-  margin-bottom: 12px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin-bottom: 10px;
   border: 1px solid transparent;
 }
 .valid-banner.ok { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: var(--text); }
@@ -528,19 +716,16 @@ button, input, select {
 /* Big Solve CTAs */
 .solve-cta-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 9px;
-}
-@media (min-width: 520px) {
-  .solve-cta-grid { grid-template-columns: 1fr 1fr; }
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .btn-cta {
-  min-height: 50px;
+  min-height: 46px;
   border: none;
-  border-radius: 12px;
-  padding: 11px 14px;
-  font-size: 14px;
+  border-radius: 11px;
+  padding: 9px 10px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -550,73 +735,53 @@ button, input, select {
   gap: 2px;
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
-.btn-cta small { font-size: 11px; font-weight: 600; opacity: 0.88; }
+.btn-cta small { font-size: 10px; font-weight: 600; opacity: 0.9; text-align: center; }
 .btn-cta:active { transform: scale(0.98); }
 .btn-cta:disabled { opacity: 0.42; cursor: not-allowed; }
 
 .btn-cta.fast {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
 }
 .btn-cta.classic {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+  box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28);
 }
 
-/* Solve Pane */
+/* Solve Pane (Compact top-first layout so controls stay in viewport on iPhone!) */
 .solve-empty {
   text-align: center;
-  padding: 36px 16px;
+  padding: 28px 14px;
   color: var(--text-muted);
 }
 
-.mode-switch-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  background: var(--bg-elev);
-  padding: 5px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  margin-bottom: 10px;
+.solve-top-compact {
+  margin-bottom: 8px;
 }
 
-.mode-pill {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
+.progress-wrap.compact {
+  margin-bottom: 0;
 }
-.mode-pill.active {
-  background: var(--accent);
-  color: #0b1120;
-}
-
-.solve-summary-stat {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
+.progress-meta {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
-
-/* Progress & Player Controls */
-.progress-wrap {
-  margin-bottom: 10px;
+.solve-summary-inline {
+  font-size: 11px;
+  color: var(--accent);
 }
 .progress-bar {
-  height: 7px;
+  height: 6px;
   background: var(--bg-subtle);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 5px;
 }
 .progress-fill {
   height: 100%;
@@ -624,28 +789,21 @@ button, input, select {
   background: linear-gradient(90deg, #38bdf8, #22c55e);
   transition: width 0.2s ease;
 }
-.progress-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-muted);
-}
 
 .player-controls {
   display: grid;
-  grid-template-columns: 44px 1fr 1.35fr 1fr 44px;
-  gap: 6px;
-  margin-bottom: 10px;
+  grid-template-columns: 40px 1fr 1.25fr 1fr 40px;
+  gap: 5px;
+  margin-bottom: 9px;
 }
 
 .ctrl-btn {
-  min-height: 44px;
+  min-height: 40px;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
-  border-radius: 11px;
-  font-size: 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -661,99 +819,77 @@ button, input, select {
   color: #0b1120;
 }
 
-.speed-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 8px 10px;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 12px;
-  font-size: 12px;
-}
-.speed-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.speed-group input[type="range"] { width: 105px; accent-color: var(--accent); }
-.tilt-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
 /* Commentary Card */
 .comment-card {
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-left: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 13px;
-  margin-bottom: 12px;
+  border-radius: 11px;
+  padding: 10px 11px;
+  margin-bottom: 9px;
+}
+
+.comment-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 4px;
 }
 
 .comment-stage-badge {
   display: inline-block;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
-  margin-bottom: 6px;
-}
-
-.comment-sub-title {
-  margin: 0 0 6px;
-  font-size: 15px;
-  font-weight: 800;
 }
 
 .comment-formula {
   display: inline-block;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--purple);
   background: var(--purple-soft);
-  padding: 3px 9px;
-  border-radius: 8px;
-  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.comment-sub-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .comment-text {
-  margin: 0 0 8px;
-  font-size: 13.5px;
+  margin: 0 0 7px;
+  font-size: 12.5px;
   color: var(--text);
 }
 
 .comment-tip {
-  font-size: 12.5px;
+  font-size: 11.5px;
   background: var(--amber-soft);
-  border-radius: 9px;
-  padding: 8px 10px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  padding: 6px 9px;
+  margin-bottom: 8px;
 }
 
 .move-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .move-chip {
-  min-width: 34px;
-  height: 32px;
-  padding: 0 8px;
-  border-radius: 8px;
+  min-width: 31px;
+  height: 29px;
+  padding: 0 7px;
+  border-radius: 7px;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -769,16 +905,69 @@ button, input, select {
   transform: scale(1.06);
 }
 
+.mode-switch-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  background: var(--bg-elev);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.mode-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mode-pill.active {
+  background: var(--accent);
+  color: #0b1120;
+}
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 9px;
+  font-size: 11.5px;
+}
+.speed-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.speed-group input[type="range"] { width: 95px; accent-color: var(--accent); }
+.tilt-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 /* Embedded Inline Notation Guide inside Classic Mode */
 .inline-notation-box {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
 }
 .inline-notation-box summary {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--accent);
   cursor: pointer;
@@ -786,25 +975,25 @@ button, input, select {
 .inline-notation-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 7px;
+  margin-top: 9px;
 }
 .inline-not-item {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  padding-top: 8px;
+  gap: 8px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
 }
 .not-demo-badge {
   flex-shrink: 0;
-  min-width: 56px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  min-width: 52px;
+  padding: 5px 7px;
+  border-radius: 7px;
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -812,7 +1001,7 @@ button, input, select {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 .inline-not-text span { color: var(--text-muted); }
 
@@ -820,8 +1009,8 @@ button, input, select {
 .stage-acc {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  margin-bottom: 8px;
+  border-radius: 10px;
+  margin-bottom: 7px;
   overflow: hidden;
 }
 .stage-acc.current { border-color: var(--accent); }
@@ -831,9 +1020,9 @@ button, input, select {
 .stage-acc-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  font-size: 13px;
+  gap: 7px;
+  padding: 9px 11px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -841,40 +1030,40 @@ button, input, select {
 .stage-acc-head::-webkit-details-marker { display: none; }
 
 .stage-status-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--border-strong);
   flex-shrink: 0;
 }
 .stage-acc-title { flex: 1; }
 .stage-acc-range {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-muted);
   background: var(--bg-subtle);
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
 }
 
 .stage-acc-summary {
-  margin: 0 12px 8px;
-  font-size: 12px;
+  margin: 0 11px 7px;
+  font-size: 11.5px;
   color: var(--text-muted);
 }
 
 .stage-substeps {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 0 10px 10px;
+  gap: 4px;
+  padding: 0 9px 9px;
 }
 
 .substep-row {
   text-align: left;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  border-radius: 9px;
-  padding: 8px 10px;
+  border-radius: 8px;
+  padding: 7px 9px;
   cursor: pointer;
 }
 .substep-row.current {
@@ -886,33 +1075,31 @@ button, input, select {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
-.substep-count { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+.substep-count { color: var(--text-muted); font-size: 10.5px; white-space: nowrap; }
 .substep-moves {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--accent);
   word-spacing: 3px;
 }
 
 /* Guide Tab */
-.guide-block {
-  margin-bottom: 18px;
-}
+.guide-block { margin-bottom: 16px; }
 .guide-group-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--accent);
   text-transform: uppercase;
-  margin: 12px 0 7px;
+  margin: 10px 0 6px;
 }
 .guide-not-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 7px;
 }
 @media (min-width: 560px) {
   .guide-not-grid { grid-template-columns: 1fr 1fr; }
@@ -920,17 +1107,17 @@ button, input, select {
 .guide-not-card {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 10px 12px;
+  border-radius: 10px;
+  padding: 9px 11px;
 }
 .guide-not-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 .guide-not-code {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 900;
   color: var(--accent);
 }
@@ -938,22 +1125,22 @@ button, input, select {
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
-  padding: 4px 9px;
-  border-radius: 8px;
-  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
-.guide-not-label { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
-.guide-not-desc { font-size: 12px; color: var(--text-muted); }
+.guide-not-label { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+.guide-not-desc { font-size: 11.5px; color: var(--text-muted); }
 
 .roadmap-list {
   margin: 0;
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12.5px;
 }
 
 .bookmark-row {
@@ -961,26 +1148,26 @@ button, input, select {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
+  padding: 8px 10px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 7px;
+  border-radius: 9px;
+  margin-bottom: 6px;
 }
-.bm-time { font-size: 11px; color: var(--text-muted); }
-.bm-actions { display: flex; gap: 6px; }
+.bm-time { font-size: 10.5px; color: var(--text-muted); }
+.bm-actions { display: flex; gap: 5px; }
 .btn-bm-load, .btn-bm-del {
   border: 1px solid var(--border);
   background: var(--bg-subtle);
-  padding: 5px 9px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
 }
 .btn-bm-load { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .btn-bm-del { color: var(--red); }
-.muted-note { font-size: 12.5px; color: var(--text-muted); margin: 0; }
+.muted-note { font-size: 12px; color: var(--text-muted); margin: 0; }
 
 /* Camera Modal */
 .modal-backdrop {
@@ -992,7 +1179,7 @@ button, input, select {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 12px;
 }
 .modal-backdrop.open { display: flex; }
 
@@ -1003,8 +1190,8 @@ button, input, select {
   overflow-y: auto;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 15px;
+  border-radius: 15px;
+  padding: 14px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -1012,32 +1199,32 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
-.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-head h3 { margin: 0; font-size: 15.5px; }
 
 .cam-select-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 .cam-select-row select {
   flex: 1;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 8px 10px;
-  font-size: 13px;
+  padding: 7px 9px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .cam-hint {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 7px 10px;
-  border-radius: 9px;
-  margin-bottom: 9px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  margin-bottom: 8px;
 }
 
 .cam-canvas-wrap {
@@ -1045,31 +1232,31 @@ button, input, select {
   width: 100%;
   aspect-ratio: 1;
   background: #0f172a;
-  border-radius: 12px;
+  border-radius: 11px;
   overflow: hidden;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 #cam-canvas { width: 100%; height: 100%; display: block; }
 #cam-video { display: none; }
 
 .cam-status {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .cam-preview-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 .cam-chip {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 7px;
   border: 2px solid rgba(15, 23, 42, 0.35);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
   cursor: pointer;
 }
@@ -1077,24 +1264,24 @@ button, input, select {
 .cam-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 7px;
+  margin-bottom: 9px;
 }
 .cam-file-label {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 40px;
-  border-radius: 10px;
+  gap: 4px;
+  min-height: 38px;
+  border-radius: 9px;
   background: var(--purple-soft);
   border: 1px solid var(--purple);
   color: var(--purple);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   text-align: center;
-  padding: 6px;
+  padding: 5px;
 }
 .cam-file-label input { display: none; }
 
@@ -1102,15 +1289,15 @@ button, input, select {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: 18px;
   transform: translateX(-50%) translateY(16px);
   z-index: 80;
   background: rgba(15, 23, 42, 0.94);
   color: #f8fafc;
   border: 1px solid rgba(56, 189, 248, 0.45);
-  padding: 10px 16px;
+  padding: 9px 14px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   opacity: 0;
@@ -1132,8 +1319,7 @@ button, input, select {
         <div class="brand">
           <div class="brand-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div>
-            <h1 class="brand-title">Rubik Master Offline</h1>
-            <div class="brand-sub">Giải tối ưu &amp; Hướng dẫn cổ điển từ mặt Trắng</div>
+            <h1 class="brand-title">Rubik Master</h1>
           </div>
         </div>
         <div class="header-actions">
@@ -1146,7 +1332,7 @@ button, input, select {
   </header>
 
   <main class="workspace">
-    <!-- Left / Top Hero 3D Interactive Stage -->
+    <!-- Left / Top Compact Hero 3D Interactive Stage -->
     <section class="stage-column">
       <div class="stage-card">
         <div class="stage-viewport">
@@ -1155,14 +1341,14 @@ button, input, select {
             <div id="hud-move-code" class="hud-move-code">R</div>
             <div id="hud-move-desc" class="hud-move-desc">Xoay mặt Phải 90° theo chiều kim đồng hồ</div>
           </div>
-          <div class="stage-hint-corner">Vuốt xoay 3D • Chạm ô để tô</div>
+          <div id="stage-hint-corner" class="stage-hint-corner">Vuốt xoay 3D</div>
         </div>
         <div class="stage-toolbar">
-          <button id="btn-view-top" type="button" class="view-btn">⬆️ Mặt Trắng (U)</button>
-          <button id="btn-view-bottom" type="button" class="view-btn">⬇️ Nhìn đáy Vàng</button>
-          <button id="btn-view-back" type="button" class="view-btn">🔄 Mặt sau</button>
-          <button id="btn-toggle-labels" type="button" class="view-btn">🏷️ Nhãn mặt</button>
-          <button id="btn-toggle-3d-paint" type="button" class="view-btn">🎨 Tô 3D</button>
+          <button id="btn-lock-3d" type="button" class="view-btn" title="Cố định góc nhìn 3D không cho xoay">🔓 Khoá 3D</button>
+          <button id="btn-view-top" type="button" class="view-btn">⬆️ Trên</button>
+          <button id="btn-view-bottom" type="button" class="view-btn">⬇️ Đáy</button>
+          <button id="btn-view-back" type="button" class="view-btn">🔄 Sau</button>
+          <button id="btn-toggle-labels" type="button" class="view-btn">🏷️ Nhãn</button>
         </div>
       </div>
     </section>
@@ -1171,33 +1357,71 @@ button, input, select {
     <section class="panel-card">
       <nav class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="input">🎨 Nhập màu</button>
-        <button type="button" class="nav-tab" data-tab="solve">▶ Lời giải &amp; Bình luận</button>
-        <button type="button" class="nav-tab" data-tab="guide">📖 Ký hiệu &amp; Lưu trữ</button>
+        <button type="button" class="nav-tab" data-tab="solve">▶ Giải &amp; Bình luận</button>
+        <button type="button" class="nav-tab" data-tab="guide">📖 Ký hiệu</button>
       </nav>
 
-      <!-- TAB 1: COLOR INPUT -->
+      <!-- TAB 1: COLOR INPUT (GUIDED WIZARD + FULL 2D NET) -->
       <div id="pane-input" class="tab-pane active">
-        <div class="action-strip">
-          <button id="btn-scramble" type="button" class="btn-tool">🎲 Xáo trộn</button>
-          <button id="btn-camera" type="button" class="btn-tool cam">📷 Camera</button>
+        <div class="input-mode-row">
+          <div class="input-submode-tabs">
+            <button id="btn-input-wizard" type="button" class="submode-pill active">📋 Nhập từng mặt</button>
+            <button id="btn-input-net" type="button" class="submode-pill">🗺️ Sơ đồ 2D</button>
+          </div>
+          <div class="quick-mini-actions">
+            <button id="btn-camera" type="button" class="btn-mini-tool cam">📷 Camera</button>
+            <button id="btn-scramble" type="button" class="btn-mini-tool">🎲 Xáo trộn</button>
+          </div>
+        </div>
+
+        <!-- GUIDED FACE-BY-FACE WIZARD -->
+        <div id="wizard-section" class="wizard-section">
+          <div id="wizard-face-pills" class="wizard-face-pills"></div>
+
+          <div class="wizard-guide-banner">
+            <div class="wizard-guide-head">
+              <strong id="wizard-face-title">Mặt 1/6: Mặt Trên (U)</strong>
+              <span id="wizard-cell-progress" class="wizard-cell-progress">Ô 1/9</span>
+            </div>
+            <div id="wizard-turn-hint" class="wizard-turn-hint"></div>
+          </div>
+
+          <div class="wizard-grid-row">
+            <button id="btn-wiz-prev" type="button" class="wiz-nav-btn" aria-label="Mặt trước">◀</button>
+            <div class="wizard-face-box">
+              <svg id="wizard-face-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <button id="btn-wiz-next" type="button" class="wiz-nav-btn" aria-label="Mặt tiếp theo">▶</button>
+          </div>
+
+          <div class="wizard-helper-tip">
+            Chạm màu bên dưới để điền tự động vào ô đang sáng — hoặc chạm vào bất kỳ ô nào trên lưới để sửa.
+          </div>
+        </div>
+
+        <!-- FULL 2D UNFOLDED NET (ALTERNATIVE MODE) -->
+        <div id="net-section" class="net-box" style="display:none;">
+          <svg id="net-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- COLOR PALETTE (SHARED BY WIZARD, 2D NET & 3D TAP) -->
+        <div id="palette-bar" class="palette-bar"></div>
+
+        <!-- SECONDARY UTILITY ACTIONS -->
+        <div class="action-strip compact">
+          <button id="btn-clear-all" type="button" class="btn-tool">🧹 Nhập mới (Xoá hết)</button>
           <button id="btn-reset" type="button" class="btn-tool">🔄 Đã giải</button>
-          <button id="btn-clear" type="button" class="btn-tool">🧹 Xoá</button>
           <button id="btn-undo-paint" type="button" class="btn-tool">↩ Hoàn tác</button>
           <button id="btn-bookmark" type="button" class="btn-tool">💾 Lưu</button>
         </div>
 
-        <h2 class="section-label">1. Chọn màu cần tô</h2>
-        <div id="palette-bar" class="palette-bar"></div>
-
-        <h2 class="section-label">2. Chạm trực tiếp trên khối 3D hoặc sơ đồ trải phẳng 2D</h2>
-        <div class="net-box">
-          <svg id="net-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-        </div>
-
-        <div class="custom-move-row">
-          <input id="custom-move-input" type="text" placeholder="Hoặc nhập công thức xoay thử (vd: R U R' U' F2)..." />
-          <button id="btn-apply-custom-moves" type="button" class="btn-tool" style="flex:0 0 auto;">Áp dụng</button>
-        </div>
+        <details class="extra-moves-details">
+          <summary>⌨️ Nhập chuỗi công thức xoay thử (tuỳ chọn)</summary>
+          <div class="custom-move-row" style="margin-top:8px;margin-bottom:0;">
+            <input id="custom-move-input" type="text" placeholder="Ví dụ: R U R' U' F2..." />
+            <button id="btn-apply-custom-moves" type="button" class="btn-tool" style="flex:0 0 auto;">Áp dụng</button>
+          </div>
+        </details>
 
         <div id="valid-banner" class="valid-banner info"></div>
 
@@ -1213,36 +1437,51 @@ button, input, select {
         </div>
       </div>
 
-      <!-- TAB 2: SOLVER & STEP-BY-STEP COMMENTARY -->
+      <!-- TAB 2: SOLVER & STEP-BY-STEP COMMENTARY (CONTROLS AT VERY TOP FOR ZERO-SCROLL MOBILE!) -->
       <div id="pane-solve" class="tab-pane">
         <div id="solve-empty" class="solve-empty">
-          <p style="font-size:28px;margin:0 0 8px;">🧩</p>
-          <p style="margin:0 0 8px;font-weight:700;color:var(--text);">Chưa có lời giải nào được tạo</p>
-          <p style="margin:0;font-size:13px;">Hãy sang tab <strong>🎨 Nhập màu</strong>, bấm <strong>Xáo trộn</strong> (hoặc nhập màu khối Rubik của bạn bằng tay/camera) rồi chọn <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong>.</p>
+          <p style="font-size:26px;margin:0 0 6px;">🧩</p>
+          <p style="margin:0 0 6px;font-weight:700;color:var(--text);">Chưa có lời giải nào được tạo</p>
+          <p style="margin:0;font-size:12.5px;">Sang tab <strong>🎨 Nhập màu</strong>, nhập từng mặt (hoặc bấm <strong>Xáo trộn</strong>) rồi chọn <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong>.</p>
         </div>
 
         <div id="solve-content" style="display:none;">
-          <div class="mode-switch-bar">
-            <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Nhanh nhất</button>
-            <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Cổ điển (Từ mặt Trắng)</button>
-          </div>
-
-          <div id="solve-summary-stat" class="solve-summary-stat"></div>
-
-          <div class="progress-wrap">
-            <div class="progress-bar"><div id="step-progress-fill" class="progress-fill"></div></div>
-            <div class="progress-meta">
-              <span id="step-counter-text">Bước 0 / 0</span>
-              <span>Mặt Trắng (U) ở trên cùng</span>
+          <!-- TOP COMPACT BAR: STEP COUNTER + MODE SWITCH -->
+          <div class="solve-top-compact">
+            <div class="progress-wrap compact">
+              <div class="progress-meta">
+                <span id="step-counter-text">Bước 0 / 0</span>
+                <span id="solve-summary-stat" class="solve-summary-inline"></span>
+              </div>
+              <div class="progress-bar"><div id="step-progress-fill" class="progress-fill"></div></div>
             </div>
           </div>
 
+          <!-- PLAYER CONTROLS RIGHT UNDER 3D CUBE — ZERO SCROLLING ON IPHONE! -->
           <div class="player-controls">
             <button id="btn-first" type="button" class="ctrl-btn" title="Về đầu">⏮</button>
             <button id="btn-prev" type="button" class="ctrl-btn">◀ Lùi</button>
             <button id="btn-play" type="button" class="ctrl-btn play">▶ Tự chạy</button>
             <button id="btn-next" type="button" class="ctrl-btn">Tiếp ▶</button>
             <button id="btn-last" type="button" class="ctrl-btn" title="Tới cuối">⏭</button>
+          </div>
+
+          <!-- COMPACT COMMENTARY CARD -->
+          <article id="comment-card" class="comment-card">
+            <div class="comment-head-row">
+              <div id="comment-stage-badge" class="comment-stage-badge"></div>
+              <div id="comment-formula" class="comment-formula"></div>
+            </div>
+            <h3 id="comment-sub-title" class="comment-sub-title"></h3>
+            <p id="comment-text" class="comment-text"></p>
+            <div id="comment-tip" class="comment-tip"></div>
+            <div id="comment-move-chips" class="move-chips"></div>
+          </article>
+
+          <!-- MODE SWITCH & SPEED CONTROLS BELOW COMMENTARY -->
+          <div class="mode-switch-bar">
+            <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Nhanh nhất</button>
+            <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Cổ điển (Mặt Trắng)</button>
           </div>
 
           <div class="speed-row">
@@ -1253,23 +1492,13 @@ button, input, select {
             </div>
             <label class="tilt-toggle">
               <input id="chk-auto-tilt" type="checkbox" checked />
-              <span>Tự xoay góc nhìn 3D</span>
+              <span>Tự xoay góc nhìn</span>
             </label>
           </div>
 
-          <!-- Commentary Box -->
-          <article id="comment-card" class="comment-card">
-            <div id="comment-stage-badge" class="comment-stage-badge"></div>
-            <h3 id="comment-sub-title" class="comment-sub-title"></h3>
-            <div id="comment-formula" class="comment-formula"></div>
-            <p id="comment-text" class="comment-text"></p>
-            <div id="comment-tip" class="comment-tip"></div>
-            <div id="comment-move-chips" class="move-chips"></div>
-          </article>
-
           <!-- Embedded Notation Guide directly inside Classic Mode -->
-          <details id="inline-notation-box" class="inline-notation-box" open>
-            <summary>📖 Định nghĩa ký hiệu xoay (Bấm nút ▶ để xem xoay thử trên khối 3D)</summary>
+          <details id="inline-notation-box" class="inline-notation-box">
+            <summary>📖 Định nghĩa ký hiệu xoay (Bấm để mở &amp; xem xoay thử 3D)</summary>
             <div id="inline-notation-grid" class="inline-notation-grid"></div>
           </details>
 
@@ -4160,6 +4389,79 @@ EDGES.forEach((e, id) => {
 
 const FIXED_CENTERS = [4, 13, 22, 31, 40, 49];
 
+// Generate all 24 rigid whole-cube rotations as { faceMap: [0..5]->[0..5], perm: 54-perm }
+// where `faceMap[canonicalFace] = actualFace` (so a canonical move on `f` maps to `faceMap[f]`!)
+const FACE_LETTERS = ['U', 'R', 'F', 'D', 'L', 'B'];
+const ROTATIONS_24 = (() => {
+  // Whole-cube rotations around +X (x: F->U->B->D), +Y (y: F->L->B->R)
+  const rotX = buildPermutationFromRotation(STICKERS, () => true, [1, 0, 0], -Math.PI / 2);
+  const rotY = buildPermutationFromRotation(STICKERS, () => true, [0, 1, 0], -Math.PI / 2);
+  const id = Array.from({ length: 54 }, (_, i) => i);
+  const map = new Map([[id.join(','), id]]);
+  const q = [id];
+  while (q.length) {
+    const cur = q.shift();
+    for (const g of [rotX, rotY]) {
+      const nxt = composePerm(cur, g);
+      const k = nxt.join(',');
+      if (!map.has(k)) { map.set(k, nxt); q.push(nxt); }
+    }
+  }
+  const solved = Array.from({ length: 54 }, (_, i) => Math.floor(i / 9));
+  return Array.from(map.values()).map(perm => {
+    const rotSolved = applyPerm(solved, perm);
+    // rotSolved[FIXED_CENTERS[f]] is the color sitting on face `f` after rotation
+    const centers = FIXED_CENTERS.map(idx => rotSolved[idx]);
+    // For color c, which face is it on? faceOfColor[c] = f
+    const faceOfColor = new Array(6);
+    for (let f = 0; f < 6; f++) faceOfColor[centers[f]] = f;
+    return { perm, centers, faceOfColor };
+  });
+})();
+
+// Find orientation info for any 3x3 state whose 6 centers form a valid Western cube orientation.
+// Returns { valid, colorToCanon, canonToColor, canonState, faceOfWhite, rotForWhiteTop }
+function resolveFreeOrientation3x3(s) {
+  const ctrs = FIXED_CENTERS.map(idx => s[idx]);
+  for (const r of ROTATIONS_24) {
+    let match = true;
+    for (let f = 0; f < 6; f++) {
+      if (r.centers[f] !== ctrs[f]) { match = false; break; }
+    }
+    if (match) {
+      // `r.centers[f]` is the painted color on face `f`.
+      // Map painted color -> canonical face index `f` so canonicalState has center[f] === f!
+      const colorToCanon = new Array(6);
+      const canonToColor = new Array(6);
+      for (let f = 0; f < 6; f++) {
+        colorToCanon[ctrs[f]] = f;
+        canonToColor[f] = ctrs[f];
+      }
+      const canonState = s.map(c => colorToCanon[c]);
+      // Also find the rotation `r` itself: in `r`, canonical color `0` (White) lives at face `r.faceOfColor[0]`.
+      // Note that applying `r.perm` to a standard solved cube puts White on `r.faceOfColor[0]`,
+      // so the inverse permutation `invPerm` puts the user's White face onto `U` (face 0)!
+      const invPerm = new Array(54);
+      for (let i = 0; i < 54; i++) invPerm[r.perm[i]] = i;
+      // State physically rotated so White center is on U (0), Green center on F (2), Red center on R (1):
+      const whiteTopState = applyPerm(s, invPerm);
+      // And any move on canonical face `cf` in `whiteTopState` corresponds to move on physical face `r.faceOfColor[cf]` in `s`!
+      const whiteTopFaceToPhysical = r.faceOfColor; // index = canonical face (0..5), value = physical face (0..5)
+      return {
+        valid: true,
+        colorToCanon,
+        canonToColor,
+        canonState,
+        whiteTopState,
+        whiteTopFaceToPhysical,
+        physicalFaceOfWhite: r.faceOfColor[0],
+        stickerMapToPhysical: r.perm, // sticker idx in whiteTopState -> sticker idx in physical state `s`
+      };
+    }
+  }
+  return { valid: false };
+}
+
 function createSolved() {
   const s = new Array(54);
   for (let i = 0; i < 54; i++) s[i] = Math.floor(i / 9);
@@ -4169,7 +4471,11 @@ function createSolved() {
 function cloneState(s) { return s.slice(); }
 
 function isSolved(s) {
-  for (let i = 0; i < 54; i++) if (s[i] !== Math.floor(i / 9)) return false;
+  for (let f = 0; f < 6; f++) {
+    const c = s[f * 9 + 4];
+    if (c < 0 || c > 5) return false;
+    for (let k = 0; k < 9; k++) if (s[f * 9 + k] !== c) return false;
+  }
   return true;
 }
 
@@ -4232,22 +4538,25 @@ function validate(s) {
     if (c < 0 || c > 5) return { valid: false, error: 'Còn ô chưa được tô màu.' };
     counts[c]++;
   }
-  for (let f = 0; f < 6; f++) {
-    if (s[FIXED_CENTERS[f]] !== f) {
-      return {
-        valid: false,
-        error: `Ô tâm của mặt ${['U', 'R', 'F', 'D', 'L', 'B'][f]} phải là màu ${CUBE_COLORS[f].name} (Mặt Trắng luôn ở trên cùng, Xanh lá ở phía trước).`,
-      };
-    }
-  }
   for (let c = 0; c < 6; c++) {
     if (counts[c] !== 9) {
       return { valid: false, error: `Màu ${CUBE_COLORS[c].name} đang có ${counts[c]} ô (cần đúng 9 ô).` };
     }
   }
-  const parsed = stateToCubie3x3(s);
+  const ctrs = FIXED_CENTERS.map(idx => s[idx]);
+  if (new Set(ctrs).size !== 6) {
+    return { valid: false, error: '6 ô tâm ở giữa 6 mặt phải là 6 màu khác nhau hoàn toàn.' };
+  }
+  const orient = resolveFreeOrientation3x3(s);
+  if (!orient.valid) {
+    return {
+      valid: false,
+      error: 'Thứ tự màu của 6 ô tâm không khớp chuẩn Rubik (Trắng đối Vàng, Đỏ đối Cam, Xanh lá đối Xanh dương). Hãy kiểm tra lại hướng xoay khi nhập các mặt!',
+    };
+  }
+  const parsed = stateToCubie3x3(orient.whiteTopState);
   if (!parsed.valid) return { valid: false, error: parsed.error };
-  return { valid: true };
+  return { valid: true, orient };
 }
 
 // ============================================================================
@@ -4658,7 +4967,10 @@ function solveFast(state) {
   if (!v.valid) return { ok: false, error: v.error };
   if (isSolved(state)) return { ok: true, moves: [], stages: [], timeMs: 0 };
 
-  const moves = solveKociembaMoves(state, 21, 200);
+  // Solve on canonical white-top state, then map moves back to physical orientation so user doesn't even have to rotate their cube!
+  const { whiteTopState, whiteTopFaceToPhysical } = v.orient;
+  const rawMoves = solveKociembaMoves(whiteTopState, 21, 200);
+  const moves = rawMoves.map(m => FACE_LETTERS[whiteTopFaceToPhysical[FACE_LETTERS.indexOf(m[0])]] + m.slice(1));
   const timeMs = Math.round(performance.now() - t0);
 
   // Split moves nicely into chunks of 5-6 moves so users can follow easily
@@ -4672,7 +4984,7 @@ function solveFast(state) {
       title: `Đoạn ${partNum}/${totalParts}: ${chunk.join(' ')}`,
       formulaName: 'Thuật toán Kociemba 2-Pha (Tối ưu tốc độ)',
       comment: `Thực hiện ${chunk.length} bước xoay tối ưu tiếp theo (${chunk.join(' → ')}). Tổng lời giải chỉ gồm ${moves.length} bước!`,
-      tip: 'Giữ nguyên mặt Trắng ở trên cùng (U) và mặt Xanh lá ở phía trước (F) trong suốt quá trình xoay.',
+      tip: 'Giữ nguyên hướng cầm khối Rubik như lúc bạn vừa nhập màu trong suốt quá trình xoay.',
       moves: chunk,
     });
   }
@@ -4736,7 +5048,9 @@ function solveClassic(state) {
   if (!v.valid) return { ok: false, error: v.error };
   if (isSolved(state)) return { ok: true, moves: [], stages: [], timeMs: 0 };
 
-  let cur = cloneState(state);
+  const wasReoriented = v.orient.physicalFaceOfWhite !== 0 || v.orient.whiteTopFaceToPhysical[2] !== 2;
+  const startState = cloneState(v.orient.whiteTopState);
+  let cur = cloneState(startState);
   const stages = [];
   const allMoves = [];
 
@@ -5234,7 +5548,14 @@ function solveClassic(state) {
   }
   if (stage7.steps.length > 0) stages.push(stage7);
 
-  return { ok: true, moves: allMoves, stages, timeMs: Math.round(performance.now() - t0) };
+  return {
+    ok: true,
+    moves: allMoves,
+    stages,
+    timeMs: Math.round(performance.now() - t0),
+    startState,
+    wasReoriented,
+  };
 }
 
 function scramble(len = 20) {
@@ -5281,7 +5602,7 @@ const PUZZLE_3X3 = {
     { move: "R'", label: "Dấu phẩy (') — Xoay ngược chiều", desc: 'Xoay 90° NGƯỢC chiều kim đồng hồ. Ví dụ R\' kéo mặt phải xuống; U\' đẩy mặt trên sang phải.', group: 'Quy ước chiều & góc xoay', demoMove: "R'" },
     { move: 'U2', label: 'Số 2 — Xoay 180° (nửa vòng)', desc: 'Xoay mặt đó 2 lần liên tiếp (180°). Ví dụ D2, U2, R2 — xoay chiều nào kết quả cũng như nhau.', group: 'Quy ước chiều & góc xoay', demoMove: 'U2' },
   ],
-  fixedStickers: FIXED_CENTERS,
+  fixedStickers: [],
   stickers: STICKERS,
   net: NET,
   moveAnim: MOVE_ANIM,
@@ -6353,6 +6674,7 @@ class CubeRenderer3D {
     this.highlightSet = new Set();
     this.showFaceLabels = true;
     this.interactivePaint = false;
+    this.lockRotation = false;
 
     // Camera angles in degrees: rx = pitch (+ tilts top toward viewer), ry = yaw
     this.rx = 26;
@@ -6439,6 +6761,12 @@ class CubeRenderer3D {
     };
   }
 
+  setLockRotation(locked) {
+    this.lockRotation = !!locked;
+    this.canvas.style.touchAction = this.lockRotation ? 'pan-y' : 'none';
+    this.canvas.style.cursor = this.lockRotation ? 'default' : 'grab';
+  }
+
   cancelAnimation() {
     this.anim = null;
   }
@@ -6466,11 +6794,16 @@ class CubeRenderer3D {
     const onMove = e => {
       if (!this.dragging) return;
       const pt = getPt(e);
-      const dx = pt.x - this.lastX;
-      const dy = pt.y - this.lastY;
       if (Math.hypot(pt.x - this.downX, pt.y - this.downY) > 6) {
         this.dragMoved = true;
       }
+      if (this.lockRotation) {
+        this.lastX = pt.x;
+        this.lastY = pt.y;
+        return;
+      }
+      const dx = pt.x - this.lastX;
+      const dy = pt.y - this.lastY;
       this.ry += dx * 0.55;
       this.rx = Math.max(-85, Math.min(85, this.rx + dy * 0.55));
       this.lastX = pt.x;
@@ -7176,11 +7509,6 @@ class CameraScannerController {
       colors.push(colorId);
     }
 
-    // Lock center on 3x3 automatically to the target face color so it never misreads!
-    if (this.puzzle.id === '3x3' && colors.length === 9) {
-      colors[4] = this.faceIndex;
-    }
-
     this.detectedColors = colors;
 
     // Draw target overlay frame & sample indicator rings
@@ -7256,6 +7584,10 @@ return { classifyStickerRGB, getCameraSamplePoints, CameraScannerController };
 
 __M['app'] = (function() {
 // Main Application Controller for Offline Multi-Rubik 3D Solver & Classic Tutorial
+// Features:
+// - Free color input (no locked centers!) with Guided Face-by-Face Wizard + auto-advance cursor + rotation prompts
+// - 3D Rotation Lock toggle (🔒 Khoá 3D) for steady viewing on mobile
+// - Compact mobile Solve layout so 3D + step buttons + commentary fit on one screen
 
 const { OfflineStorage, buildTimeline } = __M['common'];
 const { PUZZLE_3X3 } = __M['cube3x3'];
@@ -7278,7 +7610,63 @@ const STORAGE_KEY_PREFS = 'rubik_offline_prefs_v1';
 const STORAGE_KEY_STATES = 'rubik_offline_states_v1';
 const STORAGE_KEY_SAVED = 'rubik_offline_bookmarks_v1';
 
-// Human-friendly Vietnamese description for any move token
+// Natural physical cube-turning order for Guided Face-by-Face Input
+const CUBE_WIZARD_ORDER = [
+  {
+    faceIdx: 0, code: 'U', short: '1·Trên', title: 'Mặt 1/6: Mặt Trên (U)',
+    turnHint: 'Cầm khối Rubik tự do (bất kỳ mặt nào ở trên). Nhìn thẳng vào MẶT TRÊN và chạm màu lần lượt từ trái qua phải, trên xuống dưới.',
+    view: { rx: 68, ry: 0 },
+  },
+  {
+    faceIdx: 2, code: 'F', short: '2·Trước', title: 'Mặt 2/6: Mặt Trước (F)',
+    turnHint: '⬇️ Xoay khối về phía trước 90° (để mặt vừa nhập nằm ở cạnh TRÊN) và nhập MẶT TRƯỚC đang hướng về bạn.',
+    view: { rx: 8, ry: 0 },
+  },
+  {
+    faceIdx: 1, code: 'R', short: '3·Phải', title: 'Mặt 3/6: Mặt Phải (R)',
+    turnHint: '⬅️ Xoay ngang cả khối sang TRÁI 90° (giữ nguyên cạnh trên) để nhìn thẳng vào MẶT PHẢI.',
+    view: { rx: 8, ry: -90 },
+  },
+  {
+    faceIdx: 5, code: 'B', short: '4·Sau', title: 'Mặt 4/6: Mặt Sau (B)',
+    turnHint: '⬅️ Tiếp tục xoay ngang cả khối sang TRÁI 90° để nhìn thẳng vào MẶT SAU.',
+    view: { rx: 8, ry: 180 },
+  },
+  {
+    faceIdx: 4, code: 'L', short: '5·Trái', title: 'Mặt 5/6: Mặt Trái (L)',
+    turnHint: '⬅️ Tiếp tục xoay ngang cả khối sang TRÁI 90° để nhìn thẳng vào MẶT TRÁI.',
+    view: { rx: 8, ry: 90 },
+  },
+  {
+    faceIdx: 3, code: 'D', short: '6·Dưới', title: 'Mặt 6/6: Mặt Dưới (D)',
+    turnHint: '⬅️ Xoay sang TRÁI 90° về lại Mặt Trước, sau đó ⬆️ ngửa đáy lên 90° để nhập MẶT DƯỚI cuối cùng!',
+    view: { rx: -68, ry: 0 },
+  },
+];
+
+const PYRA_WIZARD_ORDER = [
+  {
+    faceIdx: 0, code: 'F', short: '1·Trước', title: 'Mặt 1/4: Mặt Trước (F)',
+    turnHint: 'Cầm đỉnh U hướng lên trên, nhìn thẳng vào MẶT TRƯỚC và nhập lần lượt 9 tam giác từ đỉnh xuống đáy.',
+    view: { rx: 14, ry: 0 },
+  },
+  {
+    faceIdx: 2, code: 'R', short: '2·Phải', title: 'Mặt 2/4: Mặt Phải (R)',
+    turnHint: '⬅️ Xoay ngang khối sang TRÁI 120° (giữ đỉnh U ở trên) để nhìn thẳng vào MẶT PHẢI.',
+    view: { rx: 14, ry: -120 },
+  },
+  {
+    faceIdx: 1, code: 'L', short: '3·Trái', title: 'Mặt 3/4: Mặt Trái (L)',
+    turnHint: '⬅️ Tiếp tục xoay ngang khối sang TRÁI 120° để nhìn thẳng vào MẶT TRÁI.',
+    view: { rx: 14, ry: 120 },
+  },
+  {
+    faceIdx: 3, code: 'D', short: '4·Đáy', title: 'Mặt 4/4: Mặt Đáy (D)',
+    turnHint: '⬅️ Xoay sang TRÁI 120° về lại Mặt Trước rồi ⬆️ ngửa đáy lên để nhập MẶT ĐÁY cuối cùng!',
+    view: { rx: -72, ry: 0 },
+  },
+];
+
 function describeMoveVi(puzzleId, mv) {
   if (!mv) return '';
   const isPrime = mv.endsWith("'");
@@ -7297,12 +7685,12 @@ function describeMoveVi(puzzleId, mv) {
   }
 
   const faceMap = {
-    U: 'mặt Trên (Trắng)',
-    D: 'mặt Dưới (Vàng)',
-    F: 'mặt Trước (Xanh lá)',
-    B: 'mặt Sau (Xanh dương)',
-    R: 'mặt Phải (Đỏ)',
-    L: 'mặt Trái (Cam)',
+    U: 'mặt Trên (U)',
+    D: 'mặt Dưới (D)',
+    F: 'mặt Trước (F)',
+    B: 'mặt Sau (B)',
+    R: 'mặt Phải (R)',
+    L: 'mặt Trái (L)',
   };
   let targetDesc = '';
   if (base.startsWith('2')) {
@@ -7317,22 +7705,25 @@ function describeMoveVi(puzzleId, mv) {
 }
 
 function initApp() {
-  // Load persisted preferences & states from localStorage/cookie
   const prefs = Object.assign(
-    { puzzleId: '3x3', theme: 'dark', speedMs: 360, autoTilt: true, showLabels: true },
+    { puzzleId: '3x3', theme: 'dark', speedMs: 360, autoTilt: true, showLabels: true, lock3D: false, inputSubMode: 'wizard' },
     OfflineStorage.get(STORAGE_KEY_PREFS, {})
   );
   const savedStatesByPuzzle = OfflineStorage.get(STORAGE_KEY_STATES, {}) || {};
   let bookmarks = OfflineStorage.get(STORAGE_KEY_SAVED, []) || [];
 
-  // Runtime state
   let activePuzzleId = PUZZLES[prefs.puzzleId] ? prefs.puzzleId : '3x3';
   let puzzle = PUZZLES[activePuzzleId];
   let editorState = loadPuzzleState(activePuzzleId);
   let selectedColor = 0;
   let activeTab = 'input'; // 'input' | 'solve' | 'guide'
-  let solveMode = 'classic'; // 'fast' | 'classic'
-  let solution = null; // { mode, stages, timeline, totalMoves, timeMs, initialState }
+  let inputSubMode = prefs.inputSubMode === 'net' ? 'net' : 'wizard';
+  let wizardStepIdx = 0;   // index into wizard order (0..5 or 0..3)
+  let wizardCellIdx = 0;   // active local cell inside current wizard face
+  let wizardAutoTimer = null;
+
+  let solveMode = 'classic';
+  let solution = null;
   let currentStep = 0;
   let isPlaying = false;
   let playTimer = null;
@@ -7340,10 +7731,8 @@ function initApp() {
   let paintUndoStack = [];
   let demoBusy = false;
 
-  // Apply theme
   document.documentElement.dataset.theme = prefs.theme;
 
-  // Grab DOM refs
   const $ = id => document.getElementById(id);
   const dom = {
     storageBadge: $('storage-badge'),
@@ -7353,11 +7742,12 @@ function initApp() {
     stageMoveHud: $('stage-move-hud'),
     hudMoveCode: $('hud-move-code'),
     hudMoveDesc: $('hud-move-desc'),
+    stageHintCorner: $('stage-hint-corner'),
+    btnLock3D: $('btn-lock-3d'),
     btnViewTop: $('btn-view-top'),
     btnViewBottom: $('btn-view-bottom'),
     btnViewBack: $('btn-view-back'),
     btnToggleLabels: $('btn-toggle-labels'),
-    btnToggle3dPaint: $('btn-toggle-3d-paint'),
 
     navTabs: document.querySelectorAll('.nav-tab'),
     paneInput: $('pane-input'),
@@ -7365,13 +7755,25 @@ function initApp() {
     paneGuide: $('pane-guide'),
 
     // Input pane
+    btnInputWizard: $('btn-input-wizard'),
+    btnInputNet: $('btn-input-net'),
+    wizardSection: $('wizard-section'),
+    netSection: $('net-section'),
+    wizardFacePills: $('wizard-face-pills'),
+    wizardFaceTitle: $('wizard-face-title'),
+    wizardCellProgress: $('wizard-cell-progress'),
+    wizardTurnHint: $('wizard-turn-hint'),
+    wizardFaceSvg: $('wizard-face-svg'),
+    btnWizPrev: $('btn-wiz-prev'),
+    btnWizNext: $('btn-wiz-next'),
+
     paletteBar: $('palette-bar'),
     netSvg: $('net-svg'),
     validBanner: $('valid-banner'),
     btnScramble: $('btn-scramble'),
     btnCamera: $('btn-camera'),
     btnReset: $('btn-reset'),
-    btnClear: $('btn-clear'),
+    btnClearAll: $('btn-clear-all'),
     btnUndoPaint: $('btn-undo-paint'),
     btnBookmark: $('btn-bookmark'),
     customMoveInput: $('custom-move-input'),
@@ -7413,7 +7815,6 @@ function initApp() {
     bookmarksList: $('bookmarks-list'),
     btnClearCache: $('btn-clear-cache'),
 
-    // Toast
     toast: $('toast'),
 
     // Camera modal
@@ -7437,17 +7838,17 @@ function initApp() {
   dom.chkAutoTilt.checked = !!prefs.autoTilt;
   updateSpeedLabel();
 
-  // Toast helper
   let toastTimer = null;
   function showToast(msg) {
     dom.toast.textContent = msg;
     dom.toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2500);
   }
 
   function persistPrefs() {
     prefs.puzzleId = activePuzzleId;
+    prefs.inputSubMode = inputSubMode;
     OfflineStorage.set(STORAGE_KEY_PREFS, prefs);
   }
 
@@ -7465,6 +7866,10 @@ function initApp() {
     return p.createSolved();
   }
 
+  function getWizardOrder() {
+    return puzzle.id === 'pyraminx' ? PYRA_WIZARD_ORDER : CUBE_WIZARD_ORDER;
+  }
+
   // Initialize 3D Renderer
   const renderer = new CubeRenderer3D(dom.canvas3d, {
     onStickerClick: stickerIndex => {
@@ -7474,6 +7879,14 @@ function initApp() {
   });
   renderer.showFaceLabels = prefs.showLabels;
   renderer.interactivePaint = true;
+
+  function applyLock3DState() {
+    renderer.setLockRotation(prefs.lock3D);
+    dom.btnLock3D.classList.toggle('active', !!prefs.lock3D);
+    dom.btnLock3D.textContent = prefs.lock3D ? '🔒 Đã khoá' : '🔓 Khoá 3D';
+    dom.stageHintCorner.textContent = prefs.lock3D ? '🔒 Đã khoá góc 3D' : 'Vuốt xoay 3D';
+  }
+  applyLock3DState();
 
   // Initialize Camera Scanner
   const cameraScanner = new CameraScannerController(
@@ -7496,9 +7909,7 @@ function initApp() {
       const perFace = puzzle.faces[faceIdx].count;
       const offset = faceIdx * perFace;
       for (let i = 0; i < perFace; i++) {
-        const stIdx = offset + i;
-        if (puzzle.fixedStickers.includes(stIdx)) continue;
-        editorState[stIdx] = faceColors[i];
+        editorState[offset + i] = faceColors[i];
       }
       invalidateSolution();
       persistPuzzleState();
@@ -7521,10 +7932,13 @@ function initApp() {
   function switchPuzzle(pid) {
     if (!PUZZLES[pid]) return;
     stopPlayback();
+    clearTimeout(wizardAutoTimer);
     activePuzzleId = pid;
     puzzle = PUZZLES[pid];
     editorState = loadPuzzleState(pid);
     selectedColor = 0;
+    wizardStepIdx = 0;
+    wizardCellIdx = 0;
     paintUndoStack = [];
     solution = null;
     currentStep = 0;
@@ -7532,6 +7946,7 @@ function initApp() {
     persistPrefs();
     renderPuzzleTabs();
     renderer.setPuzzle(puzzle, editorState);
+    applyLock3DState();
     renderer.interactivePaint = activeTab === 'input';
     updateStageHud(null);
     refreshInputUI();
@@ -7547,13 +7962,14 @@ function initApp() {
     dom.paneSolve.classList.toggle('active', tab === 'solve');
     dom.paneGuide.classList.toggle('active', tab === 'guide');
 
-    renderer.interactivePaint = tab === 'input' && dom.btnToggle3dPaint.classList.contains('active');
+    renderer.interactivePaint = tab === 'input';
     if (tab === 'input') {
       stopPlayback();
       renderer.setHighlights([]);
       renderer.setPreviewMove(null);
       renderer.setState(editorState);
       updateStageHud(null);
+      highlightActiveWizardFace3D();
     } else if (tab === 'solve' && solution) {
       renderCurrentStepVisual(false);
     } else if (tab === 'guide') {
@@ -7567,20 +7983,251 @@ function initApp() {
 
   dom.navTabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-  // ---------- PAINTING & 2D NET ----------
-  function paintSticker(stickerIndex) {
-    if (puzzle.fixedStickers.includes(stickerIndex)) {
-      showToast('Ô tâm của Rubik 3×3 là cố định (Mặt Trắng luôn ở trên cùng).');
+  // ---------- INPUT SUB-MODE (GUIDED WIZARD vs 2D NET) ----------
+  function setInputSubMode(mode) {
+    inputSubMode = mode;
+    dom.btnInputWizard.classList.toggle('active', mode === 'wizard');
+    dom.btnInputNet.classList.toggle('active', mode === 'net');
+    dom.wizardSection.style.display = mode === 'wizard' ? 'block' : 'none';
+    dom.netSection.style.display = mode === 'net' ? 'block' : 'none';
+    persistPrefs();
+    refreshInputUI();
+    if (mode === 'wizard') {
+      focusWizardFaceOn3D();
+    } else {
+      renderer.setHighlights([]);
+    }
+  }
+
+  dom.btnInputWizard.addEventListener('click', () => setInputSubMode('wizard'));
+  dom.btnInputNet.addEventListener('click', () => setInputSubMode('net'));
+
+  function focusWizardFaceOn3D() {
+    if (activeTab !== 'input' || inputSubMode !== 'wizard') return;
+    const order = getWizardOrder();
+    const step = order[wizardStepIdx];
+    if (!step) return;
+    if (!prefs.lock3D) {
+      renderer.setView(step.view.rx, step.view.ry, true);
+    }
+    highlightActiveWizardFace3D();
+  }
+
+  function highlightActiveWizardFace3D() {
+    if (activeTab !== 'input' || inputSubMode !== 'wizard') {
+      renderer.setHighlights([]);
       return;
     }
-    if (editorState[stickerIndex] === selectedColor) return;
+    const order = getWizardOrder();
+    const step = order[wizardStepIdx];
+    if (!step) return;
+    const perFace = puzzle.faces[step.faceIdx].count;
+    const globalIdx = step.faceIdx * perFace + wizardCellIdx;
+    renderer.setHighlights([globalIdx]);
+  }
+
+  function selectWizardStep(idx, autoFindFirstEmpty = false) {
+    const order = getWizardOrder();
+    clearTimeout(wizardAutoTimer);
+    wizardStepIdx = Math.max(0, Math.min(order.length - 1, idx));
+    const step = order[wizardStepIdx];
+    const perFace = puzzle.faces[step.faceIdx].count;
+    if (autoFindFirstEmpty) {
+      let firstEmpty = 0;
+      for (let i = 0; i < perFace; i++) {
+        if (editorState[step.faceIdx * perFace + i] < 0) { firstEmpty = i; break; }
+      }
+      wizardCellIdx = firstEmpty;
+    } else {
+      wizardCellIdx = 0;
+    }
+    renderWizard();
+    focusWizardFaceOn3D();
+  }
+
+  dom.btnWizPrev.addEventListener('click', () => selectWizardStep(wizardStepIdx - 1, false));
+  dom.btnWizNext.addEventListener('click', () => selectWizardStep(wizardStepIdx + 1, true));
+
+  // ---------- RENDER GUIDED SINGLE-FACE WIZARD ----------
+  function renderWizard() {
+    const order = getWizardOrder();
+    if (wizardStepIdx >= order.length) wizardStepIdx = 0;
+    const step = order[wizardStepIdx];
+    const perFace = puzzle.faces[step.faceIdx].count;
+    if (wizardCellIdx >= perFace) wizardCellIdx = 0;
+
+    // 1. Face step pills
+    dom.wizardFacePills.innerHTML = order
+      .map((item, idx) => {
+        const pf = puzzle.faces[item.faceIdx].count;
+        const offset = item.faceIdx * pf;
+        let filled = 0;
+        for (let i = 0; i < pf; i++) if (editorState[offset + i] >= 0) filled++;
+        const done = filled === pf;
+        const active = idx === wizardStepIdx;
+        return `<button type="button" class="wiz-face-pill ${active ? 'active' : done ? 'done' : ''}" data-widx="${idx}">${item.short}${done ? ' ✓' : ''}</button>`;
+      })
+      .join('');
+
+    dom.wizardFacePills.querySelectorAll('.wiz-face-pill').forEach(btn => {
+      btn.addEventListener('click', () => selectWizardStep(Number(btn.dataset.widx), true));
+    });
+
+    // 2. Banner text & nav buttons
+    dom.wizardFaceTitle.textContent = step.title;
+    dom.wizardCellProgress.textContent = `Ô ${wizardCellIdx + 1}/${perFace}`;
+    dom.wizardTurnHint.textContent = step.turnHint;
+    dom.btnWizPrev.disabled = wizardStepIdx === 0;
+    dom.btnWizNext.disabled = wizardStepIdx === order.length - 1;
+
+    // 3. Large single-face interactive SVG
+    const offset = step.faceIdx * perFace;
+    let svgHtml = '';
+
+    if (puzzle.id === 'pyraminx') {
+      dom.wizardFaceSvg.setAttribute('viewBox', '-0.06 -0.04 2.12 1.92');
+      const A = [1.0, 0.04], B = [0.04, 1.78], C = [1.96, 1.78];
+      const N = 3;
+      const bary = (a, b, c) => [A[0] * a + B[0] * b + C[0] * c, A[1] * a + B[1] * b + C[1] * c];
+      let local = 0;
+      const tris = [];
+      for (let row = 0; row < N; row++) {
+        for (let col = 0; col <= row; col++) {
+          const pTop = bary((N - row) / N, (row - col) / N, col / N);
+          const pBL = bary((N - row - 1) / N, (row + 1 - col) / N, col / N);
+          const pBR = bary((N - row - 1) / N, (row - col) / N, (col + 1) / N);
+          tris.push({ idx: local++, pts: [pTop, pBL, pBR] });
+          if (col < row) {
+            const dTR = bary((N - row) / N, (row - col - 1) / N, (col + 1) / N);
+            tris.push({ idx: local++, pts: [pTop, pBR, dTR] });
+          }
+        }
+      }
+      for (const t of tris) {
+        const cid = editorState[offset + t.idx];
+        const col = puzzle.colors[cid];
+        const fill = col ? col.hex : '#334155';
+        const ptsStr = t.pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+        const cx = (t.pts[0][0] + t.pts[1][0] + t.pts[2][0]) / 3;
+        const cy = (t.pts[0][1] + t.pts[1][1] + t.pts[2][1]) / 3;
+        svgHtml += `<polygon class="wiz-cell" data-local="${t.idx}" points="${ptsStr}" fill="${fill}" stroke="#0F172A" stroke-width="0.04" stroke-linejoin="round" />`;
+        svgHtml += `<text x="${cx.toFixed(2)}" y="${(cy + 0.06).toFixed(2)}" text-anchor="middle" pointer-events="none" font-size="0.17" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.65' : '0.9'}">${t.idx + 1}</text>`;
+      }
+      const activeTri = tris[wizardCellIdx];
+      if (activeTri) {
+        const ptsStr = activeTri.pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+        svgHtml += `<polygon class="wiz-cell-cursor" points="${ptsStr}" fill="none" stroke="#38BDF8" stroke-width="0.08" stroke-linejoin="round" />`;
+      }
+    } else if (puzzle.id === 'skewb') {
+      dom.wizardFaceSvg.setAttribute('viewBox', '-0.06 -0.06 1.12 1.12');
+      const TL = [0, 0], T = [0.5, 0], TR = [1, 0];
+      const L = [0, 0.5], R = [1, 0.5];
+      const BL = [0, 1], B = [0.5, 1], BR = [1, 1];
+      const polys = [
+        { idx: 0, pts: [T, R, B, L], cx: 0.5, cy: 0.5, lbl: 'Tâm' },
+        { idx: 1, pts: [TL, T, L],   cx: 0.17, cy: 0.21, lbl: '2' },
+        { idx: 2, pts: [T, TR, R],   cx: 0.83, cy: 0.21, lbl: '3' },
+        { idx: 3, pts: [R, BR, B],   cx: 0.83, cy: 0.85, lbl: '4' },
+        { idx: 4, pts: [L, B, BL],   cx: 0.17, cy: 0.85, lbl: '5' },
+      ];
+      for (const p of polys) {
+        const cid = editorState[offset + p.idx];
+        const col = puzzle.colors[cid];
+        const fill = col ? col.hex : '#334155';
+        const ptsStr = p.pts.map(pt => `${pt[0]},${pt[1]}`).join(' ');
+        svgHtml += `<polygon class="wiz-cell" data-local="${p.idx}" points="${ptsStr}" fill="${fill}" stroke="#0F172A" stroke-width="0.03" stroke-linejoin="round" />`;
+        svgHtml += `<text x="${p.cx}" y="${p.cy + 0.04}" text-anchor="middle" pointer-events="none" font-size="${p.idx === 0 ? '0.13' : '0.11'}" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.68' : '0.9'}">${p.lbl}</text>`;
+      }
+      const ap = polys[wizardCellIdx];
+      if (ap) {
+        const ptsStr = ap.pts.map(pt => `${pt[0]},${pt[1]}`).join(' ');
+        svgHtml += `<polygon class="wiz-cell-cursor" points="${ptsStr}" fill="none" stroke="#38BDF8" stroke-width="0.05" stroke-linejoin="round" />`;
+      }
+    } else {
+      // NxN Grid (2x2, 3x3, 4x4)
+      const N = puzzle.id === '2x2' ? 2 : puzzle.id === '4x4' ? 4 : 3;
+      dom.wizardFaceSvg.setAttribute('viewBox', `-0.12 -0.12 ${N + 0.24} ${N + 0.24}`);
+      const gap = 0.09;
+      for (let i = 0; i < perFace; i++) {
+        const r = Math.floor(i / N);
+        const c = i % N;
+        const cid = editorState[offset + i];
+        const col = puzzle.colors[cid];
+        const fill = col ? col.hex : '#334155';
+        svgHtml += `<rect class="wiz-cell" data-local="${i}" x="${(c + gap / 2).toFixed(3)}" y="${(r + gap / 2).toFixed(3)}" width="${(1 - gap).toFixed(3)}" height="${(1 - gap).toFixed(3)}" rx="0.14" fill="${fill}" stroke="#0F172A" stroke-width="0.05" />`;
+        svgHtml += `<text x="${(c + 0.5).toFixed(2)}" y="${(r + 0.62).toFixed(2)}" text-anchor="middle" pointer-events="none" font-size="${N === 4 ? '0.36' : '0.34'}" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.52' : '0.88'}">${i + 1}</text>`;
+      }
+      // Highlight cursor ring on active cell
+      const ar = Math.floor(wizardCellIdx / N);
+      const ac = wizardCellIdx % N;
+      svgHtml += `<rect class="wiz-cell-cursor" x="${(ac + gap / 2 - 0.03).toFixed(3)}" y="${(ar + gap / 2 - 0.03).toFixed(3)}" width="${(1 - gap + 0.06).toFixed(3)}" height="${(1 - gap + 0.06).toFixed(3)}" rx="0.17" fill="none" stroke="#38BDF8" stroke-width="0.09" />`;
+    }
+
+    dom.wizardFaceSvg.innerHTML = svgHtml;
+    dom.wizardFaceSvg.querySelectorAll('.wiz-cell').forEach(el => {
+      el.addEventListener('click', () => {
+        wizardCellIdx = Number(el.dataset.local);
+        renderWizard();
+        highlightActiveWizardFace3D();
+      });
+    });
+  }
+
+  // ---------- PAINTING & 2D NET ----------
+  function paintSticker(stickerIndex, colorOverride = null) {
+    const colorToUse = colorOverride !== null ? colorOverride : selectedColor;
+    if (editorState[stickerIndex] === colorToUse && colorOverride === null) return;
     paintUndoStack.push(editorState.slice());
-    if (paintUndoStack.length > 40) paintUndoStack.shift();
-    editorState[stickerIndex] = selectedColor;
+    if (paintUndoStack.length > 50) paintUndoStack.shift();
+    editorState[stickerIndex] = colorToUse;
     invalidateSolution();
     persistPuzzleState();
     refreshInputUI();
     renderer.setState(editorState);
+  }
+
+  // Rapid Wizard Tap: tapping a color swatch fills active cell and auto-advances!
+  function handlePaletteTap(colorId) {
+    selectedColor = colorId;
+    if (activeTab === 'input' && inputSubMode === 'wizard') {
+      const order = getWizardOrder();
+      const step = order[wizardStepIdx];
+      const perFace = puzzle.faces[step.faceIdx].count;
+      const globalIdx = step.faceIdx * perFace + wizardCellIdx;
+
+      paintUndoStack.push(editorState.slice());
+      if (paintUndoStack.length > 50) paintUndoStack.shift();
+      editorState[globalIdx] = colorId;
+      invalidateSolution();
+      persistPuzzleState();
+      renderer.setState(editorState);
+
+      if (wizardCellIdx + 1 < perFace) {
+        wizardCellIdx++;
+        refreshInputUI();
+        highlightActiveWizardFace3D();
+      } else {
+        // Finished this face! Auto-advance to next face with rotation prompt
+        refreshInputUI();
+        if (wizardStepIdx + 1 < order.length) {
+          const nextStep = order[wizardStepIdx + 1];
+          showToast(`✅ Xong ${step.title.split(':')[0]}! Chuyển sang ${nextStep.title}`);
+          clearTimeout(wizardAutoTimer);
+          wizardAutoTimer = setTimeout(() => {
+            selectWizardStep(wizardStepIdx + 1, true);
+          }, 300);
+        } else {
+          const v = puzzle.validate(editorState);
+          if (v.valid) {
+            showToast('🎉 Đã nhập đủ tất cả các mặt — Sẵn sàng giải ngay!');
+          } else {
+            showToast('Đã nhập tới ô cuối — kiểm tra lại thông báo màu bên dưới nhé!');
+          }
+        }
+      }
+    } else {
+      renderPalette();
+    }
   }
 
   function invalidateSolution() {
@@ -7609,10 +8256,7 @@ function initApp() {
       .join('');
 
     dom.paletteBar.querySelectorAll('.swatch-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedColor = Number(btn.dataset.cid);
-        renderPalette();
-      });
+      btn.addEventListener('click', () => handlePaletteTap(Number(btn.dataset.cid)));
     });
   }
 
@@ -7632,29 +8276,21 @@ function initApp() {
         const pts = cell.poly.map(p => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).join(' ');
         html += `<polygon class="net-cell" data-idx="${cell.stickerIndex}" points="${pts}" fill="${fill}" stroke="#0F172A" stroke-width="0.045" stroke-linejoin="round" />`;
       }
-      // Subtle face labels for Pyraminx & Skewb
       if (puzzle.id === 'pyraminx') {
         const lbls = [
-          { x: 1.1, y: 1.98, t: 'L (Đỏ)' },
-          { x: 3.1, y: 1.98, t: 'F (Xanh lá)' },
-          { x: 5.1, y: 1.98, t: 'R (Xanh dương)' },
-          { x: 3.1, y: 3.88, t: 'D (Vàng)' },
+          { x: 1.1, y: 1.98, t: 'L' },
+          { x: 3.1, y: 1.98, t: 'F' },
+          { x: 5.1, y: 1.98, t: 'R' },
+          { x: 3.1, y: 3.88, t: 'D' },
         ];
-        for (const l of lbls) {
-          html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="0.22">${l.t}</text>`;
-        }
+        for (const l of lbls) html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="0.22">${l.t}</text>`;
       } else {
         const lbls = [
-          { x: 1.5, y: -0.06, t: 'U · Trắng' },
-          { x: 0.5, y: 0.92, t: 'L · Cam' },
-          { x: 1.5, y: 0.92, t: 'F · Xanh lá' },
-          { x: 2.5, y: 0.92, t: 'R · Đỏ' },
-          { x: 3.5, y: 0.92, t: 'B · Dương' },
-          { x: 1.5, y: 3.18, t: 'D · Vàng' },
+          { x: 1.5, y: -0.06, t: 'U' }, { x: 0.5, y: 0.92, t: 'L' },
+          { x: 1.5, y: 0.92, t: 'F' }, { x: 2.5, y: 0.92, t: 'R' },
+          { x: 3.5, y: 0.92, t: 'B' }, { x: 1.5, y: 3.18, t: 'D' },
         ];
-        for (const l of lbls) {
-          html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="0.18">${l.t}</text>`;
-        }
+        for (const l of lbls) html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="0.18">${l.t}</text>`;
       }
     } else {
       const gap = 0.08;
@@ -7663,27 +8299,19 @@ function initApp() {
         const cid = editorState[cell.stickerIndex];
         const col = puzzle.colors[cid];
         const fill = col ? col.hex : '#334155';
-        const isFixed = puzzle.fixedStickers.includes(cell.stickerIndex);
-        html += `<rect class="net-cell ${isFixed ? 'fixed' : ''}" data-idx="${cell.stickerIndex}" x="${(cell.x + gap / 2).toFixed(3)}" y="${(cell.y + gap / 2).toFixed(3)}" width="${(cell.w - gap).toFixed(3)}" height="${(cell.h - gap).toFixed(3)}" rx="${r}" fill="${fill}" stroke="#0F172A" stroke-width="0.06" />`;
-        if (isFixed) {
-          const faceCode = puzzle.faces[cell.face].code;
-          html += `<text x="${(cell.x + 0.5).toFixed(2)}" y="${(cell.y + 0.63).toFixed(2)}" text-anchor="middle" pointer-events="none" font-size="0.44" font-weight="800" fill="${col ? col.text : '#fff'}" opacity="0.72">${faceCode}</text>`;
-        }
+        html += `<rect class="net-cell" data-idx="${cell.stickerIndex}" x="${(cell.x + gap / 2).toFixed(3)}" y="${(cell.y + gap / 2).toFixed(3)}" width="${(cell.w - gap).toFixed(3)}" height="${(cell.h - gap).toFixed(3)}" rx="${r}" fill="${fill}" stroke="#0F172A" stroke-width="0.06" />`;
       }
-      // Face titles around net for 2x2 and 4x4
       const N = puzzle.id === '2x2' ? 2 : puzzle.id === '4x4' ? 4 : 3;
       const fLabels = [
-        { x: 1.5 * N, y: -0.05, t: 'U (Trắng)' },
+        { x: 1.5 * N, y: -0.05, t: 'U (Trên)' },
         { x: 0.5 * N, y: 0.92 * N, t: 'L' },
         { x: 1.5 * N, y: 0.92 * N, t: 'F' },
         { x: 2.5 * N, y: 0.92 * N, t: 'R' },
         { x: 3.5 * N, y: 0.92 * N, t: 'B' },
-        { x: 1.5 * N, y: 3.16 * N, t: 'D (Vàng)' },
+        { x: 1.5 * N, y: 3.16 * N, t: 'D (Dưới)' },
       ];
-      if (N !== 3) {
-        for (const l of fLabels) {
-          html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="${N * 0.22}">${l.t}</text>`;
-        }
+      for (const l of fLabels) {
+        html += `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="net-face-label" font-size="${N * 0.22}">${l.t}</text>`;
       }
     }
 
@@ -7698,10 +8326,10 @@ function initApp() {
     if (v.valid) {
       if (puzzle.isSolved(editorState)) {
         dom.validBanner.className = 'valid-banner info';
-        dom.validBanner.innerHTML = '✨ Khối Rubik hiện đang ở trạng thái <strong>đã giải xong</strong>. Bấm <strong>Xáo trộn</strong> hoặc tô màu trạng thái khối thật của bạn!';
+        dom.validBanner.innerHTML = '✨ Khối đang ở trạng thái <strong>đã giải xong</strong>. Bấm <strong>🧹 Nhập mới</strong> để nhập khối thật từng mặt hoặc bấm <strong>🎲 Xáo trộn</strong> để luyện tập!';
       } else {
         dom.validBanner.className = 'valid-banner ok';
-        dom.validBanner.innerHTML = '✅ <strong>Trạng thái hợp lệ 100%!</strong> Chọn chế độ Giải nhanh nhất hoặc Hướng dẫn cổ điển bên dưới.';
+        dom.validBanner.innerHTML = '✅ <strong>Trạng thái hợp lệ 100%!</strong> Bấm <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong> bên dưới.';
       }
       dom.btnSolveFast.disabled = false;
       dom.btnSolveClassic.disabled = false;
@@ -7715,7 +8343,8 @@ function initApp() {
 
   function refreshInputUI() {
     renderPalette();
-    render2DNet();
+    if (inputSubMode === 'wizard') renderWizard();
+    else render2DNet();
     renderValidation();
     dom.btnUndoPaint.disabled = paintUndoStack.length === 0;
   }
@@ -7729,7 +8358,7 @@ function initApp() {
     persistPuzzleState();
     refreshInputUI();
     renderer.setState(editorState);
-    showToast(`Đã xáo trộn (${moves.length} bước): ${moves.slice(0, 8).join(' ')}${moves.length > 8 ? '…' : ''}`);
+    showToast(`Đã xáo trộn (${moves.length} bước): ${moves.slice(0, 7).join(' ')}${moves.length > 7 ? '…' : ''}`);
   });
 
   dom.btnCamera.addEventListener('click', () => {
@@ -7746,23 +8375,22 @@ function initApp() {
     showToast('Đã đặt lại về trạng thái giải xong.');
   });
 
-  dom.btnClear.addEventListener('click', () => {
+  dom.btnClearAll.addEventListener('click', () => {
     paintUndoStack.push(editorState.slice());
     editorState = new Array(puzzle.stickers.length).fill(-1);
-    // Keep fixed centers on 3x3
-    for (const idx of puzzle.fixedStickers) {
-      editorState[idx] = Math.floor(idx / 9);
-    }
     invalidateSolution();
     persistPuzzleState();
-    refreshInputUI();
     renderer.setState(editorState);
-    showToast('Đã xoá màu các ô để bạn tô lại từ đầu.');
+    setInputSubMode('wizard');
+    selectWizardStep(0, false);
+    refreshInputUI();
+    showToast('Đã xoá trống tất cả các ô — hãy chọn màu nhập từ Mặt 1/6!');
   });
 
   dom.btnUndoPaint.addEventListener('click', () => {
     if (paintUndoStack.length === 0) return;
     editorState = paintUndoStack.pop();
+    if (inputSubMode === 'wizard' && wizardCellIdx > 0) wizardCellIdx--;
     invalidateSolution();
     persistPuzzleState();
     refreshInputUI();
@@ -7808,7 +8436,7 @@ function initApp() {
     if (bookmarks.length > 15) bookmarks = bookmarks.slice(0, 15);
     OfflineStorage.set(STORAGE_KEY_SAVED, bookmarks);
     refreshBookmarks();
-    showToast(`Đã lưu thế ${puzzle.shortName} vào bộ nhớ cache!`);
+    showToast(`Đã lưu thế ${puzzle.shortName} vào cache!`);
   });
 
   // ---------- SOLVING ----------
@@ -7826,7 +8454,6 @@ function initApp() {
     solveMode = mode;
     stopPlayback();
 
-    // Defer 20ms so button click paints cleanly (especially first-time Kociemba init)
     showToast(mode === 'fast' ? 'Đang tìm lời giải ngắn nhất...' : 'Đang tạo hướng dẫn cổ điển từ mặt Trắng...');
     setTimeout(() => {
       const res = mode === 'fast' ? puzzle.solveFast(editorState) : puzzle.solveClassic(editorState);
@@ -7834,23 +8461,30 @@ function initApp() {
         showToast(res.error || 'Không thể tìm thấy lời giải.');
         return;
       }
-      const built = buildTimeline(puzzle, editorState, res.stages);
+      const startState = res.startState ? puzzle.cloneState(res.startState) : puzzle.cloneState(editorState);
+      const built = buildTimeline(puzzle, startState, res.stages);
+      if (res.wasReoriented && built.timeline[0]) {
+        built.timeline[0].comment =
+          '🧭 Ứng dụng đã tự động xoay khối 3D đưa mặt tâm TRẮNG lên trên cùng (U) và tâm XANH LÁ hướng về phía bạn (F) để đúng chuẩn phương pháp cổ điển. Hãy cầm khối Rubik thật khớp theo hình 3D rồi bấm "Tiếp ▶"!';
+      }
       solution = {
         mode,
         stages: res.stages,
         timeline: built.timeline,
         totalMoves: built.totalMoves,
         timeMs: res.timeMs,
-        initialState: puzzle.cloneState(editorState),
+        initialState: startState,
       };
       currentStep = 0;
       switchTab('solve');
       refreshSolveUI();
       renderCurrentStepVisual(false);
+      // Scroll gently to top so 3D + controls are perfectly framed
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(
         mode === 'fast'
-          ? `⚡ Xong! Tìm thấy lời giải ${built.totalMoves} bước (${res.timeMs}ms)`
-          : `🎓 Xong! Hướng dẫn cổ điển ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
+          ? `⚡ Xong! ${built.totalMoves} bước (${res.timeMs}ms)`
+          : `🎓 Xong! ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
       );
     }, 20);
   }
@@ -7876,11 +8510,13 @@ function initApp() {
     const item = solution.timeline[currentStep];
     const nextItem = solution.timeline[currentStep + 1] || null;
 
-    // Gentle camera angle hint if Auto-Tilt is enabled
-    if (prefs.autoTilt && item.preferredView) {
-      renderer.setView(item.preferredView.rx, item.preferredView.ry, true);
-    } else if (prefs.autoTilt && currentStep === 0 && puzzle.id !== 'pyraminx') {
-      renderer.setView(26, -34, true);
+    // Only auto-tilt camera if Auto-Tilt is ON and 3D is NOT locked!
+    if (prefs.autoTilt && !prefs.lock3D) {
+      if (item.preferredView) {
+        renderer.setView(item.preferredView.rx, item.preferredView.ry, true);
+      } else if (currentStep === 0 && puzzle.id !== 'pyraminx') {
+        renderer.setView(26, -34, true);
+      }
     }
 
     if (animateFromPrev && direction === 1 && item.move) {
@@ -7896,7 +8532,6 @@ function initApp() {
         if (isPlaying) scheduleNextAutoStep();
       });
     } else if (animateFromPrev && direction === -1) {
-      // Stepping backward: animate inverse of the move we just undid
       const undoneItem = solution.timeline[currentStep + 1];
       if (undoneItem && undoneItem.move) {
         isAnimating = true;
@@ -7945,7 +8580,7 @@ function initApp() {
       renderCurrentStepVisual(false);
     }
     isPlaying = true;
-    dom.btnPlay.innerHTML = '⏸ Tạm dừng';
+    dom.btnPlay.innerHTML = '⏸ Dừng';
     dom.btnPlay.classList.add('playing');
     stepForward();
   }
@@ -7997,7 +8632,7 @@ function initApp() {
 
   function updateSpeedLabel() {
     const ms = prefs.speedMs;
-    dom.speedLabel.textContent = ms <= 220 ? 'Nhanh' : ms >= 520 ? 'Chậm (dễ học)' : 'Vừa phải';
+    dom.speedLabel.textContent = ms <= 220 ? 'Nhanh' : ms >= 520 ? 'Chậm' : 'Vừa';
   }
 
   dom.speedRange.addEventListener('input', () => {
@@ -8024,12 +8659,11 @@ function initApp() {
     dom.btnModeFast.classList.toggle('active', solution.mode === 'fast');
     dom.btnModeClassic.classList.toggle('active', solution.mode === 'classic');
 
-    dom.solveSummaryStat.innerHTML =
+    dom.solveSummaryStat.textContent =
       solution.mode === 'fast'
-        ? `⚡ <strong>${solution.totalMoves} bước</strong> • Giải trong ${solution.timeMs}ms`
-        : `🎓 <strong>${solution.stages.length} giai đoạn</strong> • ${solution.totalMoves} bước có bình luận chi tiết`;
+        ? `⚡ Nhanh nhất (${solution.totalMoves} bước · ${solution.timeMs}ms)`
+        : `🎓 Cổ điển (${solution.stages.length} giai đoạn)`;
 
-    // Show embedded Notation Definition Guide directly inside Classic mode (per user requirement!)
     dom.inlineNotationBox.style.display = solution.mode === 'classic' ? 'block' : 'none';
     if (solution.mode === 'classic') {
       dom.inlineNotationGrid.innerHTML = puzzle.notation
@@ -8049,7 +8683,6 @@ function initApp() {
       });
     }
 
-    // Build clickable Stage Accordion list
     let stepCursor = 1;
     dom.stagesList.innerHTML = solution.stages
       .map((st, sIdx) => {
@@ -8102,8 +8735,6 @@ function initApp() {
     dom.btnNext.disabled = currentStep >= solution.totalMoves;
     dom.btnLast.disabled = currentStep >= solution.totalMoves;
 
-    // Populate Commentary Card
-    // If at step 0, show the preview of step 1's commentary with intro note
     const activeInfo = currentStep === 0 && solution.timeline[1] ? solution.timeline[1] : item;
     dom.commentStageBadge.textContent = activeInfo.stageTitle;
     dom.commentSubTitle.textContent =
@@ -8115,7 +8746,7 @@ function initApp() {
 
     if (activeInfo.formulaName) {
       dom.commentFormula.style.display = 'inline-block';
-      dom.commentFormula.textContent = `Công thức: ${activeInfo.formulaName}`;
+      dom.commentFormula.textContent = activeInfo.formulaName;
     } else {
       dom.commentFormula.style.display = 'none';
     }
@@ -8128,18 +8759,12 @@ function initApp() {
       dom.commentTip.style.display = 'none';
     }
 
-    // Move chips for the current sub-step
     const subMoves = activeInfo.subStepMoves || [];
     const baseGlobalStep = currentStep === 0 ? 1 : currentStep - activeInfo.moveInSubStep;
     dom.commentMoveChips.innerHTML = subMoves
       .map((mv, idx) => {
         const gStep = baseGlobalStep + idx;
-        const cls =
-          gStep === currentStep
-            ? 'active'
-            : gStep < currentStep
-              ? 'done'
-              : '';
+        const cls = gStep === currentStep ? 'active' : gStep < currentStep ? 'done' : '';
         return `<button type="button" class="move-chip ${cls}" data-step="${gStep}" title="${describeMoveVi(activePuzzleId, mv)}">${mv}</button>`;
       })
       .join('');
@@ -8147,7 +8772,6 @@ function initApp() {
       btn.addEventListener('click', () => jumpToStep(Number(btn.dataset.step)));
     });
 
-    // Highlight active stage & substep in accordion
     dom.stagesList.querySelectorAll('.stage-acc').forEach(acc => {
       const s = Number(acc.dataset.start);
       const e = Number(acc.dataset.end);
@@ -8176,24 +8800,22 @@ function initApp() {
     updateStageHud(moveStr);
     showToast(`Mô phỏng: ${moveStr} — ${describeMoveVi(activePuzzleId, moveStr)}`);
 
-    renderer.animateMove(moveStr, 520, () => {
+    renderer.animateMove(moveStr, 500, () => {
       const after = puzzle.applyMove(demoBase, moveStr);
       renderer.setState(after);
       setTimeout(() => {
-        // Animate back smoothly so user sees the twist clearly!
         const inv = puzzle.invertMove(moveStr);
-        renderer.animateMove(inv, 420, () => {
+        renderer.animateMove(inv, 400, () => {
           renderer.setState(savedState);
           updateStageHud(null);
           demoBusy = false;
         });
-      }, 450);
+      }, 420);
     });
   }
 
   // ---------- GUIDE & BOOKMARKS TAB ----------
   function refreshGuideUI() {
-    // Group notation entries by `group`
     const groups = new Map();
     for (const item of puzzle.notation) {
       if (!groups.has(item.group)) groups.set(item.group, []);
@@ -8221,7 +8843,6 @@ function initApp() {
       btn.addEventListener('click', () => demoNotationMove(btn.dataset.demo));
     });
 
-    // Classic roadmap cheat-sheet
     const roadmaps = {
       '3x3': [
         '1. Chữ thập Trắng (Mặt Trên U): Đưa 4 cạnh Trắng lên mặt trên khớp tâm 4 mặt bên.',
@@ -8238,16 +8859,16 @@ function initApp() {
         '3. Lật 4 góc Vàng hoàn tất: Lặp Sexy Move (R U R\' U\') tại góc DFR, chỉ xoay D chuyển góc.',
       ],
       '4x4': [
-        '1. Gom 6 mặt tâm 2×2: Bắt đầu từ tâm Trắng trên cùng (U) → Vàng (D) → Xanh lá (F) → Đỏ (R) → Xanh dương & Cam.',
-        '2. Ghép 12 cặp cạnh: Cắt lát ngang (2U) kết hợp công thức lật cạnh (R U R\' F R\' F\' R) để ghép 12 đôi cạnh.',
-        '3. Xử lý lỗi Parity: Khắc phục OLL Parity (lật lẻ 1 cạnh) và PLL Parity (2R2 U2 2R2 Uw2 2R2 2U2) nếu có.',
+        '1. Gom 6 mặt tâm 2×2: Từ tâm Trắng trên cùng (U) → Vàng (D) → Xanh lá (F) → Đỏ (R) → Xanh dương & Cam.',
+        '2. Ghép 12 cặp cạnh: Cắt lát ngang (2U) kết hợp công thức lật cạnh (R U R\' F R\' F\' R).',
+        '3. Xử lý lỗi Parity: OLL Parity (lật lẻ 1 cạnh) và PLL Parity (2R2 U2 2R2 Uw2 2R2 2U2) nếu có.',
         '4. Giải phần 3×3: Chỉ xoay 6 mặt ngoài theo đúng 7 bước cổ điển từ mặt Trắng!',
       ],
       'pyraminx': [
         '1. Xoay đúng 4 chóp nhỏ (u, l, r, b) trùng màu với mảnh tâm ngay kề nó.',
         '2. Xoay 3 góc đáy (L, R, B) gom 3 tâm màu Vàng về cùng mặt đáy D.',
         '3. Chèn 3 viên cạnh Vàng từ tầng trên xuống hoàn thiện mặt đáy.',
-        '4. Xoay tâm đỉnh U khớp tầng dưới và giải 3 cạnh cuối (Sledgehammer / Hoán vị 3 cạnh).',
+        '4. Xoay tâm đỉnh U khớp tầng dưới và giải 3 cạnh cuối.',
       ],
       'skewb': [
         '1. Hoàn thiện mặt Trắng (tâm hình thoi + 4 góc xung quanh khớp màu viền).',
@@ -8265,7 +8886,7 @@ function initApp() {
 
   function refreshBookmarks() {
     if (bookmarks.length === 0) {
-      dom.bookmarksList.innerHTML = '<p class="muted-note">Chưa có thế Rubik nào được lưu. Bạn có thể bấm nút <strong>💾 Lưu</strong> ở tab Nhập màu để lưu lại các thế khó!</p>';
+      dom.bookmarksList.innerHTML = '<p class="muted-note">Chưa có thế Rubik nào được lưu. Bấm nút <strong>💾 Lưu</strong> ở tab Nhập màu để lưu lại các thế khó!</p>';
       return;
     }
     dom.bookmarksList.innerHTML = bookmarks
@@ -8314,10 +8935,17 @@ function initApp() {
     renderer.setState(editorState);
     refreshInputUI();
     refreshBookmarks();
-    showToast('Đã xoá sạch dữ liệu lưu tạm trong cache trình duyệt!');
+    showToast('Đã xoá sạch dữ liệu lưu tạm trong cache!');
   });
 
-  // ---------- STAGE VIEW CONTROLS & THEME ----------
+  // ---------- STAGE VIEW CONTROLS & 3D LOCK & THEME ----------
+  dom.btnLock3D.addEventListener('click', () => {
+    prefs.lock3D = !prefs.lock3D;
+    applyLock3DState();
+    persistPrefs();
+    showToast(prefs.lock3D ? '🔒 Đã khoá cố định góc nhìn 3D (không bị xoay nhầm).' : '🔓 Đã mở khoá — bạn có thể vuốt xoay khối 3D tự do.');
+  });
+
   dom.btnViewTop.addEventListener('click', () => renderer.setView(puzzle.id === 'pyraminx' ? 18 : 26, puzzle.id === 'pyraminx' ? -12 : -34, true));
   dom.btnViewBottom.addEventListener('click', () => renderer.setView(-30, 32, true));
   dom.btnViewBack.addEventListener('click', () => renderer.setView(22, 146, true));
@@ -8330,13 +8958,6 @@ function initApp() {
     persistPrefs();
   });
 
-  dom.btnToggle3dPaint.classList.add('active');
-  dom.btnToggle3dPaint.addEventListener('click', () => {
-    const on = dom.btnToggle3dPaint.classList.toggle('active');
-    renderer.interactivePaint = activeTab === 'input' && on;
-    showToast(on ? 'Đã bật chạm trực tiếp trên khối 3D để tô màu.' : 'Đã tắt tô trực tiếp 3D (chỉ xoay nhìn).');
-  });
-
   dom.btnTheme.addEventListener('click', () => {
     prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = prefs.theme;
@@ -8345,7 +8966,6 @@ function initApp() {
   });
   dom.btnTheme.textContent = prefs.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
 
-  // Keyboard shortcuts on desktop (Left/Right arrows, Space for play/pause)
   window.addEventListener('keydown', e => {
     if (activeTab !== 'solve' || !solution) return;
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
@@ -8354,10 +8974,11 @@ function initApp() {
     else if (e.key === ' ') { e.preventDefault(); isPlaying ? stopPlayback() : startPlayback(); }
   });
 
-  // Boot initial puzzle!
+  // Boot initial puzzle & input submode!
   renderPuzzleTabs();
   renderer.setPuzzle(puzzle, editorState);
-  refreshInputUI();
+  applyLock3DState();
+  setInputSubMode(inputSubMode);
   refreshSolveUI();
   refreshGuideUI();
 }
@@ -8373,9 +8994,11 @@ if (document.readyState === 'loading') {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').then(function() {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function() {
+      return navigator.serviceWorker.ready;
+    }).then(function() {
       var b = document.getElementById('storage-badge');
-      if (b) { b.textContent = 'Offline PWA ✓'; b.title = 'Đã lưu vào bộ nhớ Offline — tắt mạng vẫn mở được!'; }
+      if (b) { b.textContent = 'Offline PWA ✓'; b.title = 'Đã lưu hoàn toàn vào bộ nhớ Offline của thiết bị!'; }
     }).catch(function() {});
   });
 }
