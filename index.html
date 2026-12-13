@@ -701,17 +701,153 @@ button, input, select {
   font-size: 12.5px;
 }
 
-/* Validation Banner */
+/* Validation Banner & Error Diagnostic Inspector */
 .valid-banner {
   border-radius: 10px;
   padding: 8px 10px;
   font-size: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   border: 1px solid transparent;
 }
 .valid-banner.ok { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: var(--text); }
-.valid-banner.error { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.4); color: var(--text); }
+.valid-banner.error { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: var(--text); }
 .valid-banner.info { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.35); color: var(--text); }
+
+.valid-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-diag-toggle {
+  border: 1px solid var(--red);
+  background: rgba(239, 68, 68, 0.22);
+  color: var(--text);
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.diag-panel {
+  background: var(--bg-elev);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-left: 4px solid var(--red);
+  border-radius: 11px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.diag-headline {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red);
+  margin: 0 0 4px;
+}
+
+.diag-explain {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.diag-quickfix-box {
+  background: var(--green-soft);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  border-radius: 9px;
+  padding: 8px 9px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.diag-suspect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.diag-suspect-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 9px;
+}
+.diag-suspect-card.top {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.07);
+}
+
+.diag-sus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.diag-sus-label {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.diag-sus-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.diag-suspect-card.top .diag-sus-tag {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.diag-sus-detail {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.diag-sus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.btn-diag-act {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-diag-act.focus {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.btn-diag-act.fix {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
 
 /* Big Solve CTAs */
 .solve-cta-grid {
@@ -1424,6 +1560,7 @@ button, input, select {
         </details>
 
         <div id="valid-banner" class="valid-banner info"></div>
+        <div id="diag-panel" class="diag-panel" style="display:none;"></div>
 
         <div class="solve-cta-grid">
           <button id="btn-solve-fast" type="button" class="btn-cta fast">
@@ -6624,6 +6761,915 @@ return { PUZZLE_4X4 };
 })();
 
 
+__M['diagnose'] = (function() {
+// Smart Input Error Diagnostics for all 5 Rubik Puzzles (3x3, 2x2, 4x4, Pyraminx, Skewb)
+// Pinpoints exact invalid stickers/pieces, detects 1-sticker mispaints automatically,
+// analyzes Corner Twist / Edge Flip / Parity suspects, computes 3D focus views, and builds safe quick-fix patches.
+
+const { permParity } = __M['common'];
+const { stateToCubie3x3 } = __M['cube3x3'];
+
+const FACE_SHORT_CUBE = ['Trên(U)', 'Phải(R)', 'Trước(F)', 'Dưới(D)', 'Trái(L)', 'Sau(B)'];
+const FACE_SHORT_PYRA = ['Trước(F)', 'Trái(L)', 'Phải(R)', 'Đáy(D)'];
+
+function stickerPosLabel(puzzle, idx) {
+  const st = puzzle.stickers[idx];
+  if (!st) return `Ô #${idx + 1}`;
+  const perFace = puzzle.faces[st.face].count;
+  const local = idx - st.face * perFace;
+  const fName = puzzle.id === 'pyraminx' ? FACE_SHORT_PYRA[st.face] : FACE_SHORT_CUBE[st.face];
+  return `${fName} ô ${local + 1}`;
+}
+
+function viewForStickers(puzzle, indices) {
+  if (!indices || indices.length === 0) return { rx: 26, ry: -34 };
+  let sx = 0, sy = 0, sz = 0;
+  for (const idx of indices) {
+    const st = puzzle.stickers[idx];
+    if (!st) continue;
+    sx += st.center[0];
+    sy += st.center[1];
+    sz += st.center[2];
+  }
+  const n = indices.length || 1;
+  sx /= n; sy /= n; sz /= n;
+  const horiz = Math.hypot(sx, sz);
+  const ry = Math.round((Math.atan2(-sx, sz) * 180) / Math.PI);
+  const rx = Math.max(-72, Math.min(72, Math.round((Math.atan2(sy, horiz) * 180) / Math.PI)));
+  return { rx, ry };
+}
+
+function colorName(puzzle, cid) {
+  return puzzle.colors[cid] ? puzzle.colors[cid].name : 'Trống';
+}
+
+// Build a corner twist patch that rotates 3 sticker values [s0, s1, s2] by `dir` (+1 or +2 mod 3)
+// dir = +1 (twist CW: new[s0]=old[s2], new[s1]=old[s0], new[s2]=old[s1])
+// dir = +2 (twist CCW: new[s0]=old[s1], new[s1]=old[s2], new[s2]=old[s0])
+function buildCornerTwistPatch(state, st3, dir) {
+  const [a, b, c] = st3;
+  if (dir === 1) {
+    return [
+      { idx: a, color: state[c] },
+      { idx: b, color: state[a] },
+      { idx: c, color: state[b] },
+    ];
+  }
+  return [
+    { idx: a, color: state[b] },
+    { idx: b, color: state[c] },
+    { idx: c, color: state[a] },
+  ];
+}
+
+function applyPatch(state, patch) {
+  const next = state.slice();
+  for (const p of patch) next[p.idx] = p.color;
+  return next;
+}
+
+// Try changing ONE sticker of `overColor` to `underColor` to see if the entire puzzle becomes valid!
+function findSingleStickerFixes(puzzle, state, overColor, underColor) {
+  const hits = [];
+  for (let i = 0; i < state.length; i++) {
+    if (state[i] !== overColor) continue;
+    const test = state.slice();
+    test[i] = underColor;
+    if (puzzle.validate(test).valid) {
+      hits.push({
+        idx: i,
+        label: stickerPosLabel(puzzle, i),
+        desc: `${stickerPosLabel(puzzle, i)}: đang là ${colorName(puzzle, overColor)} → đổi thành ${colorName(puzzle, underColor)}`,
+        stickers: [i],
+        patch: [{ idx: i, color: underColor }],
+        view: viewForStickers(puzzle, [i]),
+      });
+    }
+  }
+  return hits;
+}
+
+// Generic corner/edge descriptors for 2x2, 3x3, 4x4
+const CORNERS_2X2_DESC = [
+  { name: 'URF (Trên-Phải-Trước)', stickers: [3, 4, 9],    colors: [0, 1, 2] },
+  { name: 'UFL (Trên-Trước-Trái)', stickers: [2, 8, 17],   colors: [0, 2, 4] },
+  { name: 'ULB (Trên-Trái-Sau)',   stickers: [0, 16, 21],  colors: [0, 4, 5] },
+  { name: 'UBR (Trên-Sau-Phải)',   stickers: [1, 20, 5],   colors: [0, 5, 1] },
+  { name: 'DFR (Dưới-Trước-Phải)', stickers: [13, 11, 6],  colors: [3, 2, 1] },
+  { name: 'DLF (Dưới-Trái-Trước)', stickers: [12, 19, 10], colors: [3, 4, 2] },
+  { name: 'DBL (Dưới-Sau-Trái)',   stickers: [14, 23, 18], colors: [3, 5, 4] },
+  { name: 'DRB (Dưới-Phải-Sau)',   stickers: [15, 7, 22],  colors: [3, 1, 5] },
+];
+
+const CORNERS_3X3_DESC = [
+  { name: 'URF (Trên-Phải-Trước)', stickers: [8, 9, 20],   colors: [0, 1, 2] },
+  { name: 'UFL (Trên-Trước-Trái)', stickers: [6, 18, 38],  colors: [0, 2, 4] },
+  { name: 'ULB (Trên-Trái-Sau)',   stickers: [0, 36, 47],  colors: [0, 4, 5] },
+  { name: 'UBR (Trên-Sau-Phải)',   stickers: [2, 45, 11],  colors: [0, 5, 1] },
+  { name: 'DFR (Dưới-Trước-Phải)', stickers: [29, 26, 15], colors: [3, 2, 1] },
+  { name: 'DLF (Dưới-Trái-Trước)', stickers: [27, 44, 24], colors: [3, 4, 2] },
+  { name: 'DBL (Dưới-Sau-Trái)',   stickers: [33, 53, 42], colors: [3, 5, 4] },
+  { name: 'DRB (Dưới-Phải-Sau)',   stickers: [35, 17, 51], colors: [3, 1, 5] },
+];
+
+const EDGES_3X3_DESC = [
+  { name: 'UR (Trên-Phải)',  stickers: [5, 10],  colors: [0, 1] },
+  { name: 'UF (Trên-Trước)', stickers: [7, 19],  colors: [0, 2] },
+  { name: 'UL (Trên-Trái)',  stickers: [3, 37],  colors: [0, 4] },
+  { name: 'UB (Trên-Sau)',   stickers: [1, 46],  colors: [0, 5] },
+  { name: 'DR (Dưới-Phải)',  stickers: [32, 16], colors: [3, 1] },
+  { name: 'DF (Dưới-Trước)', stickers: [28, 25], colors: [3, 2] },
+  { name: 'DL (Dưới-Trái)',  stickers: [30, 43], colors: [3, 4] },
+  { name: 'DB (Dưới-Sau)',   stickers: [34, 52], colors: [3, 5] },
+  { name: 'FR (Trước-Phải)', stickers: [23, 12], colors: [2, 1] },
+  { name: 'FL (Trước-Trái)', stickers: [21, 41], colors: [2, 4] },
+  { name: 'BL (Sau-Trái)',   stickers: [50, 39], colors: [5, 4] },
+  { name: 'BR (Sau-Phải)',   stickers: [48, 14], colors: [5, 1] },
+];
+
+const F4 = (f, r, c) => f * 16 + r * 4 + c;
+const CORNERS_4X4_DESC = [
+  { name: 'URF (Trên-Phải-Trước)', stickers: [F4(0, 3, 3), F4(1, 0, 0), F4(2, 0, 3)], colors: [0, 1, 2] },
+  { name: 'UFL (Trên-Trước-Trái)', stickers: [F4(0, 3, 0), F4(2, 0, 0), F4(4, 0, 3)], colors: [0, 2, 4] },
+  { name: 'ULB (Trên-Trái-Sau)',   stickers: [F4(0, 0, 0), F4(4, 0, 0), F4(5, 0, 3)], colors: [0, 4, 5] },
+  { name: 'UBR (Trên-Sau-Phải)',   stickers: [F4(0, 0, 3), F4(5, 0, 0), F4(1, 0, 3)], colors: [0, 5, 1] },
+  { name: 'DFR (Dưới-Trước-Phải)', stickers: [F4(3, 0, 3), F4(2, 3, 3), F4(1, 3, 0)], colors: [3, 2, 1] },
+  { name: 'DLF (Dưới-Trái-Trước)', stickers: [F4(3, 0, 0), F4(4, 3, 3), F4(2, 3, 0)], colors: [3, 4, 2] },
+  { name: 'DBL (Dưới-Sau-Trái)',   stickers: [F4(3, 3, 0), F4(5, 3, 3), F4(4, 3, 0)], colors: [3, 5, 4] },
+  { name: 'DRB (Dưới-Phải-Sau)',   stickers: [F4(3, 3, 3), F4(1, 3, 3), F4(5, 3, 0)], colors: [3, 1, 5] },
+];
+
+const CORNER_COLOR_MAP = (() => {
+  const m = new Map();
+  CORNERS_3X3_DESC.forEach((c, id) => {
+    const [a, b, d] = c.colors;
+    m.set(`${a},${b},${d}`, { id, ori: 0 });
+    m.set(`${d},${a},${b}`, { id, ori: 1 });
+    m.set(`${b},${d},${a}`, { id, ori: 2 });
+  });
+  return m;
+})();
+
+const EDGE_COLOR_MAP = (() => {
+  const m = new Map();
+  EDGES_3X3_DESC.forEach((e, id) => {
+    m.set(`${e.colors[0]},${e.colors[1]}`, { id, ori: 0 });
+    m.set(`${e.colors[1]},${e.colors[0]}`, { id, ori: 1 });
+  });
+  return m;
+})();
+
+// Shared corner analyzer for 2x2, 3x3 (given physical-mapped corners), and 4x4!
+function diagnoseCorners(puzzle, state, cornersDesc, mapStickerToPhys = i => i, colorLookupState = state) {
+  const cp = new Array(8);
+  const co = new Array(8);
+  const seen = new Map(); // pieceId -> slotIdx
+  const badSlots = [];
+  const dupPairs = [];
+
+  for (let i = 0; i < 8; i++) {
+    const [a, b, d] = cornersDesc[i].stickers;
+    const found = CORNER_COLOR_MAP.get(`${colorLookupState[a]},${colorLookupState[b]},${colorLookupState[d]}`);
+    if (!found) {
+      badSlots.push(i);
+    } else {
+      if (seen.has(found.id)) {
+        dupPairs.push([seen.get(found.id), i, found.id]);
+      } else {
+        seen.set(found.id, i);
+      }
+      cp[i] = found.id;
+      co[i] = found.ori;
+    }
+  }
+
+  // 1. Impossible corner(s)
+  if (badSlots.length > 0) {
+    const suspects = badSlots.map(slot => {
+      const physSt = cornersDesc[slot].stickers.map(mapStickerToPhys);
+      const cols = physSt.map(idx => colorName(puzzle, state[idx])).join(' · ');
+      const posTxt = physSt.map(idx => stickerPosLabel(puzzle, idx)).join(' | ');
+      // Check if swapping 2 stickers on this corner fixes the cube (mirror chirality typo!)
+      let swapPatch = null;
+      for (const [x, y] of [[0, 1], [1, 2], [0, 2]]) {
+        const p = [
+          { idx: physSt[x], color: state[physSt[y]] },
+          { idx: physSt[y], color: state[physSt[x]] },
+        ];
+        if (puzzle.validate(applyPatch(state, p)).valid) {
+          swapPatch = { patch: p, label: `🔁 Đổi màu ${stickerPosLabel(puzzle, physSt[x])} ↔ ${stickerPosLabel(puzzle, physSt[y])}` };
+          break;
+        }
+      }
+      return {
+        label: `Góc lỗi tại ${posTxt}`,
+        detail: `3 màu đang nhập: ${cols} (không tồn tại hoặc bị ngược thứ tự kim đồng hồ).`,
+        tag: '❌ Sai bộ màu góc',
+        stickers: physSt,
+        view: viewForStickers(puzzle, physSt),
+        fixLabel: swapPatch ? swapPatch.label : null,
+        patch: swapPatch ? swapPatch.patch : null,
+      };
+    });
+    return {
+      valid: false,
+      errorCode: 'BAD_PIECE',
+      headline: `Phát hiện ${badSlots.length} viên góc bị sai màu hoặc ngược chiều!`,
+      explanation: 'Một viên góc không thể chứa 2 màu giống nhau, 2 màu đối diện nhau (Trắng-Vàng, Đỏ-Cam, Xanh lá-Xanh dương), hoặc 3 màu bị đảo ngược chiều.',
+      highlightStickers: suspects.flatMap(s => s.stickers),
+      singleFix: suspects.length === 1 && suspects[0].patch
+        ? { desc: suspects[0].fixLabel, stickers: suspects[0].stickers, patch: suspects[0].patch, view: suspects[0].view }
+        : null,
+      suspects,
+    };
+  }
+
+  // 2. Duplicate corner(s)
+  if (dupPairs.length > 0) {
+    const suspects = [];
+    for (const [s1, s2] of dupPairs) {
+      for (const slot of [s1, s2]) {
+        const physSt = cornersDesc[slot].stickers.map(mapStickerToPhys);
+        const cols = physSt.map(idx => colorName(puzzle, state[idx])).join(' · ');
+        const posTxt = physSt.map(idx => stickerPosLabel(puzzle, idx)).join(' | ');
+        suspects.push({
+          label: `Góc bị trùng tại ${posTxt}`,
+          detail: `3 màu hiện tại: ${cols} — trùng hệt 1 viên góc khác trên khối!`,
+          tag: '⚠️ Trùng viên góc',
+          stickers: physSt,
+          view: viewForStickers(puzzle, physSt),
+        });
+      }
+    }
+    return {
+      valid: false,
+      errorCode: 'DUPLICATE_PIECE',
+      headline: 'Có 2 viên góc bị nhập trùng màu giống hệt nhau!',
+      explanation: 'Mỗi tổ hợp 3 màu chỉ xuất hiện đúng 1 lần trên khối Rubik. Hãy bấm "Soi 3D" vào 2 góc dưới đây để kiểm tra xem góc nào bạn nhìn nhầm màu (thường hay nhầm Đỏ ↔ Cam).',
+      highlightStickers: suspects.flatMap(s => s.stickers),
+      singleFix: null,
+      suspects,
+    };
+  }
+
+  // 3. Corner twist sum !== 0 (mod 3)!
+  const twistSum = co.reduce((a, b) => a + b, 0) % 3;
+  if (twistSum !== 0) {
+    // If twistSum === 1: total twist is +1 CW -> rotating ONE corner CCW (dir = 2 -> adds +2 mod 3) fixes it!
+    // Wait: let's verify direction of buildCornerTwistPatch against CORNER_COLOR_MAP!
+    // CORNER_COLOR_MAP: [a,b,d]->0, [d,a,b]->1, [b,d,a]->2.
+    // To decrease ori by 1 (e.g. from 1 [d,a,b] -> 0 [a,b,d]): new[0]=old[1], new[1]=old[2], new[2]=old[0] -> dir = 2!
+    // To increase ori by 1 (from 2 [b,d,a] -> 0 [a,b,d]): new[0]=old[2], new[1]=old[0], new[2]=old[1] -> dir = 1!
+    const fixDir = twistSum === 1 ? 2 : 1;
+    const dirWord = twistSum === 1 ? 'NGƯỢC chiều kim đồng hồ 1 nấc' : 'THEO chiều kim đồng hồ 1 nấc';
+
+    // Rank corners: corners whose own ori === twistSum are TOP suspects (fixing them restores ori=0!)
+    const nonZeroCount = co.filter(o => o !== 0).length;
+    const ranked = [];
+    for (let i = 0; i < 8; i++) {
+      const physSt = cornersDesc[i].stickers.map(mapStickerToPhys);
+      const posTxt = physSt.map(idx => stickerPosLabel(puzzle, idx)).join(' · ');
+      const colsTxt = physSt.map(idx => `${stickerPosLabel(puzzle, idx).split(' ')[0]}=${colorName(puzzle, state[idx])}`).join(', ');
+      const patch = buildCornerTwistPatch(state, physSt, fixDir);
+      // Verify whether twisting this corner makes the entire puzzle valid!
+      const fixesAll = puzzle.validate(applyPatch(state, patch)).valid;
+
+      let priority = 2;
+      let tag = 'Cần đối chiếu';
+      if (nonZeroCount === 1 && co[i] !== 0) {
+        priority = 0;
+        tag = '⭐ CHÍNH XÁC GÓC NÀY BỊ XOẮN!';
+      } else if (co[i] === twistSum) {
+        priority = 1;
+        tag = '⭐ Nghi vấn cao (đang lệch cùng chiều lỗi)';
+      } else if (co[i] !== 0) {
+        priority = 1.5;
+        tag = 'Nghi vấn (đang bị xoay lệch)';
+      }
+
+      ranked.push({
+        priority,
+        label: `Góc #${i + 1}: ${posTxt}`,
+        detail: `Màu đang nhập: ${colsTxt}.`,
+        tag,
+        stickers: physSt,
+        view: viewForStickers(puzzle, physSt),
+        fixLabel: fixesAll ? `🔄 Xoay thử góc này (${twistSum === 1 ? 'ngược KĐH' : 'thuận KĐH'})` : null,
+        patch: fixesAll ? patch : null,
+      });
+    }
+    ranked.sort((a, b) => a.priority - b.priority);
+
+    const exactOne = nonZeroCount === 1 ? ranked[0] : null;
+    return {
+      valid: false,
+      errorCode: 'CORNER_TWIST',
+      headline: exactOne
+        ? `Phát hiện chính xác 1 góc bị xoắn lệch trục!`
+        : `Lỗi tổng độ xoắn 8 góc (đang dư +${twistSum} — cần xoay ${dirWord} 1 góc)`,
+      explanation: exactOne
+        ? `Trong 8 viên góc chỉ có duy nhất góc bên dưới đang bị xoay lệch trục. Nếu Rubik thật của bạn bị xoay gãy góc vật lý hãy vặn lại, hoặc nếu bạn nhập xoay nhầm 3 màu của góc đó thì bấm "Xoay thử góc này"!`
+        : `Về mặt toán học, khi khối đang bị xáo trộn thì BẤT KỲ góc nào trong các góc dưới đây đều có thể là góc bạn nhập xoay nhầm 3 màu (hoặc bị vặn góc vật lý). Bấm "🔍 Soi 3D" ở từng góc nghi vấn để đối chiếu nhanh 3 mặt của góc đó với Rubik thật!`,
+      highlightStickers: exactOne ? exactOne.stickers : ranked.filter(r => r.priority <= 1).flatMap(r => r.stickers),
+      singleFix: exactOne && exactOne.patch
+        ? { desc: `Góc duy nhất bị lệch: ${exactOne.label}`, stickers: exactOne.stickers, patch: exactOne.patch, view: exactOne.view }
+        : null,
+      suspects: ranked,
+    };
+  }
+
+  return { valid: true, cp, co };
+}
+
+function diagnoseState(puzzle, state) {
+  const v = puzzle.validate(state);
+  if (v.valid) return { valid: true };
+
+  // =========================================================================
+  // 1. UNPAINTED STICKERS (-1)
+  // =========================================================================
+  const emptyIdxs = [];
+  for (let i = 0; i < state.length; i++) if (state[i] < 0 || state[i] >= puzzle.colors.length) emptyIdxs.push(i);
+  if (emptyIdxs.length > 0) {
+    const byFace = new Map();
+    for (const idx of emptyIdxs) {
+      const f = puzzle.stickers[idx].face;
+      if (!byFace.has(f)) byFace.set(f, []);
+      byFace.get(f).push(idx);
+    }
+    const suspects = [];
+    for (const [f, idxs] of byFace.entries()) {
+      const perFace = puzzle.faces[f].count;
+      const cellNums = idxs.map(i => (i - f * perFace) + 1).join(', ');
+      suspects.push({
+        label: `${puzzle.faces[f].name}: còn thiếu ${idxs.length} ô`,
+        detail: `Các ô chưa tô: ô số ${cellNums}.`,
+        tag: 'Chưa tô màu',
+        stickers: idxs,
+        view: viewForStickers(puzzle, idxs),
+        jumpFaceIdx: f,
+      });
+    }
+    return {
+      valid: false,
+      errorCode: 'EMPTY_CELLS',
+      headline: `Còn ${emptyIdxs.length} ô chưa được tô màu!`,
+      explanation: 'Hãy hoàn thành các ô còn trống dưới đây trước khi giải.',
+      highlightStickers: emptyIdxs,
+      singleFix: null,
+      suspects,
+    };
+  }
+
+  // =========================================================================
+  // 2. COLOR COUNT MISMATCH (+ SMART 1-STICKER AUTO-DETECTOR!)
+  // =========================================================================
+  const expected = puzzle.faces[0].count;
+  const counts = new Array(puzzle.colors.length).fill(0);
+  for (const c of state) counts[c]++;
+  const overs = [];
+  const unders = [];
+  for (let c = 0; c < counts.length; c++) {
+    if (counts[c] > expected) overs.push({ c, diff: counts[c] - expected });
+    else if (counts[c] < expected) unders.push({ c, diff: expected - counts[c] });
+  }
+
+  if (overs.length > 0 || unders.length > 0) {
+    // Magic 1-sticker mispaint detector: when exactly 1 color is +1 and 1 color is -1!
+    if (overs.length === 1 && unders.length === 1 && overs[0].diff === 1 && unders[0].diff === 1) {
+      const fixes = findSingleStickerFixes(puzzle, state, overs[0].c, unders[0].c);
+      if (fixes.length > 0) {
+        const suspects = fixes.map(fx => ({
+          label: `Ô bị tô nhầm tại ${fx.label}`,
+          detail: `Đang tô màu ${colorName(puzzle, overs[0].c)} → đổi thành ${colorName(puzzle, unders[0].c)} sẽ giúp toàn bộ khối Rubik hợp lệ 100%!`,
+          tag: fixes.length === 1 ? '🎯 CHÍNH XÁC Ô NÀY!' : '⭐ Ứng viên sửa 1 ô',
+          stickers: fx.stickers,
+          view: fx.view,
+          fixLabel: `✨ Đổi thành ${colorName(puzzle, unders[0].c)}`,
+          patch: fx.patch,
+        }));
+        return {
+          valid: false,
+          errorCode: 'COUNT_MISMATCH',
+          headline: fixes.length === 1
+            ? `Tìm thấy chính xác 1 ô tô nhầm (${fixes[0].label})!`
+            : `Thừa 1 ô ${colorName(puzzle, overs[0].c)}, thiếu 1 ô ${colorName(puzzle, unders[0].c)} — tìm thấy ${fixes.length} vị trí khả nghi!`,
+          explanation: `Bạn đang có ${counts[overs[0].c]}/${expected} ô ${colorName(puzzle, overs[0].c)} và ${counts[unders[0].c]}/${expected} ô ${colorName(puzzle, unders[0].c)}. Hệ thống đã tự kiểm tra mọi ô và tìm ra chính xác vị trí gây lỗi!`,
+          highlightStickers: suspects.flatMap(s => s.stickers),
+          singleFix: fixes.length === 1 ? fixes[0] : null,
+          suspects,
+        };
+      }
+    }
+
+    const excessStickers = [];
+    for (let i = 0; i < state.length; i++) {
+      if (overs.some(o => o.c === state[i])) excessStickers.push(i);
+    }
+    const overStr = overs.map(o => `${colorName(puzzle, o.c)} (+${o.diff})`).join(', ');
+    const underStr = unders.map(u => `${colorName(puzzle, u.c)} (-${u.diff})`).join(', ');
+    return {
+      valid: false,
+      errorCode: 'COUNT_MISMATCH',
+      headline: `Số lượng ô màu chưa cân đối (mỗi màu cần đúng ${expected} ô)`,
+      explanation: `Đang thừa: ${overStr || 'không'} • Đang thiếu: ${underStr || 'không'}. Hãy kiểm tra lại các ô đang tô màu thừa (đặc biệt hay nhầm Đỏ ↔ Cam hoặc Trắng ↔ Vàng).`,
+      highlightStickers: excessStickers.slice(0, 18),
+      singleFix: null,
+      suspects: overs.map(o => {
+        const idxs = [];
+        for (let i = 0; i < state.length; i++) if (state[i] === o.c) idxs.push(i);
+        return {
+          label: `Màu ${colorName(puzzle, o.c)} đang thừa ${o.diff} ô (${counts[o.c]}/${expected})`,
+          detail: `Vị trí các ô màu ${colorName(puzzle, o.c)}: ${idxs.slice(0, 6).map(i => stickerPosLabel(puzzle, i)).join(', ')}${idxs.length > 6 ? '…' : ''}`,
+          tag: `Thừa +${o.diff}`,
+          stickers: idxs,
+          view: viewForStickers(puzzle, idxs.slice(0, 1)),
+        };
+      }),
+    };
+  }
+
+  // =========================================================================
+  // 3. PUZZLE-SPECIFIC STRUCTURAL DIAGNOSTICS
+  // =========================================================================
+
+  // --- 2x2 ---
+  if (puzzle.id === '2x2') {
+    const cDiag = diagnoseCorners(puzzle, state, CORNERS_2X2_DESC);
+    if (!cDiag.valid) return cDiag;
+  }
+
+  // --- 3x3 ---
+  if (puzzle.id === '3x3') {
+    const centerIdxs = [4, 13, 22, 31, 40, 49];
+    const ctrs = centerIdxs.map(i => state[i]);
+    // 3a. Duplicate center color
+    if (new Set(ctrs).size !== 6) {
+      const seen = new Map();
+      const dupIdxs = [];
+      for (let f = 0; f < 6; f++) {
+        if (seen.has(ctrs[f])) { dupIdxs.push(centerIdxs[seen.get(ctrs[f])], centerIdxs[f]); }
+        else seen.set(ctrs[f], f);
+      }
+      return {
+        valid: false,
+        errorCode: 'BAD_CENTERS',
+        headline: 'Có 2 mặt đang bị trùng màu ô tâm giữa!',
+        explanation: '6 ô tâm ở chính giữa 6 mặt phải là 6 màu hoàn toàn khác nhau.',
+        highlightStickers: dupIdxs,
+        singleFix: null,
+        suspects: dupIdxs.map(idx => ({
+          label: `Ô tâm bị trùng tại ${stickerPosLabel(puzzle, idx)}`,
+          detail: `Đang tô màu ${colorName(puzzle, state[idx])}.`,
+          tag: '❌ Trùng tâm',
+          stickers: [idx],
+          view: viewForStickers(puzzle, [idx]),
+        })),
+      };
+    }
+
+    // 3b. Check opposite center pairs (W opp Y: 0&3, R opp O: 1&4, G opp B: 2&5 -> c1 % 3 === c2 % 3)
+    const oppPairs = [[0, 3, 'Trên (U) ↔ Dưới (D)'], [1, 4, 'Phải (R) ↔ Trái (L)'], [2, 5, 'Trước (F) ↔ Sau (B)']];
+    const badOpps = oppPairs.filter(([f1, f2]) => (ctrs[f1] % 3) !== (ctrs[f2] % 3));
+    if (badOpps.length > 0) {
+      const suspects = badOpps.map(([f1, f2, name]) => ({
+        label: `Cặp tâm đối diện sai: ${name}`,
+        detail: `${FACE_SHORT_CUBE[f1]} là ${colorName(puzzle, ctrs[f1])}, nhưng mặt đối diện ${FACE_SHORT_CUBE[f2]} lại là ${colorName(puzzle, ctrs[f2])} (chuẩn: Trắng↔Vàng, Đỏ↔Cam, Xanh lá↔Xanh dương).`,
+        tag: '❌ Sai cặp đối diện',
+        stickers: [centerIdxs[f1], centerIdxs[f2]],
+        view: viewForStickers(puzzle, [centerIdxs[f1]]),
+      }));
+      return {
+        valid: false,
+        errorCode: 'BAD_CENTERS',
+        headline: '6 ô tâm chưa khớp cặp màu đối diện chuẩn của Rubik!',
+        explanation: 'Rất có thể khi chuyển từ mặt này sang mặt khác bạn đã xoay nhầm hướng khối Rubik. Kiểm tra lại 2 mặt đối diện bị báo đỏ dưới đây!',
+        highlightStickers: suspects.flatMap(s => s.stickers),
+        singleFix: null,
+        suspects,
+      };
+    }
+
+    // Check chirality via a quick dummy validate of solved centers:
+    // Reuse validate on a fake state with all 9 stickers of each face equal to its center!
+    const fakeCenters = new Array(54);
+    for (let f = 0; f < 6; f++) for (let k = 0; k < 9; k++) fakeCenters[f * 9 + k] = ctrs[f];
+    const orientCheck = puzzle.validate(fakeCenters);
+    if (!orientCheck.valid) {
+      return {
+        valid: false,
+        errorCode: 'BAD_CENTERS',
+        headline: 'Thứ tự 6 ô tâm bị ngược gương (trái ↔ phải)!',
+        explanation: 'Các cặp màu đối diện đã đúng, nhưng thứ tự xoay vòng bị ngược chiều (ví dụ khi Trắng ở trên và Xanh lá ở trước, mặt Đỏ phải nằm bên PHẢI chứ không phải bên trái). Có thể bạn đã xoay khối sang PHẢI thay vì sang TRÁI khi nhập các mặt bên!',
+        highlightStickers: centerIdxs,
+        singleFix: null,
+        suspects: [
+          {
+            label: 'Kiểm tra cặp mặt Phải (R) và Trái (L)',
+            detail: `Phải(R) đang có tâm ${colorName(puzzle, ctrs[1])}, Trái(L) có tâm ${colorName(puzzle, ctrs[4])}.`,
+            tag: '⚠️ Ngược chiều',
+            stickers: [13, 40],
+            view: viewForStickers(puzzle, [13]),
+          },
+        ],
+      };
+    }
+
+    const { stickerMapToPhysical } = orientCheck.orient;
+    const whiteTopState = new Array(54);
+    for (let i = 0; i < 54; i++) whiteTopState[i] = state[stickerMapToPhysical[i]];
+    const mapSt = i => stickerMapToPhysical[i];
+
+    // 3c. Diagnose all 8 corners (invalid, duplicate, or twist!)
+    const cDiag = diagnoseCorners(puzzle, state, CORNERS_3X3_DESC, mapSt, whiteTopState);
+    if (!cDiag.valid) return cDiag;
+
+    // 3d. Diagnose all 12 edges (invalid, duplicate, or flip!)
+    const ep = new Array(12);
+    const eo = new Array(12);
+    const seenE = new Map();
+    const badEdges = [];
+    const dupEdges = [];
+    for (let i = 0; i < 12; i++) {
+      const [a, b] = EDGES_3X3_DESC[i].stickers;
+      const f = EDGE_COLOR_MAP.get(`${whiteTopState[a]},${whiteTopState[b]}`);
+      if (!f) badEdges.push(i);
+      else {
+        if (seenE.has(f.id)) dupEdges.push([seenE.get(f.id), i]);
+        else seenE.set(f.id, i);
+        ep[i] = f.id;
+        eo[i] = f.ori;
+      }
+    }
+
+    if (badEdges.length > 0) {
+      const suspects = badEdges.map(slot => {
+        const phys = EDGES_3X3_DESC[slot].stickers.map(mapSt);
+        const posTxt = phys.map(idx => stickerPosLabel(puzzle, idx)).join(' · ');
+        const cols = phys.map(idx => colorName(puzzle, state[idx])).join(' – ');
+        return {
+          label: `Cạnh sai tại ${posTxt}`,
+          detail: `2 màu đang nhập: ${cols} (2 màu trùng nhau hoặc đối diện nhau, không tồn tại!).`,
+          tag: '❌ Sai cặp màu cạnh',
+          stickers: phys,
+          view: viewForStickers(puzzle, phys),
+        };
+      });
+      return {
+        valid: false,
+        errorCode: 'BAD_PIECE',
+        headline: `Phát hiện ${badEdges.length} viên cạnh có cặp màu không tồn tại!`,
+        explanation: 'Một viên cạnh không thể gồm 2 màu giống nhau hoặc 2 màu đối diện nhau (Trắng-Vàng, Đỏ-Cam, Xanh lá-Xanh dương).',
+        highlightStickers: suspects.flatMap(s => s.stickers),
+        singleFix: null,
+        suspects,
+      };
+    }
+
+    if (dupEdges.length > 0) {
+      const suspects = [];
+      for (const [e1, e2] of dupEdges) {
+        for (const slot of [e1, e2]) {
+          const phys = EDGES_3X3_DESC[slot].stickers.map(mapSt);
+          const posTxt = phys.map(idx => stickerPosLabel(puzzle, idx)).join(' · ');
+          const cols = phys.map(idx => colorName(puzzle, state[idx])).join(' – ');
+          suspects.push({
+            label: `Cạnh trùng tại ${posTxt}`,
+            detail: `Cặp màu ${cols} đang xuất hiện 2 lần trên khối.`,
+            tag: '⚠️ Trùng viên cạnh',
+            stickers: phys,
+            view: viewForStickers(puzzle, phys),
+          });
+        }
+      }
+      return {
+        valid: false,
+        errorCode: 'DUPLICATE_PIECE',
+        headline: 'Có 2 viên cạnh bị nhập trùng cặp màu giống hệt nhau!',
+        explanation: 'Bấm "🔍 Soi 3D" vào 2 vị trí cạnh dưới đây để đối chiếu với khối Rubik thật.',
+        highlightStickers: suspects.flatMap(s => s.stickers),
+        singleFix: null,
+        suspects,
+      };
+    }
+
+    // Edge flip sum !== 0 (mod 2)
+    const flipSum = eo.reduce((a, b) => a + b, 0) % 2;
+    if (flipSum !== 0) {
+      const flippedCount = eo.filter(x => x === 1).length;
+      const ranked = [];
+      for (let i = 0; i < 12; i++) {
+        const phys = EDGES_3X3_DESC[i].stickers.map(mapSt);
+        const posTxt = phys.map(idx => stickerPosLabel(puzzle, idx)).join(' · ');
+        const cols = phys.map(idx => `${stickerPosLabel(puzzle, idx).split(' ')[0]}=${colorName(puzzle, state[idx])}`).join(', ');
+        const patch = [
+          { idx: phys[0], color: state[phys[1]] },
+          { idx: phys[1], color: state[phys[0]] },
+        ];
+        const fixesAll = puzzle.validate(applyPatch(state, patch)).valid;
+        let priority = eo[i] === 1 ? (flippedCount === 1 ? 0 : 1) : 2;
+        let tag = flippedCount === 1 && eo[i] === 1
+          ? '⭐ CHÍNH XÁC CẠNH NÀY BỊ LẬT!'
+          : eo[i] === 1 ? '⭐ Nghi vấn cao (đang bị lật)' : 'Cần đối chiếu';
+        ranked.push({
+          priority,
+          label: `Cạnh ${EDGES_3X3_DESC[i].name.split(' ')[0]}: ${posTxt}`,
+          detail: `Màu đang nhập: ${cols}.`,
+          tag,
+          stickers: phys,
+          view: viewForStickers(puzzle, phys),
+          fixLabel: fixesAll ? '🔁 Đảo thử 2 màu cạnh này' : null,
+          patch: fixesAll ? patch : null,
+        });
+      }
+      ranked.sort((a, b) => a.priority - b.priority);
+      const exactOne = flippedCount === 1 ? ranked[0] : null;
+      return {
+        valid: false,
+        errorCode: 'EDGE_FLIP',
+        headline: exactOne ? 'Phát hiện chính xác 1 viên cạnh bị lật ngược!' : `Lỗi cạnh bị lật lẻ (có ${flippedCount} cạnh lật — cần đảo 1 cạnh)`,
+        explanation: exactOne
+          ? 'Trong 12 viên cạnh chỉ có đúng 1 cạnh này đang bị lật ngược màu. Kiểm tra lại 2 mặt của cạnh này trên Rubik thật hoặc bấm đảo nhanh!'
+          : 'Số cạnh bị lật ngược đang là số lẻ. Bạn đã nhập ngược 2 màu của 1 viên cạnh (hoặc có 1 viên cạnh bị tháo lắp ngược). Hãy bấm "🔍 Soi 3D" từng cạnh nghi vấn để đối chiếu!',
+        highlightStickers: exactOne ? exactOne.stickers : ranked.filter(r => r.priority <= 1).flatMap(r => r.stickers),
+        singleFix: exactOne && exactOne.patch
+          ? { desc: `Cạnh bị lật: ${exactOne.label}`, stickers: exactOne.stickers, patch: exactOne.patch, view: exactOne.view }
+          : null,
+        suspects: ranked,
+      };
+    }
+
+    // 3e. Permutation parity mismatch (cp parity !== ep parity)
+    if (permParity(cDiag.cp) !== permParity(ep)) {
+      const suspects = [];
+      // Find any 2-cycles (swapped pairs) in corners or edges — huge clue!
+      for (let i = 0; i < 8; i++) {
+        const j = cDiag.cp[i];
+        if (j > i && cDiag.cp[j] === i) {
+          const stI = CORNERS_3X3_DESC[i].stickers.map(mapSt);
+          const stJ = CORNERS_3X3_DESC[j].stickers.map(mapSt);
+          suspects.push({
+            label: `Cặp góc đang đổi chỗ nhau: ${CORNERS_3X3_DESC[i].name.split(' ')[0]} ↔ ${CORNERS_3X3_DESC[j].name.split(' ')[0]}`,
+            detail: `Góc 1 (${stI.map(x => stickerPosLabel(puzzle, x)).join(', ')}) đang đổi chỗ trực tiếp với Góc 2 (${stJ.map(x => stickerPosLabel(puzzle, x)).join(', ')}).`,
+            tag: '⭐ Nghi vấn đổi chỗ',
+            stickers: [...stI, ...stJ],
+            view: viewForStickers(puzzle, [...stI, ...stJ]),
+          });
+        }
+      }
+      for (let i = 0; i < 12; i++) {
+        const j = ep[i];
+        if (j > i && ep[j] === i) {
+          const stI = EDGES_3X3_DESC[i].stickers.map(mapSt);
+          const stJ = EDGES_3X3_DESC[j].stickers.map(mapSt);
+          suspects.push({
+            label: `Cặp cạnh đang đổi chỗ nhau: ${EDGES_3X3_DESC[i].name.split(' ')[0]} ↔ ${EDGES_3X3_DESC[j].name.split(' ')[0]}`,
+            detail: `Cạnh 1 (${stI.map(x => stickerPosLabel(puzzle, x)).join(', ')}) đang đổi chỗ trực tiếp với Cạnh 2 (${stJ.map(x => stickerPosLabel(puzzle, x)).join(', ')}).`,
+            tag: '⭐ Nghi vấn đổi chỗ',
+            stickers: [...stI, ...stJ],
+            view: viewForStickers(puzzle, [...stI, ...stJ]),
+          });
+        }
+      }
+      // If no clean 2-cycles (fully scrambled), show misplaced corners/edges summary
+      if (suspects.length === 0) {
+        for (let i = 0; i < 8; i++) {
+          if (cDiag.cp[i] !== i) {
+            const phys = CORNERS_3X3_DESC[i].stickers.map(mapSt);
+            suspects.push({
+              label: `Kiểm tra góc ${CORNERS_3X3_DESC[i].name.split(' ')[0]} (${phys.map(x => stickerPosLabel(puzzle, x)).join(' · ')})`,
+              detail: `Màu đang nhập: ${phys.map(x => colorName(puzzle, state[x])).join(' · ')}`,
+              tag: 'Kiểm tra lại',
+              stickers: phys,
+              view: viewForStickers(puzzle, phys),
+            });
+          }
+        }
+      }
+      return {
+        valid: false,
+        errorCode: 'PERM_PARITY',
+        headline: 'Lỗi hoán vị lẻ (Parity): có 2 góc hoặc 2 cạnh bị đổi chỗ!',
+        explanation: 'Trên Rubik 3×3 không thể chỉ đổi chỗ đúng 2 viên góc (hoặc 2 viên cạnh) mà giữ nguyên các viên còn lại. Có thể bạn đã nhập nhầm vị trí của 2 viên giống tông màu, hoặc Rubik thật từng bị bung mảnh lắp nhầm.',
+        highlightStickers: suspects.slice(0, 2).flatMap(s => s.stickers),
+        singleFix: null,
+        suspects: suspects.slice(0, 8),
+      };
+    }
+  }
+
+  // --- 4x4 ---
+  if (puzzle.id === '4x4') {
+    // Check 24 center stickers count
+    const ctrCounts = new Array(6).fill(0);
+    const ctrByColor = Array.from({ length: 6 }, () => []);
+    for (let f = 0; f < 6; f++) {
+      for (const k of [5, 6, 9, 10]) {
+        const idx = f * 16 + k;
+        ctrCounts[state[idx]]++;
+        ctrByColor[state[idx]].push(idx);
+      }
+    }
+    const badCtrOver = ctrCounts.findIndex(c => c > 4);
+    const badCtrUnder = ctrCounts.findIndex(c => c < 4);
+    if (badCtrOver !== -1 || badCtrUnder !== -1) {
+      const idxs = badCtrOver !== -1 ? ctrByColor[badCtrOver] : [];
+      return {
+        valid: false,
+        errorCode: 'BAD_CENTERS',
+        headline: `Các ô tâm 2×2 chưa đủ 4 ô cho mỗi màu!`,
+        explanation: `Trong 24 ô tâm giữa của 6 mặt, màu ${colorName(puzzle, badCtrOver)} đang có ${ctrCounts[badCtrOver]}/4 ô, còn màu ${colorName(puzzle, badCtrUnder)} chỉ có ${ctrCounts[badCtrUnder]}/4 ô.`,
+        highlightStickers: idxs,
+        singleFix: null,
+        suspects: [{
+          label: `Các ô tâm màu ${colorName(puzzle, badCtrOver)} đang thừa (${ctrCounts[badCtrOver]}/4)`,
+          detail: idxs.map(i => stickerPosLabel(puzzle, i)).join(', '),
+          tag: 'Sai màu ô tâm',
+          stickers: idxs,
+          view: viewForStickers(puzzle, idxs.slice(0, 1)),
+        }],
+      };
+    }
+    // Check 8 corners of 4x4 (including exact Corner Twist diagnosis!)
+    const cDiag = diagnoseCorners(puzzle, state, CORNERS_4X4_DESC);
+    if (!cDiag.valid) return cDiag;
+
+    // Check 24 wings of 4x4 (impossible pair or count !== 2)
+    const wingSlots = [
+      [F4(0,1,3), F4(1,0,2)], [F4(0,2,3), F4(1,0,1)],
+      [F4(0,3,1), F4(2,0,1)], [F4(0,3,2), F4(2,0,2)],
+      [F4(0,1,0), F4(4,0,1)], [F4(0,2,0), F4(4,0,2)],
+      [F4(0,0,1), F4(5,0,2)], [F4(0,0,2), F4(5,0,1)],
+      [F4(3,1,3), F4(1,3,1)], [F4(3,2,3), F4(1,3,2)],
+      [F4(3,0,1), F4(2,3,1)], [F4(3,0,2), F4(2,3,2)],
+      [F4(3,1,0), F4(4,3,2)], [F4(3,2,0), F4(4,3,1)],
+      [F4(3,3,1), F4(5,3,2)], [F4(3,3,2), F4(5,3,1)],
+      [F4(2,1,3), F4(1,1,0)], [F4(2,2,3), F4(1,2,0)],
+      [F4(2,1,0), F4(4,1,3)], [F4(2,2,0), F4(4,2,3)],
+      [F4(5,1,3), F4(4,1,0)], [F4(5,2,3), F4(4,2,0)],
+      [F4(5,1,0), F4(1,1,3)], [F4(5,2,0), F4(1,2,3)],
+    ];
+    const badWings = [];
+    const wingByKey = new Map();
+    for (const [a, b] of wingSlots) {
+      const ca = state[a], cb = state[b];
+      if (ca === cb || (ca % 3) === (cb % 3)) {
+        badWings.push([a, b]);
+      } else {
+        const k = ca < cb ? `${ca},${cb}` : `${cb},${ca}`;
+        if (!wingByKey.has(k)) wingByKey.set(k, []);
+        wingByKey.get(k).push([a, b]);
+      }
+    }
+    if (badWings.length > 0) {
+      const suspects = badWings.map(([a, b]) => ({
+        label: `Mảnh cạnh sai tại ${stickerPosLabel(puzzle, a)} · ${stickerPosLabel(puzzle, b)}`,
+        detail: `2 màu đang nhập: ${colorName(puzzle, state[a])} – ${colorName(puzzle, state[b])} (trùng màu hoặc đối diện nhau!).`,
+        tag: '❌ Sai cặp cạnh 4×4',
+        stickers: [a, b],
+        view: viewForStickers(puzzle, [a, b]),
+      }));
+      return {
+        valid: false,
+        errorCode: 'BAD_PIECE',
+        headline: `Phát hiện ${badWings.length} mảnh cạnh 4×4 có cặp màu không tồn tại!`,
+        explanation: 'Kiểm tra lại các mảnh cạnh được đánh dấu đỏ trên khối 3D.',
+        highlightStickers: suspects.flatMap(s => s.stickers),
+        singleFix: null,
+        suspects,
+      };
+    }
+    const overWings = [];
+    for (const [k, list] of wingByKey.entries()) {
+      if (list.length > 2) {
+        const [c1, c2] = k.split(',').map(Number);
+        for (const pair of list) {
+          overWings.push({
+            label: `Cặp cạnh ${colorName(puzzle, c1)}–${colorName(puzzle, c2)} thừa (${list.length}/2): ${stickerPosLabel(puzzle, pair[0])} · ${stickerPosLabel(puzzle, pair[1])}`,
+            detail: `Mỗi cặp màu chỉ có đúng 2 mảnh cạnh trên khối 4×4 — bấm "Soi 3D" để kiểm tra mảnh nào bị nhìn nhầm màu.`,
+            tag: `Thừa (${list.length}/2)`,
+            stickers: pair,
+            view: viewForStickers(puzzle, pair),
+          });
+        }
+      }
+    }
+    if (overWings.length > 0) {
+      return {
+        valid: false,
+        errorCode: 'DUPLICATE_PIECE',
+        headline: 'Có cặp màu cạnh 4×4 xuất hiện nhiều hơn 2 lần!',
+        explanation: 'Mỗi cặp màu cạnh trên Rubik 4×4 chỉ có đúng 2 mảnh. Kiểm tra các vị trí dưới đây để tìm mảnh tô nhầm màu.',
+        highlightStickers: overWings.flatMap(s => s.stickers),
+        singleFix: null,
+        suspects: overWings,
+      };
+    }
+  }
+
+  // --- Skewb & Pyraminx smart single-piece twist/flip tester ---
+  if (puzzle.id === 'pyraminx' || puzzle.id === 'skewb') {
+    const suspects = [];
+    if (puzzle.id === 'pyraminx') {
+      // Find the 6 edge sticker pairs (non-tip, non-center stickers paired by closest 3D center)
+      // On each Pyraminx face (9 stickers), local indices 1, 3, 6 are the 3 edge stickers!
+      const edgeSt = puzzle.stickers.filter(s => s.localIdx === 1 || s.localIdx === 3 || s.localIdx === 6);
+      const paired = new Set();
+      for (const a of edgeSt) {
+        if (paired.has(a.index)) continue;
+        let best = null, bestD = Infinity;
+        for (const b of edgeSt) {
+          if (b.index === a.index || paired.has(b.index)) continue;
+          const d = Math.hypot(a.center[0] - b.center[0], a.center[1] - b.center[1], a.center[2] - b.center[2]);
+          if (d < bestD) { bestD = d; best = b; }
+        }
+        if (best) {
+          paired.add(a.index); paired.add(best.index);
+          const patch = [
+            { idx: a.index, color: state[best.index] },
+            { idx: best.index, color: state[a.index] },
+          ];
+          if (puzzle.validate(applyPatch(state, patch)).valid) {
+            suspects.push({
+              label: `Cạnh nghi vấn lật: ${stickerPosLabel(puzzle, a.index)} · ${stickerPosLabel(puzzle, best.index)}`,
+              detail: `Đang tô ${colorName(puzzle, state[a.index])} – ${colorName(puzzle, state[best.index])}. Đảo 2 màu cạnh này sẽ làm khối Pyraminx hợp lệ 100%!`,
+              tag: '⭐ Cạnh nghi vấn lật',
+              stickers: [a.index, best.index],
+              view: viewForStickers(puzzle, [a.index, best.index]),
+              fixLabel: '🔁 Đảo thử 2 màu cạnh này',
+              patch,
+            });
+          }
+        }
+      }
+      if (suspects.length > 0) {
+        return {
+          valid: false,
+          errorCode: 'EDGE_FLIP',
+          headline: 'Lỗi lật ngược cạnh trên Pyraminx!',
+          explanation: 'Bấm "🔍 Soi 3D" ở từng cạnh nghi vấn dưới đây để đối chiếu 2 mặt của cạnh đó với Pyraminx thật.',
+          highlightStickers: suspects.slice(0, 2).flatMap(s => s.stickers),
+          singleFix: suspects.length === 1 ? { desc: suspects[0].label, stickers: suspects[0].stickers, patch: suspects[0].patch, view: suspects[0].view } : null,
+          suspects,
+        };
+      }
+    }
+    if (puzzle.id === 'skewb') {
+      // Test twisting each of the 8 corners (3 corner stickers per corner)
+      // Group corner stickers by 3D proximity to (±1, ±1, ±1)
+      const verts = [[1,1,1],[-1,1,-1],[-1,-1,1],[1,-1,-1],[-1,1,1],[1,1,-1],[1,-1,1],[-1,-1,-1]];
+      verts.forEach((vv, cid) => {
+        const near = puzzle.stickers
+          .filter(s => s.kind === 'corner' && (s.center[0]*vv[0] + s.center[1]*vv[1] + s.center[2]*vv[2]) > 1.8)
+          .map(s => s.index);
+        if (near.length === 3) {
+          for (const dir of [1, 2]) {
+            const patch = buildCornerTwistPatch(state, near, dir);
+            if (puzzle.validate(applyPatch(state, patch)).valid) {
+              suspects.push({
+                label: `Góc #${cid + 1}: ${near.map(x => stickerPosLabel(puzzle, x)).join(' · ')}`,
+                detail: `Xoay góc này ${dir === 1 ? 'thuận' : 'ngược'} 120° sẽ làm khối Skewb hợp lệ 100%!`,
+                tag: '⭐ Góc nghi vấn xoắn',
+                stickers: near,
+                view: viewForStickers(puzzle, near),
+                fixLabel: `🔄 Xoay thử góc này`,
+                patch,
+              });
+              break;
+            }
+          }
+        }
+      });
+    }
+    if (suspects.length > 0) {
+      return {
+        valid: false,
+        errorCode: 'CORNER_TWIST',
+        headline: v.error || 'Lỗi độ xoắn góc trên khối Skewb!',
+        explanation: 'Bấm "🔍 Soi 3D" ở từng góc nghi vấn dưới đây để đối chiếu nhanh 3 màu của góc đó với khối Skewb thật.',
+        highlightStickers: suspects.slice(0, 2).flatMap(s => s.stickers),
+        singleFix: suspects.length === 1 ? { desc: suspects[0].label, stickers: suspects[0].stickers, patch: suspects[0].patch, view: suspects[0].view } : null,
+        suspects,
+      };
+    }
+  }
+
+  // Fallback: return clear validation error message
+  return {
+    valid: false,
+    errorCode: 'GENERIC',
+    headline: v.error || 'Trạng thái nhập màu chưa hợp lệ.',
+    explanation: 'Hãy kiểm tra lại màu từng mặt bằng cách so sánh khối 3D với Rubik thật trên tay.',
+    highlightStickers: [],
+    singleFix: null,
+    suspects: [],
+  };
+}
+
+return { stickerPosLabel, viewForStickers, diagnoseState };
+})();
+
+
 __M['renderer3d'] = (function() {
 // Pure-JS High-DPI 3D Interactive Polygon Renderer for all 5 Rubik Puzzles (3x3, 2x2, 4x4, Pyraminx, Skewb)
 // Features:
@@ -6672,6 +7718,7 @@ class CubeRenderer3D {
     this.puzzle = null;
     this.state = null;
     this.highlightSet = new Set();
+    this.highlightMode = 'info'; // 'info' (cyan) | 'error' (red-orange)
     this.showFaceLabels = true;
     this.interactivePaint = false;
     this.lockRotation = false;
@@ -6720,8 +7767,9 @@ class CubeRenderer3D {
     this.state = state;
   }
 
-  setHighlights(indices) {
+  setHighlights(indices, mode = 'info') {
     this.highlightSet = new Set(indices || []);
+    this.highlightMode = mode;
   }
 
   setPreviewMove(moveStr) {
@@ -7026,15 +8074,18 @@ class CubeRenderer3D {
         ctx.fill();
       }
 
-      // Highlight glow for tutorial target pieces!
+      // Highlight glow for tutorial target pieces (cyan) or error diagnostics (red-orange)!
       if (item.highlighted) {
         ctx.save();
         ctx.beginPath();
         this._traceRoundedPoly(ctx, item.stick2d, 4);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${0.65 + pulse * 0.35})`;
-        ctx.lineWidth = 3 + pulse * 1.5;
-        ctx.shadowColor = '#38BDF8';
-        ctx.shadowBlur = 10;
+        const isErr = this.highlightMode === 'error';
+        ctx.strokeStyle = isErr
+          ? `rgba(239, 68, 68, ${0.72 + pulse * 0.28})`
+          : `rgba(56, 189, 248, ${0.65 + pulse * 0.35})`;
+        ctx.lineWidth = (isErr ? 3.8 : 3) + pulse * 1.6;
+        ctx.shadowColor = isErr ? '#EF4444' : '#38BDF8';
+        ctx.shadowBlur = isErr ? 14 : 10;
         ctx.stroke();
         ctx.restore();
       }
@@ -7590,6 +8641,7 @@ __M['app'] = (function() {
 // - Compact mobile Solve layout so 3D + step buttons + commentary fit on one screen
 
 const { OfflineStorage, buildTimeline } = __M['common'];
+const { diagnoseState } = __M['diagnose'];
 const { PUZZLE_3X3 } = __M['cube3x3'];
 const { PUZZLE_2X2 } = __M['cube2x2'];
 const { PUZZLE_4X4 } = __M['cube4x4'];
@@ -7730,6 +8782,9 @@ function initApp() {
   let isAnimating = false;
   let paintUndoStack = [];
   let demoBusy = false;
+  let diagExpanded = false;
+  let lastDiag = null;
+  let lastDiagSig = '';
 
   document.documentElement.dataset.theme = prefs.theme;
 
@@ -7770,6 +8825,7 @@ function initApp() {
     paletteBar: $('palette-bar'),
     netSvg: $('net-svg'),
     validBanner: $('valid-banner'),
+    diagPanel: $('diag-panel'),
     btnScramble: $('btn-scramble'),
     btnCamera: $('btn-camera'),
     btnReset: $('btn-reset'),
@@ -8321,9 +9377,116 @@ function initApp() {
     });
   }
 
+  function applyDiagPatch(patch, toastMsg) {
+    if (!patch || patch.length === 0) return;
+    paintUndoStack.push(editorState.slice());
+    if (paintUndoStack.length > 50) paintUndoStack.shift();
+    for (const item of patch) editorState[item.idx] = item.color;
+    invalidateSolution();
+    persistPuzzleState();
+    renderer.setState(editorState);
+    refreshInputUI();
+    showToast(toastMsg || '✨ Đã áp dụng sửa nhanh! (Bấm ↩ Hoàn tác nếu muốn quay lại)');
+  }
+
+  function focusDiagStickers(stickers, view) {
+    renderer.setHighlights(stickers, 'error');
+    if (view) renderer.setView(view.rx, view.ry, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderDiagPanel(diag) {
+    if (!diag || diag.valid || !diagExpanded) {
+      dom.diagPanel.style.display = 'none';
+      dom.diagPanel.innerHTML = '';
+      return;
+    }
+
+    let quickHtml = '';
+    if (diag.singleFix) {
+      quickHtml = `
+        <div class="diag-quickfix-box">
+          <span>🎯 <strong>Gợi ý chính xác:</strong> ${diag.singleFix.desc}</span>
+          <div class="diag-sus-actions">
+            <button type="button" class="btn-diag-act focus" id="btn-diag-qf-view">🔍 Soi 3D</button>
+            <button type="button" class="btn-diag-act fix" id="btn-diag-qf-apply">✨ Sửa ngay</button>
+          </div>
+        </div>`;
+    }
+
+    const listHtml = (diag.suspects || [])
+      .map((s, idx) => {
+        const isTop = s.tag && (s.tag.includes('⭐') || s.tag.includes('🎯') || s.tag.includes('❌'));
+        const primaryFace = s.jumpFaceIdx !== undefined
+          ? s.jumpFaceIdx
+          : (s.stickers && s.stickers.length > 0 && puzzle.stickers[s.stickers[0]] ? puzzle.stickers[s.stickers[0]].face : -1);
+        return `
+          <div class="diag-suspect-card ${isTop ? 'top' : ''}">
+            <div class="diag-sus-top">
+              <span class="diag-sus-label">${s.label}</span>
+              ${s.tag ? `<span class="diag-sus-tag">${s.tag}</span>` : ''}
+            </div>
+            <div class="diag-sus-detail">${s.detail}</div>
+            <div class="diag-sus-actions">
+              <button type="button" class="btn-diag-act focus" data-ds-view="${idx}">🔍 Soi 3D</button>
+              ${primaryFace >= 0 ? `<button type="button" class="btn-diag-act" data-ds-face="${primaryFace}">📋 Tới mặt này</button>` : ''}
+              ${s.patch ? `<button type="button" class="btn-diag-act fix" data-ds-fix="${idx}">${s.fixLabel || '✨ Sửa thử'}</button>` : ''}
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    dom.diagPanel.style.display = 'block';
+    dom.diagPanel.innerHTML = `
+      <div class="diag-headline">🔎 ${diag.headline}</div>
+      <p class="diag-explain">${diag.explanation}</p>
+      ${quickHtml}
+      <div class="diag-suspect-list">${listHtml}</div>
+    `;
+
+    const qfView = document.getElementById('btn-diag-qf-view');
+    const qfApply = document.getElementById('btn-diag-qf-apply');
+    if (qfView && diag.singleFix) {
+      qfView.addEventListener('click', () => focusDiagStickers(diag.singleFix.stickers, diag.singleFix.view));
+    }
+    if (qfApply && diag.singleFix) {
+      qfApply.addEventListener('click', () => applyDiagPatch(diag.singleFix.patch, '✅ Đã sửa vị trí lỗi!'));
+    }
+
+    dom.diagPanel.querySelectorAll('[data-ds-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = diag.suspects[Number(btn.dataset.dsView)];
+        if (s) focusDiagStickers(s.stickers, s.view);
+      });
+    });
+
+    dom.diagPanel.querySelectorAll('[data-ds-face]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fIdx = Number(btn.dataset.dsFace);
+        const order = getWizardOrder();
+        const wIdx = order.findIndex(o => o.faceIdx === fIdx);
+        if (wIdx >= 0) {
+          setInputSubMode('wizard');
+          selectWizardStep(wIdx, true);
+        }
+      });
+    });
+
+    dom.diagPanel.querySelectorAll('[data-ds-fix]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = diag.suspects[Number(btn.dataset.dsFix)];
+        if (s && s.patch) applyDiagPatch(s.patch, '✅ Đã xoay/sửa thử — kiểm tra lại khối 3D nhé!');
+      });
+    });
+  }
+
   function renderValidation() {
     const v = puzzle.validate(editorState);
     if (v.valid) {
+      lastDiag = null;
+      lastDiagSig = '';
+      diagExpanded = false;
+      dom.diagPanel.style.display = 'none';
       if (puzzle.isSolved(editorState)) {
         dom.validBanner.className = 'valid-banner info';
         dom.validBanner.innerHTML = '✨ Khối đang ở trạng thái <strong>đã giải xong</strong>. Bấm <strong>🧹 Nhập mới</strong> để nhập khối thật từng mặt hoặc bấm <strong>🎲 Xáo trộn</strong> để luyện tập!';
@@ -8333,9 +9496,35 @@ function initApp() {
       }
       dom.btnSolveFast.disabled = false;
       dom.btnSolveClassic.disabled = false;
+      if (activeTab === 'input' && inputSubMode === 'wizard') highlightActiveWizardFace3D();
     } else {
+      lastDiag = diagnoseState(puzzle, editorState);
+      const sig = `${activePuzzleId}:${editorState.join(',')}`;
+      // Auto-expand diagnostics once when state transitions to a structural error
+      if (sig !== lastDiagSig) {
+        lastDiagSig = sig;
+        diagExpanded = lastDiag.errorCode !== 'EMPTY_CELLS';
+      }
       dom.validBanner.className = 'valid-banner error';
-      dom.validBanner.innerHTML = `⚠️ <strong>Chưa hợp lệ:</strong> ${v.error}`;
+      dom.validBanner.innerHTML = `
+        <div class="valid-banner-row">
+          <span>⚠️ <strong>Chưa hợp lệ:</strong> ${v.error}</span>
+          <button type="button" id="btn-toggle-diag" class="btn-diag-toggle">${diagExpanded ? '✕ Ẩn soi lỗi' : '🔎 Tìm vị trí lỗi'}</button>
+        </div>`;
+      const btnToggle = document.getElementById('btn-toggle-diag');
+      if (btnToggle) {
+        btnToggle.addEventListener('click', () => {
+          diagExpanded = !diagExpanded;
+          renderValidation();
+          if (diagExpanded && lastDiag && lastDiag.highlightStickers.length > 0) {
+            focusDiagStickers(lastDiag.highlightStickers, lastDiag.suspects[0]?.view || null);
+          }
+        });
+      }
+      renderDiagPanel(lastDiag);
+      if (activeTab === 'input' && diagExpanded && lastDiag.highlightStickers.length > 0) {
+        renderer.setHighlights(lastDiag.highlightStickers, 'error');
+      }
       dom.btnSolveFast.disabled = true;
       dom.btnSolveClassic.disabled = true;
     }
