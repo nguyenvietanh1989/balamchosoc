@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <title>Rubik Master Offline — Giải Nhanh &amp; Hướng Dẫn Cổ Điển 3D</title>
+  <title>Rubik Master Offline — Giải Nhanh &amp; Cổ Điển 3D</title>
   <style>/* Rubik Master Offline — Compact Mobile-First UI (Zero-Scroll Solve Controls + Face Wizard + Dark/Light) */
 
 :root {
@@ -80,6 +80,13 @@ html, body {
 button, input, select {
   font-family: inherit;
   color: inherit;
+}
+
+/* Desktop-only tutorial/commentary area: hidden on mobile (<960px) to keep phone UI ultra-clean & visual-first! */
+@media (max-width: 959px) {
+  .desktop-only {
+    display: none !important;
+  }
 }
 
 /* Header (Compact for iPhone) */
@@ -232,12 +239,17 @@ button, input, select {
 .stage-viewport {
   position: relative;
   width: 100%;
-  height: 192px;
+  height: 216px;
   background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.11), transparent 72%);
+  transition: height 0.25s ease;
+}
+.stage-viewport.frontal {
+  height: 244px;
 }
 
 @media (min-width: 960px) {
-  .stage-viewport { height: 400px; }
+  .stage-viewport,
+  .stage-viewport.frontal { height: 415px; }
 }
 
 #cube-canvas {
@@ -425,35 +437,31 @@ button, input, select {
   color: var(--purple);
 }
 
-/* Guided Face-by-Face Wizard */
-.wizard-section {
+/* Compact Face Bar (Single Unified Rubik Stage!) */
+.wizard-compact-bar {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 9px;
-  margin-bottom: 10px;
+  border-radius: 11px;
+  padding: 8px;
+  margin-bottom: 9px;
 }
 
 .wizard-face-pills {
   display: flex;
   gap: 4px;
-  overflow-x: auto;
-  margin-bottom: 8px;
-  scrollbar-width: none;
+  margin-bottom: 7px;
 }
-.wizard-face-pills::-webkit-scrollbar { display: none; }
 
 .wiz-face-pill {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-muted);
   border-radius: 8px;
-  padding: 5px 6px;
-  font-size: 11px;
-  font-weight: 700;
+  padding: 5px 2px;
+  font-size: 11.5px;
+  font-weight: 800;
   cursor: pointer;
-  white-space: nowrap;
   text-align: center;
 }
 .wiz-face-pill.done {
@@ -467,153 +475,58 @@ button, input, select {
   color: #0b1120;
 }
 
-.wizard-guide-banner {
-  background: var(--accent-soft);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 10px;
-  padding: 7px 9px;
-  margin-bottom: 9px;
-}
-
-.wizard-guide-banner.visual {
+.wizard-ctrl-row {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
 }
 
-.wiz-anim-icon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
+.wiz-step-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wiz-step-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1120;
+}
+.wiz-step-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+.wiz-status-center {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-
-.wiz-anim-icon svg {
-  width: 42px;
-  height: 42px;
-  display: block;
-}
-
-.wiz-arrow-down { animation: arrowBounceDown 1.15s ease-in-out infinite; }
-.wiz-arrow-left { animation: arrowBounceLeft 1.15s ease-in-out infinite; }
-.wiz-arrow-up   { animation: arrowBounceUp 1.15s ease-in-out infinite; }
-
-@keyframes arrowBounceDown {
-  0%, 100% { transform: translateY(-3px); opacity: 0.7; }
-  50% { transform: translateY(3px); opacity: 1; }
-}
-@keyframes arrowBounceLeft {
-  0%, 100% { transform: translateX(3px); opacity: 0.7; }
-  50% { transform: translateX(-3px); opacity: 1; }
-}
-@keyframes arrowBounceUp {
-  0%, 100% { transform: translateY(3px); opacity: 0.7; }
-  50% { transform: translateY(-3px); opacity: 1; }
-}
-
-.wizard-guide-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.wizard-guide-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 6px;
   font-size: 12.5px;
-  margin-bottom: 2px;
 }
 
 .wizard-cell-progress {
   font-size: 10.5px;
   font-weight: 800;
-  background: var(--bg-card);
+  background: var(--accent-soft);
   color: var(--accent);
   padding: 2px 7px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
-.wizard-turn-short {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent);
-}
-
 .btn-wiz-replay {
-  flex-shrink: 0;
   border: 1px solid var(--accent);
-  background: var(--bg-card);
+  background: var(--accent-soft);
   color: var(--accent);
-  border-radius: 8px;
-  padding: 6px 8px;
-  font-size: 11px;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  white-space: nowrap;
-}
-
-.wizard-grid-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 7px;
-}
-
-.wiz-nav-btn {
-  width: 38px;
-  height: 54px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--text);
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.wiz-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-.wizard-face-box {
-  width: 176px;
-  height: 176px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#wizard-face-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.wiz-cell {
-  cursor: pointer;
-  transition: opacity 0.1s ease;
-}
-.wiz-cell:hover { opacity: 0.88; }
-.wiz-cell-cursor {
-  pointer-events: none;
-  animation: wizPulse 1.1s ease-in-out infinite;
-}
-@keyframes wizPulse {
-  0%, 100% { stroke-opacity: 1; }
-  50% { stroke-opacity: 0.45; }
-}
-
-.wizard-helper-tip {
-  text-align: center;
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 /* Action Row */
@@ -673,6 +586,14 @@ button, input, select {
   gap: 3px;
   cursor: pointer;
   transition: transform 0.1s ease, border-color 0.12s ease;
+}
+@media (max-width: 959px) {
+  .palette-bar {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .swatch-name { display: none; }
+  .swatch-dot { width: 26px; height: 26px; }
 }
 .swatch-btn:active { transform: scale(0.95); }
 .swatch-btn.selected {
@@ -902,25 +823,19 @@ button, input, select {
   color: var(--green);
 }
 
-/* Big Solve CTAs */
+/* Big Solve CTAs (Clean 2-mode grid: Giải nhanh | Giải cổ điển) */
 .solve-cta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-.solve-cta-grid.three {
-  grid-template-columns: repeat(3, 1fr);
-}
-@media (max-width: 360px) {
-  .solve-cta-grid.three { grid-template-columns: 1fr; }
+  gap: 8px;
 }
 
 .btn-cta {
-  min-height: 46px;
+  min-height: 44px;
   border: none;
   border-radius: 11px;
-  padding: 8px 6px;
-  font-size: 12px;
+  padding: 9px 10px;
+  font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -930,15 +845,10 @@ button, input, select {
   gap: 2px;
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
-.btn-cta small { font-size: 9.5px; font-weight: 600; opacity: 0.9; text-align: center; }
+.btn-cta small { font-size: 10.5px; font-weight: 600; opacity: 0.9; text-align: center; }
 .btn-cta:active { transform: scale(0.98); }
 .btn-cta:disabled { opacity: 0.42; cursor: not-allowed; }
 
-.btn-cta.simple {
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  color: #ffffff;
-  box-shadow: 0 5px 14px rgba(99, 102, 241, 0.34);
-}
 .btn-cta.fast {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: #ffffff;
@@ -1073,12 +983,26 @@ button, input, select {
 }
 
 .simple-split-pill {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   background: var(--purple-soft);
   color: var(--purple);
-  padding: 3px 7px;
+  padding: 2px 7px;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+.simple-stage-tag {
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
 }
 
 .simple-move-short {
@@ -1621,13 +1545,11 @@ button, input, select {
       <div class="header-top">
         <div class="brand">
           <div class="brand-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <div>
-            <h1 class="brand-title">Rubik Master</h1>
-          </div>
+          <h1 class="brand-title">Rubik Master</h1>
         </div>
         <div class="header-actions">
           <span id="storage-badge" class="storage-badge">Offline</span>
-          <button id="btn-theme" type="button" class="btn-ghost-sm">☀️ Sáng</button>
+          <button id="btn-theme" type="button" class="btn-ghost-sm" aria-label="Đổi giao diện Sáng/Tối">☀️</button>
         </div>
       </div>
       <div id="puzzle-tabs" class="puzzle-tabs" role="tablist" aria-label="Chọn loại Rubik"></div>
@@ -1635,19 +1557,19 @@ button, input, select {
   </header>
 
   <main class="workspace">
-    <!-- Left / Top Compact Hero 3D Interactive Stage -->
+    <!-- Unified Single 3D Rubik Stage -->
     <section class="stage-column">
       <div class="stage-card">
         <div id="stage-move-hud" class="stage-move-hud">
           <div id="hud-move-code" class="hud-move-code">R</div>
-          <div id="hud-move-desc" class="hud-move-desc">Mặt Phải • 90° thuận KĐH</div>
+          <div id="hud-move-desc" class="hud-move-desc">Phải · Đẩy lên ↑</div>
         </div>
         <div class="stage-viewport">
           <canvas id="cube-canvas"></canvas>
           <div id="stage-hint-corner" class="stage-hint-corner">Vuốt xoay 3D</div>
         </div>
         <div class="stage-toolbar">
-          <button id="btn-lock-3d" type="button" class="view-btn" title="Cố định góc nhìn 3D không cho xoay">🔓 Khoá 3D</button>
+          <button id="btn-lock-3d" type="button" class="view-btn" title="Khoá góc nhìn 3D">🔓 Khoá</button>
           <button id="btn-view-top" type="button" class="view-btn">⬆️ Trên</button>
           <button id="btn-view-bottom" type="button" class="view-btn">⬇️ Đáy</button>
           <button id="btn-view-back" type="button" class="view-btn">🔄 Sau</button>
@@ -1656,71 +1578,61 @@ button, input, select {
       </div>
     </section>
 
-    <!-- Right / Bottom Interactive Control Panel -->
+    <!-- Interactive Control Panel -->
     <section class="panel-card">
       <nav class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="input">🎨 Nhập màu</button>
-        <button type="button" class="nav-tab" data-tab="solve">▶ Giải Rubik</button>
+        <button type="button" class="nav-tab" data-tab="solve">▶ Giải</button>
         <button type="button" class="nav-tab" data-tab="guide">📖 Ký hiệu</button>
       </nav>
 
-      <!-- TAB 1: COLOR INPUT (GUIDED WIZARD WITH TURN ANIMATION + FULL 2D NET) -->
+      <!-- TAB 1: ULTRA-CLEAN COLOR INPUT -->
       <div id="pane-input" class="tab-pane active">
         <div class="input-mode-row">
           <div class="input-submode-tabs">
-            <button id="btn-input-wizard" type="button" class="submode-pill active">📋 Nhập từng mặt</button>
-            <button id="btn-input-net" type="button" class="submode-pill">🗺️ Sơ đồ 2D</button>
+            <button id="btn-input-wizard" type="button" class="submode-pill active">Từng mặt</button>
+            <button id="btn-input-3d" type="button" class="submode-pill">3D</button>
+            <button id="btn-input-net" type="button" class="submode-pill">2D</button>
           </div>
           <div class="quick-mini-actions">
-            <button id="btn-camera" type="button" class="btn-mini-tool cam">📷 Camera</button>
-            <button id="btn-scramble" type="button" class="btn-mini-tool">🎲 Xáo trộn</button>
+            <button id="btn-camera" type="button" class="btn-mini-tool cam" title="Quét màu bằng Camera">📷 Camera</button>
+            <button id="btn-scramble" type="button" class="btn-mini-tool" title="Xáo trộn ngẫu nhiên">🎲 Trộn</button>
           </div>
         </div>
 
-        <!-- GUIDED FACE-BY-FACE WIZARD -->
-        <div id="wizard-section" class="wizard-section">
+        <!-- COMPACT FACE BAR (CONTROLS THE ONE FRONTAL RUBIK ABOVE) -->
+        <div id="wizard-section" class="wizard-compact-bar">
           <div id="wizard-face-pills" class="wizard-face-pills"></div>
-
-          <!-- VISUAL ANIMATED CUBE-TURN GUIDE (REPLACES LONG TEXT!) -->
-          <div class="wizard-guide-banner visual">
-            <div id="wizard-anim-icon" class="wiz-anim-icon" aria-hidden="true"></div>
-            <div class="wizard-guide-body">
-              <div class="wizard-guide-head">
-                <strong id="wizard-face-title">Mặt 1/6 · Trên (U)</strong>
-                <span id="wizard-cell-progress" class="wizard-cell-progress">Ô 1/9</span>
-              </div>
-              <div id="wizard-turn-hint" class="wizard-turn-short">Nhập từ trên xuống</div>
+          <div class="wizard-ctrl-row">
+            <button id="btn-wiz-prev" type="button" class="wiz-step-btn">◀</button>
+            <div class="wiz-status-center">
+              <strong id="wizard-face-title">Mặt 1/6</strong>
+              <span id="wizard-cell-progress" class="wizard-cell-progress">1/9</span>
             </div>
-            <button id="btn-wiz-replay" type="button" class="btn-wiz-replay" title="Xem lại hoạt ảnh xoay khối trên mô hình 3D">🔄 Xem xoay</button>
-          </div>
-
-          <div class="wizard-grid-row">
-            <button id="btn-wiz-prev" type="button" class="wiz-nav-btn" aria-label="Mặt trước">◀</button>
-            <div class="wizard-face-box">
-              <svg id="wizard-face-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-            </div>
-            <button id="btn-wiz-next" type="button" class="wiz-nav-btn" aria-label="Mặt tiếp theo">▶</button>
+            <button id="btn-wiz-replay" type="button" class="btn-wiz-replay" title="Xem lại hiệu ứng xoay">🔄</button>
+            <button id="btn-wiz-next" type="button" class="wiz-step-btn primary">Tiếp ▶</button>
           </div>
         </div>
 
-        <!-- FULL 2D UNFOLDED NET (ALTERNATIVE MODE) -->
+        <!-- FULL 2D UNFOLDED NET (ONLY IN 2D SUBMODE) -->
         <div id="net-section" class="net-box" style="display:none;">
           <svg id="net-svg" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
 
-        <!-- COLOR PALETTE -->
+        <!-- CLEAN COLOR PALETTE -->
         <div id="palette-bar" class="palette-bar"></div>
 
-        <!-- SECONDARY UTILITY ACTIONS -->
+        <!-- COMPACT UTILITY STRIP -->
         <div class="action-strip compact">
-          <button id="btn-clear-all" type="button" class="btn-tool">🧹 Nhập mới</button>
+          <button id="btn-clear-all" type="button" class="btn-tool">🧹 Mới</button>
           <button id="btn-reset" type="button" class="btn-tool">🔄 Đã giải</button>
-          <button id="btn-undo-paint" type="button" class="btn-tool">↩ Hoàn tác</button>
+          <button id="btn-undo-paint" type="button" class="btn-tool">↩ Lùi</button>
           <button id="btn-bookmark" type="button" class="btn-tool">💾 Lưu</button>
         </div>
 
-        <details class="extra-moves-details">
-          <summary>⌨️ Nhập chuỗi công thức xoay thử (tuỳ chọn)</summary>
+        <!-- DESKTOP-ONLY CUSTOM MOVE INPUT -->
+        <details class="extra-moves-details desktop-only">
+          <summary>⌨️ Nhập chuỗi công thức xoay thử (vd: R U R' U')</summary>
           <div class="custom-move-row" style="margin-top:8px;margin-bottom:0;">
             <input id="custom-move-input" type="text" placeholder="Ví dụ: R U R' U' F2..." />
             <button id="btn-apply-custom-moves" type="button" class="btn-tool" style="flex:0 0 auto;">Áp dụng</button>
@@ -1730,110 +1642,98 @@ button, input, select {
         <div id="valid-banner" class="valid-banner info"></div>
         <div id="diag-panel" class="diag-panel" style="display:none;"></div>
 
-        <!-- 3 CLEAR SOLVE ENTRY BUTTONS (SIMPLE VISUAL / FAST / CLASSIC) -->
-        <div class="solve-cta-grid three">
-          <button id="btn-solve-simple" type="button" class="btn-cta simple">
-            <span>👁️ Giải đơn giản</span>
-            <small>Ít chữ • Trực quan 3D</small>
-          </button>
+        <!-- EXACTLY 2 CLEAN SOLVE MODES -->
+        <div class="solve-cta-grid">
           <button id="btn-solve-fast" type="button" class="btn-cta fast">
-            <span>⚡ Giải nhanh nhất</span>
-            <small>Ít bước nhất (Kociemba)</small>
+            <span>⚡ Giải nhanh</span>
+            <small class="desktop-only">Ít bước nhất (Kociemba / Tối ưu)</small>
           </button>
           <button id="btn-solve-classic" type="button" class="btn-cta classic">
-            <span>🎓 Cổ điển chi tiết</span>
-            <small>Từ mặt Trắng • Bình luận</small>
+            <span>🎓 Giải cổ điển</span>
+            <small class="desktop-only">Từ mặt Trắng • Từng tầng</small>
           </button>
         </div>
       </div>
 
-      <!-- TAB 2: SOLVER (SIMPLE VISUAL MODE & DETAILED COMMENTARY MODE) -->
+      <!-- TAB 2: SOLVER (CLEAN VISUAL-FIRST ON MOBILE; FULL COMMENTARY ON DESKTOP!) -->
       <div id="pane-solve" class="tab-pane">
         <div id="solve-empty" class="solve-empty">
           <p style="font-size:26px;margin:0 0 6px;">🧩</p>
-          <p style="margin:0 0 6px;font-weight:700;color:var(--text);">Chưa có lời giải nào được tạo</p>
-          <p style="margin:0;font-size:12.5px;">Sang tab <strong>🎨 Nhập màu</strong>, nhập từng mặt (hoặc bấm <strong>Xáo trộn</strong>) rồi chọn chế độ giải.</p>
+          <p style="margin:0;font-size:13px;font-weight:700;color:var(--text);">Chọn <strong>⚡ Giải nhanh</strong> hoặc <strong>🎓 Giải cổ điển</strong> ở tab Nhập màu</p>
         </div>
 
         <div id="solve-content" style="display:none;">
-          <!-- TOP COMPACT BAR: STEP COUNTER -->
+          <!-- SLIM PROGRESS BAR -->
           <div class="solve-top-compact">
             <div class="progress-wrap compact">
               <div class="progress-meta">
-                <span id="step-counter-text">Bước 0 / 0</span>
+                <span id="step-counter-text">0 / 0</span>
                 <span id="solve-summary-stat" class="solve-summary-inline"></span>
               </div>
               <div class="progress-bar"><div id="step-progress-fill" class="progress-fill"></div></div>
             </div>
           </div>
 
-          <!-- PLAYER CONTROLS RIGHT UNDER 3D CUBE — ZERO SCROLLING ON IPHONE! -->
+          <!-- BIG THUMB-FRIENDLY PLAYER CONTROLS -->
           <div class="player-controls">
             <button id="btn-first" type="button" class="ctrl-btn" title="Về đầu">⏮</button>
             <button id="btn-prev" type="button" class="ctrl-btn">◀ Lùi</button>
-            <button id="btn-play" type="button" class="ctrl-btn play">▶ Tự chạy</button>
+            <button id="btn-play" type="button" class="ctrl-btn play">▶ Chạy</button>
             <button id="btn-next" type="button" class="ctrl-btn">Tiếp ▶</button>
             <button id="btn-last" type="button" class="ctrl-btn" title="Tới cuối">⏭</button>
           </div>
 
-          <!-- SIMPLE VISUAL CARD (SHOWN WHEN SIMPLE MODE IS ON — MINIMAL TEXT, BIG VISUALS!) -->
-          <div id="simple-visual-card" class="simple-visual-card" style="display:none;">
+          <!-- VISUAL-FIRST MOVE CARD (ALWAYS SHOWN — CLEAN STAR ON MOBILE & DESKTOP!) -->
+          <div id="simple-visual-card" class="simple-visual-card">
             <div class="simple-visual-main">
               <div id="simple-turn-svg" class="simple-turn-svg" aria-hidden="true"></div>
               <div class="simple-move-info">
                 <div class="simple-move-top">
                   <span id="simple-move-code" class="simple-move-code">R</span>
-                  <span id="simple-split-pill" class="simple-split-pill" style="display:none;">nhịp 1/2</span>
+                  <span id="simple-split-pill" class="simple-split-pill" style="display:none;">1/2</span>
+                  <span id="simple-stage-tag" class="simple-stage-tag" style="display:none;"></span>
                 </div>
-                <div id="simple-move-short" class="simple-move-short">Mặt Phải · Thuận KĐH</div>
+                <div id="simple-move-short" class="simple-move-short">Phải · Đẩy lên ↑</div>
               </div>
             </div>
             <div id="simple-next-strip" class="simple-next-strip"></div>
           </div>
 
-          <!-- DETAILED COMMENTARY CARD (SHOWN WHEN DETAILED MODE IS ON) -->
-          <article id="comment-card" class="comment-card">
-            <div class="comment-head-row">
-              <div id="comment-stage-badge" class="comment-stage-badge"></div>
-              <div id="comment-formula" class="comment-formula"></div>
-            </div>
-            <h3 id="comment-sub-title" class="comment-sub-title"></h3>
-            <p id="comment-text" class="comment-text"></p>
-            <div id="comment-tip" class="comment-tip"></div>
-            <div id="comment-move-chips" class="move-chips"></div>
-          </article>
-
-          <!-- DISPLAY VIEW SWITCH (SIMPLE VISUAL vs DETAILED COMMENTARY) + ALGORITHM SWITCH -->
-          <div class="solve-switches-grid">
-            <div class="mode-switch-bar compact">
-              <button id="btn-view-simple" type="button" class="mode-pill">👁️ Đơn giản</button>
-              <button id="btn-view-detail" type="button" class="mode-pill">📖 Chi tiết</button>
-            </div>
-            <div class="mode-switch-bar compact">
-              <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Nhanh nhất</button>
-              <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Cổ điển</button>
-            </div>
+          <!-- 2-MODE SWITCH (FAST vs CLASSIC) + COMPACT SPEED / 180° SPLIT -->
+          <div class="mode-switch-bar">
+            <button id="btn-mode-fast" type="button" class="mode-pill">⚡ Giải nhanh</button>
+            <button id="btn-mode-classic" type="button" class="mode-pill">🎓 Giải cổ điển</button>
           </div>
 
-          <!-- SPEED & 180-SPLIT SETTINGS -->
           <div class="speed-row">
             <div class="speed-group">
-              <span>Tốc độ:</span>
-              <input id="speed-range" type="range" min="280" max="1100" step="40" value="620" />
+              <span>⏱️</span>
+              <input id="speed-range" type="range" min="280" max="1100" step="40" value="640" aria-label="Tốc độ xoay" />
               <strong id="speed-label">Chậm vừa</strong>
             </div>
             <label class="tilt-toggle">
               <input id="chk-split-180" type="checkbox" checked />
-              <span>Tách 180° → 2×90°</span>
+              <span>180° → 2×90°</span>
             </label>
-            <label class="tilt-toggle">
+            <label class="tilt-toggle desktop-only">
               <input id="chk-auto-tilt" type="checkbox" checked />
               <span>Tự xoay góc</span>
             </label>
           </div>
 
-          <!-- DETAILED EXTRAS (HIDDEN IN SIMPLE MODE!) -->
-          <div id="detailed-extras">
+          <!-- DESKTOP-ONLY DETAILED COMMENTARY, TUTORIAL EXPLANATION, NOTATION & STAGE LIST -->
+          <div id="desktop-tutorial-area" class="desktop-only">
+            <article id="comment-card" class="comment-card">
+              <div class="comment-head-row">
+                <div id="comment-stage-badge" class="comment-stage-badge"></div>
+                <div id="comment-formula" class="comment-formula"></div>
+              </div>
+              <h3 id="comment-sub-title" class="comment-sub-title"></h3>
+              <p id="comment-text" class="comment-text"></p>
+              <div id="comment-tip" class="comment-tip"></div>
+              <div id="comment-move-chips" class="move-chips"></div>
+            </article>
+
             <details id="inline-notation-box" class="inline-notation-box">
               <summary>📖 Định nghĩa ký hiệu xoay (Bấm để mở &amp; xem xoay thử 3D)</summary>
               <div id="inline-notation-grid" class="inline-notation-grid"></div>
@@ -1848,18 +1748,18 @@ button, input, select {
       <!-- TAB 3: NOTATION DICTIONARY & OFFLINE CACHE -->
       <div id="pane-guide" class="tab-pane">
         <div class="guide-block">
-          <h2 class="section-label">Định nghĩa ký hiệu xoay (Bấm ▶ để xem minh hoạ 3D trực tiếp)</h2>
+          <h2 class="section-label">Ký hiệu xoay (Bấm ▶ xem 3D)</h2>
           <div id="guide-notation-list"></div>
         </div>
 
-        <div class="guide-block">
-          <h2 class="section-label">Tóm tắt lộ trình giải cổ điển (Từ mặt Trắng trên cùng)</h2>
+        <div class="guide-block desktop-only">
+          <h2 class="section-label">Lộ trình giải cổ điển (Từ mặt Trắng trên cùng)</h2>
           <ol id="guide-classic-roadmap" class="roadmap-list"></ol>
         </div>
 
         <div class="guide-block">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <h2 class="section-label" style="margin:0;">Các thế Rubik đã lưu trên Cache máy</h2>
+            <h2 class="section-label" style="margin:0;">Thế đã lưu</h2>
             <button id="btn-clear-cache" type="button" class="btn-ghost-sm">🗑️ Xoá cache</button>
           </div>
           <div id="bookmarks-list"></div>
@@ -1872,8 +1772,8 @@ button, input, select {
   <div id="camera-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quét màu Rubik bằng Camera">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>📷 Quét màu bằng Camera</h3>
-        <button id="cam-btn-close" type="button" class="btn-ghost-sm">✕ Đóng</button>
+        <h3>📷 Quét Camera</h3>
+        <button id="cam-btn-close" type="button" class="btn-ghost-sm">✕</button>
       </div>
       <div class="cam-select-row">
         <select id="cam-face-select" aria-label="Chọn mặt đang quét"></select>
@@ -1884,21 +1784,20 @@ button, input, select {
         <canvas id="cam-canvas" width="360" height="360"></canvas>
       </div>
       <div class="speed-row" style="margin-bottom:8px;">
-        <span>Cỡ khung canh mặt Rubik:</span>
+        <span>Cỡ khung:</span>
         <input id="cam-range-scale" type="range" min="45" max="92" value="72" />
       </div>
       <div id="cam-status-text" class="cam-status"></div>
-      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">Kết quả nhận diện (chạm vào ô màu nếu cần chỉnh lại):</div>
       <div id="cam-preview-strip" class="cam-preview-strip"></div>
       <div class="cam-controls">
         <label class="cam-file-label">
-          📸 Chụp ảnh / Chọn ảnh
+          📸 Chụp / Chọn ảnh
           <input id="cam-file-input" type="file" accept="image/*" capture="environment" />
         </label>
-        <button id="cam-btn-live" type="button" class="btn-tool">🎥 Bật Live Camera</button>
+        <button id="cam-btn-live" type="button" class="btn-tool">🎥 Live</button>
       </div>
-      <button id="cam-btn-apply" type="button" class="btn-cta fast" style="width:100%;min-height:44px;">
-        ✅ Áp dụng mặt này &amp; Sang mặt tiếp theo
+      <button id="cam-btn-apply" type="button" class="btn-cta fast" style="width:100%;min-height:42px;">
+        ✅ Áp dụng &amp; Mặt tiếp theo
       </button>
     </div>
   </div>
@@ -7898,14 +7797,14 @@ return { stickerPosLabel, viewForStickers, diagnoseState };
 
 
 __M['renderer3d'] = (function() {
-// Pure-JS High-DPI 3D Interactive Polygon Renderer for all 5 Rubik Puzzles (3x3, 2x2, 4x4, Pyraminx, Skewb)
+// Pure-JS High-DPI 3D Interactive Polygon Renderer (Quaternion SLERP Engine)
+// Supports all 5 Rubik Puzzles (3x3, 2x2, 4x4, Pyraminx, Skewb)
 // Features:
-// - Smooth mouse & touch orbit drag
-// - Real 3D layer-rotation animations around arbitrary axes (cubes, tetrahedron, Skewb diagonals)
-// - Curved 3D directional turn arrow overlay
-// - Pulsing highlight outlines on tutorial target stickers
-// - Direct 3D tap-to-paint polygon hit-testing
-// - Floating face-orientation labels (U, F, R, L, D, B) for visible faces
+// - Unified single-cube stage: Seamless transition between locked Frontal Face-Entry mode & free 3D Orbit mode
+// - True Quaternion SLERP camera animations (zero gimbal lock for Mặt 1 -> xoay lên -> 2 -> xoay trái -> 3..5 -> lật lên -> 6!)
+// - Screen-space reading-order calculator so any tilted face maps 100% accurately left-to-right, top-to-bottom!
+// - Real 3D layer-rotation animations + 3D directional turn arrows
+// - Sparkling completion shimmer & starlight particle celebration effect
 
 const { rotateAroundAxis, vecDot, vecCross, vecNorm, vecAdd, vecScale } = __M['geom3d'];
 
@@ -7936,6 +7835,115 @@ function shadeHex(hex, factor) {
   return `rgb(${r},${g},${b})`;
 }
 
+// ---------- QUATERNION MATH [w, x, y, z] ----------
+function quatAxisAngle(axis, rad) {
+  const a = vecNorm(axis);
+  const half = rad * 0.5;
+  const s = Math.sin(half);
+  return [Math.cos(half), a[0] * s, a[1] * s, a[2] * s];
+}
+
+function quatNorm(q) {
+  const l = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
+}
+
+function quatMul(a, b) {
+  return quatNorm([
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+    a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+    a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0],
+  ]);
+}
+
+function quatRotateVec(v, q) {
+  const [w, qx, qy, qz] = q;
+  const tx = 2 * (qy * v[2] - qz * v[1]);
+  const ty = 2 * (qz * v[0] - qx * v[2]);
+  const tz = 2 * (qx * v[1] - qy * v[0]);
+  return [
+    v[0] + w * tx + (qy * tz - qz * ty),
+    v[1] + w * ty + (qz * tx - qx * tz),
+    v[2] + w * tz + (qx * ty - qy * tx),
+  ];
+}
+
+function quatSlerp(a, b, t) {
+  let [aw, ax, ay, az] = a;
+  let [bw, bx, by, bz] = b;
+  let dot = aw * bw + ax * bx + ay * by + az * bz;
+  if (dot < 0) {
+    dot = -dot;
+    bw = -bw; bx = -bx; by = -by; bz = -bz;
+  }
+  if (dot > 0.9995) {
+    return quatNorm([
+      aw + (bw - aw) * t,
+      ax + (bx - ax) * t,
+      ay + (by - ay) * t,
+      az + (bz - az) * t,
+    ]);
+  }
+  const theta0 = Math.acos(Math.min(1, Math.max(-1, dot)));
+  const sin0 = Math.sin(theta0);
+  const s0 = Math.sin((1 - t) * theta0) / sin0;
+  const s1 = Math.sin(t * theta0) / sin0;
+  return quatNorm([
+    aw * s0 + bw * s1,
+    ax * s0 + bx * s1,
+    ay * s0 + by * s1,
+    az * s0 + bz * s1,
+  ]);
+}
+
+// Convert (rxDeg, ryDeg) Euler view to exact equivalent Quaternion (yaw ry around Y, then pitch rx around X)
+function quatFromEulerDeg(rxDeg, ryDeg) {
+  const qy = quatAxisAngle([0, 1, 0], (ryDeg * Math.PI) / 180);
+  const qx = quatAxisAngle([1, 0, 0], (rxDeg * Math.PI) / 180);
+  return quatMul(qx, qy);
+}
+
+// Compute screen-space reading order (top-to-bottom, left-to-right) of stickers on `faceIdx` under orientation `q`!
+function getScreenOrderedFaceStickers(puzzle, faceIdx, q) {
+  const faceStickers = puzzle.stickers.filter(s => s.face === faceIdx);
+  const projected = faceStickers.map(st => {
+    const p = quatRotateVec(st.center, q);
+    return { index: st.index, sx: p[0], sy: p[1], localIdx: st.localIdx, kind: st.kind };
+  });
+
+  if (puzzle.id === 'skewb') {
+    // Center diamond first (index 0), then 4 corner triangles ordered TL, TR, BR, BL on screen!
+    const ctr = projected.find(x => x.kind === 'center');
+    const corners = projected.filter(x => x.kind !== 'center');
+    const tl = corners.reduce((b, c) => (c.sy - c.sx > b.sy - b.sx ? c : b));
+    const tr = corners.reduce((b, c) => (c.sy + c.sx > b.sy + b.sx ? c : b));
+    const br = corners.reduce((b, c) => (c.sx - c.sy > b.sx - b.sy ? c : b));
+    const bl = corners.reduce((b, c) => (-c.sx - c.sy > -b.sx - b.sy ? c : b));
+    const ordered = [ctr, tl, tr, br, bl].filter(Boolean);
+    return ordered.map(x => x.index);
+  }
+
+  // Group into rows by descending screen Y (with tolerance), then ascending screen X!
+  projected.sort((a, b) => b.sy - a.sy);
+  const rows = [];
+  const tol = puzzle.id === 'pyraminx' ? 0.22 : 0.18;
+  for (const item of projected) {
+    const lastRow = rows[rows.length - 1];
+    if (lastRow && Math.abs(lastRow[0].sy - item.sy) < tol) {
+      lastRow.push(item);
+    } else {
+      rows.push([item]);
+    }
+  }
+  const out = [];
+  for (const r of rows) {
+    r.sort((a, b) => a.sx - b.sx);
+    for (const item of r) out.push(item.index);
+  }
+  return out;
+}
+
 class CubeRenderer3D {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
@@ -7945,26 +7953,30 @@ class CubeRenderer3D {
     this.puzzle = null;
     this.state = null;
     this.highlightSet = new Set();
-    this.highlightMode = 'info'; // 'info' (cyan) | 'error' (red-orange)
+    this.highlightMode = 'info'; // 'info' (cyan) | 'error' (red)
     this.showFaceLabels = true;
     this.interactivePaint = false;
     this.lockRotation = false;
 
-    // Camera angles in degrees: rx = pitch (+ tilts top toward viewer), ry = yaw
-    this.rx = 26;
-    this.ry = -34;
-    this.targetRx = null;
-    this.targetRy = null;
+    // Frontal Face-Entry Mode (single unified cube!)
+    this.frontalMode = false;
+    this.frontalFaceIdx = -1;
+    this.frontalOrder = [];     // Screen-ordered sticker indices of active face
+    this.frontalCursorIdx = -1; // Sticker index currently waiting for color input
+
+    // Camera Quaternion + Smooth SLERP transition
+    this.quat = quatFromEulerDeg(26, -34);
+    this.quatAnim = null; // { fromQ, toQ, startTime, duration, onComplete }
 
     // Active move animation
-    this.anim = null; // { move, axis, inLayer, angle, startTime, duration, onComplete }
-    this.previewMove = null; // Static arrow preview for current/next move
-    this.guideTurn = null; // { dir: 'down'|'left'|'up', startTime, duration } — animated whole-cube turn cue!
+    this.anim = null;
+    this.previewMove = null;
+    this.guideTurn = null; // { dir: 'up'|'down'|'left', startTime, duration }
 
-    // Last rendered visible sticker polygons (front-to-back) for 3D tap hit-testing
+    // Sparkling Celebration Effect
+    this.celebrate = null; // { startTime, duration, particles: [...] }
+
     this.hitPolys = [];
-
-    // Pointer / Touch drag tracking
     this.dragging = false;
     this.dragMoved = false;
     this.lastX = 0;
@@ -7982,8 +7994,9 @@ class CubeRenderer3D {
     this.state = state;
     this.anim = null;
     this.previewMove = null;
+    this.guideTurn = null;
+    this.celebrate = null;
     this.highlightSet.clear();
-    // Reset to nice default angle (White on top!)
     if (puzzle.id === 'pyraminx') {
       this.setView(18, -12, false);
     } else {
@@ -8004,29 +8017,53 @@ class CubeRenderer3D {
     this.previewMove = moveStr || null;
   }
 
-  setView(rx, ry, smooth = true) {
-    if (smooth) {
-      this.targetRx = rx;
-      this.targetRy = ry;
-    } else {
-      this.rx = rx;
-      this.ry = ry;
-      this.targetRx = null;
-      this.targetRy = null;
-    }
+  setFrontalMode(enabled, faceIdx = -1, orderedStickers = [], cursorStickerIdx = -1) {
+    this.frontalMode = !!enabled;
+    this.frontalFaceIdx = faceIdx;
+    this.frontalOrder = orderedStickers || [];
+    this.frontalCursorIdx = cursorStickerIdx;
+    this._updateCanvasCursor();
   }
 
-  playGuideTurn(dir, fromView, toView, durationMs = 1350) {
-    if (fromView) {
-      this.rx = fromView.rx;
-      this.ry = fromView.ry;
+  setLockRotation(locked) {
+    this.lockRotation = !!locked;
+    this._updateCanvasCursor();
+  }
+
+  _updateCanvasCursor() {
+    const immobile = this.lockRotation || this.frontalMode;
+    this.canvas.style.touchAction = immobile ? 'pan-y' : 'none';
+    this.canvas.style.cursor = this.frontalMode ? 'pointer' : this.lockRotation ? 'default' : 'grab';
+  }
+
+  setView(rx, ry, smooth = true, durationMs = 680) {
+    const targetQ = quatFromEulerDeg(rx, ry);
+    this.setQuat(targetQ, smooth, durationMs);
+  }
+
+  setQuat(targetQ, smooth = true, durationMs = 950, onComplete = null) {
+    const qNorm = quatNorm(targetQ);
+    if (!smooth) {
+      this.quat = qNorm;
+      this.quatAnim = null;
+      if (onComplete) onComplete();
+      return;
     }
-    if (toView) {
-      this.targetRx = toView.rx;
-      this.targetRy = toView.ry;
-    }
+    this.quatAnim = {
+      fromQ: this.quat.slice(),
+      toQ: qNorm,
+      startTime: performance.now(),
+      duration: Math.max(120, durationMs),
+      onComplete,
+    };
+  }
+
+  // Smooth slow physical cube-turn demonstration (used when advancing Mặt 1 -> 2 -> 3 -> 4 -> 5 -> 6!)
+  playFaceTransition(fromQ, toQ, dir, durationMs = 1050) {
+    if (fromQ) this.quat = quatNorm(fromQ);
+    this.setQuat(toQ, true, durationMs);
     if (dir && dir !== 'none') {
-      this.guideTurn = { dir, startTime: performance.now(), duration: durationMs };
+      this.guideTurn = { dir, startTime: performance.now(), duration: durationMs + 350 };
     } else {
       this.guideTurn = null;
     }
@@ -8036,7 +8073,26 @@ class CubeRenderer3D {
     this.guideTurn = null;
   }
 
-  animateMove(moveStr, durationMs = 600, onComplete = null) {
+  // Sparkling celebration light + twinkling stars burst when completing entry or solving!
+  playCelebrateEffect(durationMs = 2100) {
+    const palette = ['#38BDF8', '#FACC15', '#22C55E', '#F472B6', '#FFFFFF', '#A78BFA'];
+    const particles = [];
+    for (let i = 0; i < 42; i++) {
+      const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.3;
+      const speed = 0.22 + Math.random() * 0.55;
+      particles.push({
+        angle,
+        speed,
+        size: 3.5 + Math.random() * 5.5,
+        color: palette[i % palette.length],
+        phase: Math.random() * Math.PI * 2,
+        delay: Math.random() * 0.22,
+      });
+    }
+    this.celebrate = { startTime: performance.now(), duration: durationMs, particles };
+  }
+
+  animateMove(moveStr, durationMs = 620, onComplete = null) {
     if (!this.puzzle || !moveStr) {
       if (onComplete) onComplete();
       return;
@@ -8058,19 +8114,12 @@ class CubeRenderer3D {
     };
   }
 
-  setLockRotation(locked) {
-    this.lockRotation = !!locked;
-    this.canvas.style.touchAction = this.lockRotation ? 'pan-y' : 'none';
-    this.canvas.style.cursor = this.lockRotation ? 'default' : 'grab';
-  }
-
   cancelAnimation() {
     this.anim = null;
   }
 
   _bindEvents() {
     const el = this.canvas;
-
     const getPt = e => {
       if (e.touches && e.touches.length > 0) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
       if (e.changedTouches && e.changedTouches.length > 0) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
@@ -8083,9 +8132,9 @@ class CubeRenderer3D {
       this.dragMoved = false;
       this.downX = this.lastX = pt.x;
       this.downY = this.lastY = pt.y;
-      // User takes over camera
-      this.targetRx = null;
-      this.targetRy = null;
+      if (!this.lockRotation && !this.frontalMode) {
+        this.quatAnim = null;
+      }
     };
 
     const onMove = e => {
@@ -8094,15 +8143,17 @@ class CubeRenderer3D {
       if (Math.hypot(pt.x - this.downX, pt.y - this.downY) > 6) {
         this.dragMoved = true;
       }
-      if (this.lockRotation) {
+      if (this.lockRotation || this.frontalMode) {
         this.lastX = pt.x;
         this.lastY = pt.y;
         return;
       }
       const dx = pt.x - this.lastX;
       const dy = pt.y - this.lastY;
-      this.ry += dx * 0.55;
-      this.rx = Math.max(-85, Math.min(85, this.rx + dy * 0.55));
+      // Rotate freely around screen Y (horizontal drag) and screen X (vertical drag)
+      const qYaw = quatAxisAngle([0, 1, 0], dx * 0.0095);
+      const qPitch = quatAxisAngle([1, 0, 0], dy * 0.0095);
+      this.quat = quatMul(quatMul(qPitch, qYaw), this.quat);
       this.lastX = pt.x;
       this.lastY = pt.y;
       if (e.cancelable) e.preventDefault();
@@ -8111,7 +8162,7 @@ class CubeRenderer3D {
     const onUp = e => {
       if (!this.dragging) return;
       this.dragging = false;
-      if (!this.dragMoved && this.onStickerClick && this.interactivePaint) {
+      if (!this.dragMoved && this.onStickerClick && (this.interactivePaint || this.frontalMode)) {
         const pt = getPt(e);
         const rect = el.getBoundingClientRect();
         const cx = pt.x - rect.left;
@@ -8144,22 +8195,24 @@ class CubeRenderer3D {
   }
 
   _update(now) {
-    if (this.targetRx !== null && this.targetRy !== null) {
-      // Shortest angular path for yaw `ry` so 180 -> -90 never spins the long way!
-      let dRy = ((this.targetRy - this.ry + 540) % 360) - 180;
-      const dRx = this.targetRx - this.rx;
-      this.rx += dRx * 0.085;
-      this.ry += dRy * 0.085;
-      if (Math.abs(dRx) < 0.25 && Math.abs(dRy) < 0.25) {
-        this.rx = this.targetRx;
-        this.ry = this.targetRy;
-        this.targetRx = null;
-        this.targetRy = null;
+    if (this.quatAnim) {
+      const rawT = Math.min(1, (now - this.quatAnim.startTime) / this.quatAnim.duration);
+      const t = easeInOutCubic(rawT);
+      this.quat = quatSlerp(this.quatAnim.fromQ, this.quatAnim.toQ, t);
+      if (rawT >= 1) {
+        const cb = this.quatAnim.onComplete;
+        this.quat = this.quatAnim.toQ;
+        this.quatAnim = null;
+        if (cb) cb();
       }
     }
 
     if (this.guideTurn && now - this.guideTurn.startTime >= this.guideTurn.duration) {
       this.guideTurn = null;
+    }
+
+    if (this.celebrate && now - this.celebrate.startTime >= this.celebrate.duration) {
+      this.celebrate = null;
     }
 
     if (this.anim) {
@@ -8173,27 +8226,11 @@ class CubeRenderer3D {
   }
 
   _transformCamera(p) {
-    // Rotate by ry around Y, then rx around X
-    const ryRad = (this.ry * Math.PI) / 180;
-    const rxRad = (this.rx * Math.PI) / 180;
-    const cy = Math.cos(ryRad), sy = Math.sin(ryRad);
-    const cx = Math.cos(rxRad), sx = Math.sin(rxRad);
-
-    // Yaw around Y
-    const x1 = p[0] * cy + p[2] * sy;
-    const y1 = p[1];
-    const z1 = -p[0] * sy + p[2] * cy;
-
-    // Pitch around X (positive rx tilts +Y top toward viewer +Z)
-    const x2 = x1;
-    const y2 = y1 * cx - z1 * sx;
-    const z2 = y1 * sx + z1 * cx;
-
-    return [x2, y2, z2];
+    return quatRotateVec(p, this.quat);
   }
 
   _project(pCam, w, h, scale) {
-    const camDist = 5.4;
+    const camDist = this.frontalMode ? 7.0 : 5.4;
     const denom = Math.max(0.5, camDist - pCam[2]);
     const persp = (camDist / denom) * scale;
     return [w * 0.5 + pCam[0] * persp, h * 0.5 - pCam[1] * persp, pCam[2]];
@@ -8225,40 +8262,52 @@ class CubeRenderer3D {
     }
 
     const minDim = Math.min(w, h);
-    const scale = minDim * (this.puzzle.id === 'pyraminx' ? 0.265 : 0.272);
+    const baseRatio = this.puzzle.id === 'pyraminx'
+      ? (this.frontalMode ? 0.305 : 0.265)
+      : (this.frontalMode ? 0.345 : 0.275);
+    const scale = minDim * baseRatio;
 
-    // Subtle soft shadow ellipse beneath puzzle
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.87, 5, w * 0.5, h * 0.87, minDim * 0.36);
-    grad.addColorStop(0, 'rgba(15, 23, 42, 0.26)');
-    grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.5, h * 0.87, minDim * 0.35, minDim * 0.08, 0, 0, Math.PI * 2);
-    ctx.fill();
+    // Soft shadow beneath cube (in 3D mode)
+    if (!this.frontalMode) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.88, 5, w * 0.5, h * 0.88, minDim * 0.35);
+      grad.addColorStop(0, 'rgba(15, 23, 42, 0.25)');
+      grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.88, minDim * 0.34, minDim * 0.08, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-    // Compute current animation angle if active
+    // Golden celebratory radial halo behind cube when celebrating!
+    if (this.celebrate) {
+      const ct = Math.min(1, (now - this.celebrate.startTime) / this.celebrate.duration);
+      const glowAlpha = Math.sin(ct * Math.PI) * 0.55;
+      const halo = ctx.createRadialGradient(w * 0.5, h * 0.5, minDim * 0.1, w * 0.5, h * 0.5, minDim * 0.55);
+      halo.addColorStop(0, `rgba(250, 204, 21, ${glowAlpha})`);
+      halo.addColorStop(0.55, `rgba(56, 189, 248, ${glowAlpha * 0.65})`);
+      halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
+    }
+
     let animAngle = 0;
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.startTime) / this.anim.duration);
       animAngle = this.anim.angle * easeInOutCubic(t);
     }
 
-    const lightDir = vecNorm([0.35, 0.72, 0.65]);
+    const lightDir = vecNorm([0.32, 0.68, 0.72]);
     const polysToDraw = [];
+    const camDist = this.frontalMode ? 7.0 : 5.4;
 
     for (const st of this.puzzle.stickers) {
       const moving = this.anim && this.anim.inLayer(st);
       const rotPt = p => (moving ? rotateAroundAxis(p, this.anim.axis, animAngle) : p);
 
-      const nWorld = rotPt(st.normal);
-      const nCam = this._transformCamera(nWorld);
+      const nCam = this._transformCamera(rotPt(st.normal));
+      const cCam = this._transformCamera(rotPt(st.center));
 
-      // Compute center in camera space for backface check & depth sorting
-      const cWorld = rotPt(st.center);
-      const cCam = this._transformCamera(cWorld);
-
-      // Perspective backface culling: dot(normal, viewVector) > 0 where viewVector = (0,0,camDist) - cCam
-      const vx = -cCam[0], vy = -cCam[1], vz = 5.4 - cCam[2];
+      const vx = -cCam[0], vy = -cCam[1], vz = camDist - cCam[2];
       const facing = nCam[0] * vx + nCam[1] * vy + nCam[2] * vz;
       if (facing <= -0.05) continue;
 
@@ -8269,9 +8318,12 @@ class CubeRenderer3D {
       const colorObj = this.puzzle.colors[colorId];
       const hex = colorObj ? colorObj.hex : '#334155';
 
-      // Soft diffuse lighting
       const diff = Math.max(0, vecDot(nCam, lightDir));
-      const shade = 0.76 + diff * 0.28;
+      const shade = this.frontalMode ? 0.90 + diff * 0.14 : 0.76 + diff * 0.28;
+
+      const orderPos = this.frontalMode && st.face === this.frontalFaceIdx
+        ? this.frontalOrder.indexOf(st.index)
+        : -1;
 
       polysToDraw.push({
         stickerIndex: st.index,
@@ -8279,24 +8331,24 @@ class CubeRenderer3D {
         base2d,
         stick2d,
         fill: shadeHex(hex, shade),
+        isEmpty: colorId < 0 || !colorObj,
         isWhite: colorId === 0 && this.puzzle.id !== 'pyraminx',
+        textCol: colorObj ? colorObj.text : '#CBD5E1',
         highlighted: this.highlightSet.has(st.index),
-        fixed: this.puzzle.fixedStickers && this.puzzle.fixedStickers.includes(st.index),
+        isFrontalCursor: this.frontalMode && !this.quatAnim && st.index === this.frontalCursorIdx,
+        frontalNum: orderPos >= 0 ? orderPos + 1 : 0,
       });
     }
 
-    // Painter's sort: back-to-front (ascending z)
     polysToDraw.sort((a, b) => a.z - b.z);
 
-    // Save front-to-back hit polys for tap-to-paint
     this.hitPolys = polysToDraw.slice().reverse().map(p => ({
       stickerIndex: p.stickerIndex,
       pts: p.base2d,
     }));
 
-    const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+    const pulse = 0.5 + 0.5 * Math.sin(now * 0.0085);
 
-    // Draw dark plastic base tiles + rounded colored stickers
     for (const item of polysToDraw) {
       // Base plastic body
       ctx.beginPath();
@@ -8309,32 +8361,60 @@ class CubeRenderer3D {
       ctx.lineJoin = 'round';
       ctx.stroke();
 
-      // Colored sticker with subtle rounded corners
+      // Colored sticker
       ctx.beginPath();
-      this._traceRoundedPoly(ctx, item.stick2d, this.puzzle.id === '4x4' ? 2.5 : 4.5);
+      this._traceRoundedPoly(ctx, item.stick2d, this.puzzle.id === '4x4' ? 3 : 5.5);
       ctx.fillStyle = item.fill;
       ctx.fill();
 
-      // Subtle inner edge for contrast (especially on White stickers)
-      ctx.strokeStyle = item.isWhite ? 'rgba(148, 163, 184, 0.55)' : 'rgba(15, 23, 42, 0.22)';
+      ctx.strokeStyle = item.isWhite ? 'rgba(148, 163, 184, 0.55)' : 'rgba(15, 23, 42, 0.24)';
       ctx.lineWidth = 0.9;
       ctx.stroke();
 
-      // Small subtle dot on fixed centers (3x3) when in paint mode
-      if (item.fixed && this.interactivePaint) {
-        const cx = item.stick2d.reduce((s, p) => s + p[0], 0) / item.stick2d.length;
-        const cy = item.stick2d.reduce((s, p) => s + p[1], 0) / item.stick2d.length;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-        ctx.fillStyle = item.isWhite ? 'rgba(15, 23, 42, 0.35)' : 'rgba(255, 255, 255, 0.55)';
-        ctx.fill();
+      // Subtle diagonal sparkle sheen sweep across stickers during celebration!
+      if (this.celebrate) {
+        const ct = Math.min(1, (now - this.celebrate.startTime) / this.celebrate.duration);
+        const sweep = Math.sin(ct * Math.PI * 2);
+        if (sweep > 0) {
+          ctx.save();
+          ctx.beginPath();
+          this._traceRoundedPoly(ctx, item.stick2d, 4);
+          ctx.fillStyle = `rgba(255, 255, 255, ${sweep * 0.22})`;
+          ctx.fill();
+          ctx.restore();
+        }
       }
 
-      // Highlight glow for tutorial target pieces (cyan) or error diagnostics (red-orange)!
-      if (item.highlighted) {
+      // Subtle cell numbers in Frontal Entry Mode so user sees exact order 1..9!
+      if (item.frontalNum > 0 && !this.quatAnim) {
+        const cx = item.stick2d.reduce((s, p) => s + p[0], 0) / item.stick2d.length;
+        const cy = item.stick2d.reduce((s, p) => s + p[1], 0) / item.stick2d.length;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${this.puzzle.id === '4x4' ? 11 : 13}px -apple-system, sans-serif`;
+        ctx.fillStyle = item.textCol;
+        ctx.globalAlpha = item.isEmpty ? 0.88 : 0.42;
+        ctx.fillText(String(item.frontalNum), cx, cy + 0.5);
+        ctx.restore();
+      }
+
+      // Active Frontal Entry Cursor (glowing cyan border pulsing on the cell waiting for color!)
+      if (item.isFrontalCursor) {
         ctx.save();
         ctx.beginPath();
-        this._traceRoundedPoly(ctx, item.stick2d, 4);
+        this._traceRoundedPoly(ctx, item.stick2d, 5);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.75 + pulse * 0.25})`;
+        ctx.lineWidth = 3.8 + pulse * 1.4;
+        ctx.shadowColor = '#38BDF8';
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        ctx.restore();
+      } else if (item.highlighted) {
+        // Tutorial or error highlight glow
+        ctx.save();
+        ctx.beginPath();
+        this._traceRoundedPoly(ctx, item.stick2d, 4.5);
         const isErr = this.highlightMode === 'error';
         ctx.strokeStyle = isErr
           ? `rgba(239, 68, 68, ${0.72 + pulse * 0.28})`
@@ -8353,29 +8433,75 @@ class CubeRenderer3D {
       this._drawMoveArrow3D(ctx, this.puzzle.moveAnim[arrowMove], w, h, scale, now);
     }
 
-    // Draw subtle floating face badges (U, F, R, D, L, B) when not painting over them
-    if (this.showFaceLabels && !this.anim) {
+    // Draw floating face badges (hidden in frontal entry mode to keep it ultra clean!)
+    if (this.showFaceLabels && !this.anim && !this.frontalMode) {
       this._drawFaceBadges(ctx, w, h, scale);
     }
 
-    // Draw animated whole-cube rotation guide arrow when transitioning faces in Wizard!
+    // Draw animated whole-cube rotation arrow during face-to-face entry transition!
     if (this.guideTurn) {
       this._drawGuideTurnOverlay(ctx, w, h, now);
     }
 
+    // Draw sparkling starlight burst on completion!
+    if (this.celebrate) {
+      this._drawCelebrationParticles(ctx, w, h, minDim, now);
+    }
+
+    ctx.restore();
+  }
+
+  _drawCelebrationParticles(ctx, w, h, minDim, now) {
+    const { startTime, duration, particles } = this.celebrate;
+    const rawT = Math.min(1, (now - startTime) / duration);
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+
+    ctx.save();
+    for (const p of particles) {
+      const t = Math.max(0, Math.min(1, (rawT - p.delay) / (1 - p.delay)));
+      if (t <= 0 || t >= 1) continue;
+      const ease = 1 - Math.pow(1 - t, 3);
+      const dist = minDim * (0.14 + ease * p.speed);
+      const px = cx + Math.cos(p.angle) * dist;
+      const py = cy + Math.sin(p.angle) * dist;
+      const twinkle = 0.55 + 0.45 * Math.sin(now * 0.02 + p.phase);
+      const alpha = (1 - t) * twinkle;
+      const r = p.size * (0.65 + 0.55 * (1 - t));
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(t * 2.4 + p.phase);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+
+      // 4-point sparkling star
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const rad = k % 2 === 0 ? r : r * 0.32;
+        const a = (Math.PI * k) / 4;
+        const sx = Math.cos(a) * rad;
+        const sy = Math.sin(a) * rad;
+        if (k === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
     ctx.restore();
   }
 
   _drawGuideTurnOverlay(ctx, w, h, now) {
     const { dir, startTime, duration } = this.guideTurn;
     const t = Math.min(1, (now - startTime) / duration);
-    // Smooth fade-in then fade-out
-    const alpha = t < 0.15 ? t / 0.15 : t > 0.78 ? (1 - t) / 0.22 : 1;
-    // Animated sweep phase along arrow
-    const slide = Math.sin(t * Math.PI * 2.5) * 8;
+    const alpha = t < 0.14 ? t / 0.14 : t > 0.72 ? (1 - t) / 0.28 : 1;
+    const slide = Math.sin(t * Math.PI * 2.2) * 7;
     const cx = w * 0.5;
     const cy = h * 0.5;
-    const r = Math.min(w, h) * 0.34;
+    const r = Math.min(w, h) * 0.36;
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha * 0.94);
@@ -8384,47 +8510,37 @@ class CubeRenderer3D {
 
     let x0, y0, cpx, cpy, x1, y1;
     if (dir === 'left') {
-      // Curved horizontal arrow sweeping right -> left across cube
-      x0 = cx + r * 0.95 + slide;
-      y0 = cy - r * 0.08;
-      cpx = cx + slide;
-      cpy = cy + r * 0.28;
-      x1 = cx - r * 0.95 + slide;
-      y1 = cy - r * 0.08;
+      x0 = cx + r * 0.92 + slide; y0 = cy - r * 0.06;
+      cpx = cx + slide;            cpy = cy + r * 0.24;
+      x1 = cx - r * 0.92 + slide; y1 = cy - r * 0.06;
+    } else if (dir === 'right') {
+      x0 = cx - r * 0.92 - slide; y0 = cy - r * 0.06;
+      cpx = cx - slide;            cpy = cy + r * 0.24;
+      x1 = cx + r * 0.92 - slide; y1 = cy - r * 0.06;
     } else if (dir === 'down') {
-      // Curved vertical arrow sweeping top -> bottom
-      x0 = cx + r * 0.08;
-      y0 = cy - r * 0.85 + slide;
-      cpx = cx + r * 0.35;
-      cpy = cy + slide;
-      x1 = cx + r * 0.08;
-      y1 = cy + r * 0.85 + slide;
+      x0 = cx + r * 0.06; y0 = cy - r * 0.82 + slide;
+      cpx = cx + r * 0.28; cpy = cy + slide;
+      x1 = cx + r * 0.06; y1 = cy + r * 0.82 + slide;
     } else {
-      // 'up': Curved vertical arrow sweeping bottom -> top
-      x0 = cx + r * 0.08;
-      y0 = cy + r * 0.85 - slide;
-      cpx = cx + r * 0.35;
-      cpy = cy - slide;
-      x1 = cx + r * 0.08;
-      y1 = cy - r * 0.85 - slide;
+      // 'up' (xoay lên / lật lên!)
+      x0 = cx + r * 0.06; y0 = cy + r * 0.82 - slide;
+      cpx = cx + r * 0.28; cpy = cy - slide;
+      x1 = cx + r * 0.06; y1 = cy - r * 0.82 - slide;
     }
 
-    // Dark outline for contrast
     ctx.beginPath();
     ctx.moveTo(x0, y0);
     ctx.quadraticCurveTo(cpx, cpy, x1, y1);
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.75)';
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
     ctx.lineWidth = 10;
     ctx.stroke();
 
-    // Glowing cyan/amber guide arc
     ctx.strokeStyle = '#38BDF8';
     ctx.lineWidth = 5;
     ctx.shadowColor = '#38BDF8';
     ctx.shadowBlur = 12;
     ctx.stroke();
 
-    // Tangent direction at end of quadratic bezier (x1 - cpx, y1 - cpy)
     const ang = Math.atan2(y1 - cpy, x1 - cpx);
     const hl = 15;
     ctx.beginPath();
@@ -8467,7 +8583,6 @@ class CubeRenderer3D {
 
   _drawMoveArrow3D(ctx, spec, w, h, scale, now) {
     const axis = vecNorm(spec.axis);
-    // Construct orthonormal basis (u, v) perpendicular to axis
     const ref = Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
     const u = vecNorm(vecCross(axis, ref));
     const v = vecCross(axis, u);
@@ -8475,7 +8590,6 @@ class CubeRenderer3D {
     const arcCenter = vecScale(axis, this.puzzle.id === 'pyraminx' ? 1.15 : 1.24);
     const arcRadius = this.puzzle.id === 'pyraminx' ? 0.44 : 0.56;
 
-    // Animated phase along arc
     const sign = spec.angle >= 0 ? 1 : -1;
     const isDouble = Math.abs(spec.angle) > Math.PI * 0.85;
     const sweep = sign * (isDouble ? Math.PI * 1.15 : Math.PI * 0.72);
@@ -8504,7 +8618,6 @@ class CubeRenderer3D {
     ctx.lineWidth = 3.6;
     ctx.stroke();
 
-    // Arrowhead at the end of the arc
     const pEnd = pts2d[pts2d.length - 1];
     const pPrev = pts2d[pts2d.length - 3];
     const ang = Math.atan2(pEnd[1] - pPrev[1], pEnd[0] - pPrev[0]);
@@ -8531,8 +8644,8 @@ class CubeRenderer3D {
           { code: 'B', pos: [0, -0.58, -1.40] },
         ]
       : [
-          { code: 'U', sub: 'Trắng', pos: [0, 1.38, 0] },
-          { code: 'D', sub: 'Vàng', pos: [0, -1.38, 0] },
+          { code: 'U', sub: 'Trên', pos: [0, 1.38, 0] },
+          { code: 'D', sub: 'Dưới', pos: [0, -1.38, 0] },
           { code: 'F', sub: 'Trước', pos: [0, 0, 1.38] },
           { code: 'B', sub: 'Sau', pos: [0, 0, -1.38] },
           { code: 'R', sub: 'Phải', pos: [1.38, 0, 0] },
@@ -8544,7 +8657,7 @@ class CubeRenderer3D {
     ctx.textBaseline = 'middle';
     for (const b of badges) {
       const pCam = this._transformCamera(b.pos);
-      if (pCam[2] < 0.15) continue; // Only show front-side face labels
+      if (pCam[2] < 0.15) continue;
       const [sx, sy] = this._project(pCam, w, h, scale);
       const alpha = Math.min(0.92, (pCam[2] - 0.15) * 0.9);
       ctx.globalAlpha = alpha;
@@ -8567,7 +8680,7 @@ class CubeRenderer3D {
   }
 }
 
-return { CubeRenderer3D };
+return { quatAxisAngle, quatNorm, quatMul, quatRotateVec, quatSlerp, quatFromEulerDeg, getScreenOrderedFaceStickers, CubeRenderer3D };
 })();
 
 
@@ -8982,7 +9095,13 @@ const { PUZZLE_2X2 } = __M['cube2x2'];
 const { PUZZLE_4X4 } = __M['cube4x4'];
 const { PUZZLE_PYRAMINX } = __M['pyraminx'];
 const { PUZZLE_SKEWB } = __M['skewb'];
-const { CubeRenderer3D } = __M['renderer3d'];
+const {
+  CubeRenderer3D,
+  quatAxisAngle,
+  quatMul,
+  quatFromEulerDeg,
+  getScreenOrderedFaceStickers,
+} = __M['renderer3d'];
 const { CameraScannerController } = __M['cameraScanner'];
 
 const PUZZLES = {
@@ -8997,77 +9116,40 @@ const STORAGE_KEY_PREFS = 'rubik_offline_prefs_v1';
 const STORAGE_KEY_STATES = 'rubik_offline_states_v1';
 const STORAGE_KEY_SAVED = 'rubik_offline_bookmarks_v1';
 
-// Natural physical cube-turning order for Guided Face-by-Face Input (visual turnDir + ultra-short label)
+// Exact physical Quaternion sequence for Guided Single-Cube Face Entry:
+// Mặt 1 (U) -> xoay lên -> Mặt 2 (F) -> xoay trái -> Mặt 3 (R) -> xoay trái -> Mặt 4 (B) -> xoay trái -> Mặt 5 (L) -> lật thẳng lên -> Mặt 6 (D)!
+const Q_UP_90 = quatAxisAngle([1, 0, 0], -Math.PI / 2);     // Tilt bottom face UP to face viewer (xoay lên / lật lên)
+const Q_LEFT_90 = quatAxisAngle([0, 1, 0], -Math.PI / 2);   // Turn cube horizontally LEFT (xoay trái)
+
+const CUBE_Q1 = quatAxisAngle([1, 0, 0], Math.PI / 2);      // Mặt 1: U facing viewer, F on bottom edge
+const CUBE_Q2 = quatMul(Q_UP_90, CUBE_Q1);                  // Mặt 2: F facing viewer
+const CUBE_Q3 = quatMul(Q_LEFT_90, CUBE_Q2);                // Mặt 3: R facing viewer
+const CUBE_Q4 = quatMul(Q_LEFT_90, CUBE_Q3);                // Mặt 4: B facing viewer
+const CUBE_Q5 = quatMul(Q_LEFT_90, CUBE_Q4);                // Mặt 5: L facing viewer
+const CUBE_Q6 = quatMul(Q_UP_90, CUBE_Q5);                  // Mặt 6: D flipped straight UP from L!
+
 const CUBE_WIZARD_ORDER = [
-  {
-    faceIdx: 0, code: 'U', short: '1·Trên', title: 'Mặt 1/6 · Trên (U)',
-    turnDir: 'none', turnShort: 'Nhìn thẳng mặt Trên',
-    view: { rx: 68, ry: 0 },
-  },
-  {
-    faceIdx: 2, code: 'F', short: '2·Trước', title: 'Mặt 2/6 · Trước (F)',
-    turnDir: 'down', turnShort: '⬇️ Xoay xuống 90°',
-    view: { rx: 8, ry: 0 },
-  },
-  {
-    faceIdx: 1, code: 'R', short: '3·Phải', title: 'Mặt 3/6 · Phải (R)',
-    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
-    view: { rx: 8, ry: -90 },
-  },
-  {
-    faceIdx: 5, code: 'B', short: '4·Sau', title: 'Mặt 4/6 · Sau (B)',
-    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
-    view: { rx: 8, ry: 180 },
-  },
-  {
-    faceIdx: 4, code: 'L', short: '5·Trái', title: 'Mặt 5/6 · Trái (L)',
-    turnDir: 'left', turnShort: '⬅️ Xoay trái 90°',
-    view: { rx: 8, ry: 90 },
-  },
-  {
-    faceIdx: 3, code: 'D', short: '6·Dưới', title: 'Mặt 6/6 · Dưới (D)',
-    turnDir: 'up', turnShort: '⬅️ Về Trước → ⬆️ Ngửa đáy',
-    view: { rx: -68, ry: 0 },
-  },
+  { faceIdx: 0, code: 'U', short: '1', title: 'Mặt 1 / 6', turnDir: 'none', revDir: 'none', quat: CUBE_Q1 },
+  { faceIdx: 2, code: 'F', short: '2', title: 'Mặt 2 / 6', turnDir: 'up',   revDir: 'down', quat: CUBE_Q2 },
+  { faceIdx: 1, code: 'R', short: '3', title: 'Mặt 3 / 6', turnDir: 'left', revDir: 'right', quat: CUBE_Q3 },
+  { faceIdx: 5, code: 'B', short: '4', title: 'Mặt 4 / 6', turnDir: 'left', revDir: 'right', quat: CUBE_Q4 },
+  { faceIdx: 4, code: 'L', short: '5', title: 'Mặt 5 / 6', turnDir: 'left', revDir: 'right', quat: CUBE_Q5 },
+  { faceIdx: 3, code: 'D', short: '6', title: 'Mặt 6 / 6', turnDir: 'up',   revDir: 'down', quat: CUBE_Q6 },
 ];
+
+// Pyraminx exact 4-face Quaternion sequence: Mặt 1 (F) -> xoay trái 120° -> Mặt 2 (R) -> xoay trái 120° -> Mặt 3 (L) -> lật lên -> Mặt 4 (D)
+const PYRA_TILT = quatAxisAngle([1, 0, 0], Math.asin(1 / 3)); // tilts F face normal [0, 1/3, sqrt(8)/3] straight to +Z!
+const PYRA_Q1 = PYRA_TILT;
+const PYRA_Q2 = quatMul(PYRA_TILT, quatAxisAngle([0, 1, 0], -(2 * Math.PI) / 3));
+const PYRA_Q3 = quatMul(PYRA_TILT, quatAxisAngle([0, 1, 0], -(4 * Math.PI) / 3));
+const PYRA_Q4 = quatMul(quatAxisAngle([1, 0, 0], -Math.PI / 2), quatAxisAngle([0, 1, 0], -(4 * Math.PI) / 3));
 
 const PYRA_WIZARD_ORDER = [
-  {
-    faceIdx: 0, code: 'F', short: '1·Trước', title: 'Mặt 1/4 · Trước (F)',
-    turnDir: 'none', turnShort: 'Đỉnh U lên trên',
-    view: { rx: 14, ry: 0 },
-  },
-  {
-    faceIdx: 2, code: 'R', short: '2·Phải', title: 'Mặt 2/4 · Phải (R)',
-    turnDir: 'left', turnShort: '⬅️ Xoay trái 120°',
-    view: { rx: 14, ry: -120 },
-  },
-  {
-    faceIdx: 1, code: 'L', short: '3·Trái', title: 'Mặt 3/4 · Trái (L)',
-    turnDir: 'left', turnShort: '⬅️ Xoay trái 120°',
-    view: { rx: 14, ry: 120 },
-  },
-  {
-    faceIdx: 3, code: 'D', short: '4·Đáy', title: 'Mặt 4/4 · Đáy (D)',
-    turnDir: 'up', turnShort: '⬆️ Ngửa mặt đáy lên',
-    view: { rx: -72, ry: 0 },
-  },
+  { faceIdx: 0, code: 'F', short: '1', title: 'Mặt 1 / 4', turnDir: 'none', revDir: 'none', quat: PYRA_Q1 },
+  { faceIdx: 2, code: 'R', short: '2', title: 'Mặt 2 / 4', turnDir: 'left', revDir: 'right', quat: PYRA_Q2 },
+  { faceIdx: 1, code: 'L', short: '3', title: 'Mặt 3 / 4', turnDir: 'left', revDir: 'right', quat: PYRA_Q3 },
+  { faceIdx: 3, code: 'D', short: '4', title: 'Mặt 4 / 4', turnDir: 'up',   revDir: 'down', quat: PYRA_Q4 },
 ];
-
-// Animated mini-SVG showing how to physically turn the cube to the next face
-function renderWizardAnimSvg(dir) {
-  const cubeBase = `<rect x="11" y="11" width="20" height="20" rx="4" fill="rgba(56,189,248,0.16)" stroke="#94a3b8" stroke-width="1.6"/>`;
-  if (dir === 'down') {
-    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-down"><path d="M21 6 V31 M14 24 L21 32 L28 24" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
-  }
-  if (dir === 'left') {
-    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-left"><path d="M35 21 H10 M17 14 L9 21 L17 28" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
-  }
-  if (dir === 'up') {
-    return `<svg viewBox="0 0 42 42">${cubeBase}<g class="wiz-arrow-up"><path d="M21 36 V11 M14 18 L21 10 L28 18" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
-  }
-  return `<svg viewBox="0 0 42 42">${cubeBase}<circle cx="21" cy="21" r="4.5" fill="#38bdf8"/></svg>`;
-}
 
 // Short 3-word visual cue for Simple Mode
 function shortMoveCue(puzzleId, mv) {
@@ -9207,12 +9289,12 @@ function describeMoveVi(puzzleId, mv) {
 
 function initApp() {
   const prefs = Object.assign(
-    { puzzleId: '3x3', theme: 'dark', speedMs: 620, autoTilt: true, showLabels: true, lock3D: false, inputSubMode: 'wizard', simpleMode: false, split180: true },
+    { puzzleId: '3x3', theme: 'dark', speedMs: 640, autoTilt: true, showLabels: true, lock3D: false, inputSubMode: 'wizard', split180: true },
     OfflineStorage.get(STORAGE_KEY_PREFS, {})
   );
-  // One-time migration from older fast default (360ms) to calmer 620ms default
+  // One-time migration from older fast default (360ms) to calmer 640ms default
   if (!prefs.speedMigratedV5) {
-    if (prefs.speedMs <= 400) prefs.speedMs = 620;
+    if (prefs.speedMs <= 400) prefs.speedMs = 640;
     prefs.speedMigratedV5 = true;
     OfflineStorage.set(STORAGE_KEY_PREFS, prefs);
   }
@@ -9224,9 +9306,9 @@ function initApp() {
   let editorState = loadPuzzleState(activePuzzleId);
   let selectedColor = 0;
   let activeTab = 'input'; // 'input' | 'solve' | 'guide'
-  let inputSubMode = prefs.inputSubMode === 'net' ? 'net' : 'wizard';
+  let inputSubMode = ['wizard', '3d', 'net'].includes(prefs.inputSubMode) ? prefs.inputSubMode : 'wizard';
   let wizardStepIdx = 0;   // index into wizard order (0..5 or 0..3)
-  let wizardCellIdx = 0;   // active local cell inside current wizard face
+  let wizardCellIdx = 0;   // active screen-ordered cell inside current wizard face
   let wizardAutoTimer = null;
 
   let solveMode = 'classic';
@@ -9249,6 +9331,8 @@ function initApp() {
     puzzleTabs: $('puzzle-tabs'),
     btnTheme: $('btn-theme'),
     canvas3d: $('cube-canvas'),
+    stageViewport: document.querySelector('.stage-viewport'),
+    stageToolbar: document.querySelector('.stage-toolbar'),
     stageMoveHud: $('stage-move-hud'),
     hudMoveCode: $('hud-move-code'),
     hudMoveDesc: $('hud-move-desc'),
@@ -9266,16 +9350,14 @@ function initApp() {
 
     // Input pane
     btnInputWizard: $('btn-input-wizard'),
+    btnInput3D: $('btn-input-3d'),
     btnInputNet: $('btn-input-net'),
     wizardSection: $('wizard-section'),
     netSection: $('net-section'),
     wizardFacePills: $('wizard-face-pills'),
-    wizardAnimIcon: $('wizard-anim-icon'),
     wizardFaceTitle: $('wizard-face-title'),
     wizardCellProgress: $('wizard-cell-progress'),
-    wizardTurnHint: $('wizard-turn-hint'),
     btnWizReplay: $('btn-wiz-replay'),
-    wizardFaceSvg: $('wizard-face-svg'),
     btnWizPrev: $('btn-wiz-prev'),
     btnWizNext: $('btn-wiz-next'),
 
@@ -9291,15 +9373,12 @@ function initApp() {
     btnBookmark: $('btn-bookmark'),
     customMoveInput: $('custom-move-input'),
     btnApplyCustomMoves: $('btn-apply-custom-moves'),
-    btnSolveSimple: $('btn-solve-simple'),
     btnSolveFast: $('btn-solve-fast'),
     btnSolveClassic: $('btn-solve-classic'),
 
     // Solve pane
     solveEmpty: $('solve-empty'),
     solveContent: $('solve-content'),
-    btnViewSimple: $('btn-view-simple'),
-    btnViewDetail: $('btn-view-detail'),
     btnModeFast: $('btn-mode-fast'),
     btnModeClassic: $('btn-mode-classic'),
     solveSummaryStat: $('solve-summary-stat'),
@@ -9319,9 +9398,9 @@ function initApp() {
     simpleTurnSvg: $('simple-turn-svg'),
     simpleMoveCode: $('simple-move-code'),
     simpleSplitPill: $('simple-split-pill'),
+    simpleStageTag: $('simple-stage-tag'),
     simpleMoveShort: $('simple-move-short'),
     simpleNextStrip: $('simple-next-strip'),
-    detailedExtras: $('detailed-extras'),
 
     commentCard: $('comment-card'),
     commentStageBadge: $('comment-stage-badge'),
@@ -9396,10 +9475,27 @@ function initApp() {
     return puzzle.id === 'pyraminx' ? PYRA_WIZARD_ORDER : CUBE_WIZARD_ORDER;
   }
 
-  // Initialize 3D Renderer
+  function getActiveWizardScreenOrder() {
+    const order = getWizardOrder();
+    const step = order[wizardStepIdx] || order[0];
+    return getScreenOrderedFaceStickers(puzzle, step.faceIdx, step.quat);
+  }
+
+  // Initialize 3D Renderer (ONE unified Rubik for both frontal face entry & 3D orbit/solve!)
   const renderer = new CubeRenderer3D(dom.canvas3d, {
     onStickerClick: stickerIndex => {
       if (activeTab !== 'input') return;
+      if (inputSubMode === 'wizard') {
+        // Clicking any sticker on the frontal face moves the active cursor directly to that sticker!
+        const screenOrder = getActiveWizardScreenOrder();
+        const pos = screenOrder.indexOf(stickerIndex);
+        if (pos >= 0) {
+          wizardCellIdx = pos;
+          renderWizard();
+          syncFrontalCubeState();
+        }
+        return;
+      }
       paintSticker(stickerIndex);
     },
   });
@@ -9409,8 +9505,11 @@ function initApp() {
   function applyLock3DState() {
     renderer.setLockRotation(prefs.lock3D);
     dom.btnLock3D.classList.toggle('active', !!prefs.lock3D);
-    dom.btnLock3D.textContent = prefs.lock3D ? '🔒 Đã khoá' : '🔓 Khoá 3D';
-    dom.stageHintCorner.textContent = prefs.lock3D ? '🔒 Đã khoá góc 3D' : 'Vuốt xoay 3D';
+    dom.btnLock3D.textContent = prefs.lock3D ? '🔒 Đã khoá' : '🔓 Khoá';
+    const isFrontal = activeTab === 'input' && inputSubMode === 'wizard';
+    dom.stageHintCorner.textContent = isFrontal
+      ? 'Chính diện'
+      : prefs.lock3D ? '🔒 Đã khoá' : 'Vuốt xoay 3D';
   }
   applyLock3DState();
 
@@ -9475,7 +9574,7 @@ function initApp() {
     applyLock3DState();
     renderer.interactivePaint = activeTab === 'input';
     updateStageHud(null);
-    refreshInputUI();
+    setInputSubMode(inputSubMode, false);
     refreshSolveUI();
     refreshGuideUI();
   }
@@ -9491,15 +9590,16 @@ function initApp() {
     renderer.interactivePaint = tab === 'input';
     if (tab === 'input') {
       stopPlayback();
-      renderer.setHighlights([]);
       renderer.setPreviewMove(null);
       renderer.setState(editorState);
       updateStageHud(null);
-      highlightActiveWizardFace3D();
-    } else if (tab === 'solve' && solution) {
-      renderCurrentStepVisual(false);
+      setInputSubMode(inputSubMode, false);
+    } else if (tab === 'solve') {
+      leaveFrontalTo3D(false);
+      if (solution) renderCurrentStepVisual(false);
     } else if (tab === 'guide') {
       stopPlayback();
+      leaveFrontalTo3D(true);
       renderer.setHighlights([]);
       renderer.setPreviewMove(null);
       updateStageHud(null);
@@ -9509,48 +9609,56 @@ function initApp() {
 
   dom.navTabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-  // ---------- INPUT SUB-MODE (GUIDED WIZARD vs 2D NET) ----------
-  function setInputSubMode(mode) {
-    inputSubMode = mode;
-    dom.btnInputWizard.classList.toggle('active', mode === 'wizard');
-    dom.btnInputNet.classList.toggle('active', mode === 'net');
-    dom.wizardSection.style.display = mode === 'wizard' ? 'block' : 'none';
-    dom.netSection.style.display = mode === 'net' ? 'block' : 'none';
-    persistPrefs();
-    refreshInputUI();
-    if (mode === 'wizard') {
-      focusWizardFaceOn3D();
-    } else {
-      renderer.setHighlights([]);
+  function leaveFrontalTo3D(smooth = true) {
+    renderer.clearGuideTurn();
+    renderer.setFrontalMode(false);
+    dom.stageViewport.classList.remove('frontal');
+    dom.stageToolbar.style.display = 'flex';
+    applyLock3DState();
+    if (smooth) {
+      const defView = puzzle.id === 'pyraminx' ? { rx: 18, ry: -12 } : { rx: 26, ry: -34 };
+      renderer.setView(defView.rx, defView.ry, true, 820);
     }
   }
 
-  dom.btnInputWizard.addEventListener('click', () => setInputSubMode('wizard'));
-  dom.btnInputNet.addEventListener('click', () => setInputSubMode('net'));
-
-  function focusWizardFaceOn3D() {
+  function syncFrontalCubeState() {
     if (activeTab !== 'input' || inputSubMode !== 'wizard') return;
     const order = getWizardOrder();
-    const step = order[wizardStepIdx];
-    if (!step) return;
-    if (!prefs.lock3D) {
-      renderer.setView(step.view.rx, step.view.ry, true);
-    }
-    highlightActiveWizardFace3D();
+    const step = order[wizardStepIdx] || order[0];
+    const screenOrder = getScreenOrderedFaceStickers(puzzle, step.faceIdx, step.quat);
+    if (wizardCellIdx >= screenOrder.length) wizardCellIdx = 0;
+    renderer.setFrontalMode(true, step.faceIdx, screenOrder, screenOrder[wizardCellIdx]);
+    dom.stageViewport.classList.add('frontal');
+    dom.stageToolbar.style.display = 'none'; // Fixed frontal view during face-by-face entry!
+    applyLock3DState();
   }
 
-  function highlightActiveWizardFace3D() {
-    if (activeTab !== 'input' || inputSubMode !== 'wizard') {
+  // ---------- INPUT SUB-MODE (FRONTAL WIZARD vs 3D FREE vs 2D NET) ----------
+  function setInputSubMode(mode, smoothTransition = true) {
+    inputSubMode = ['wizard', '3d', 'net'].includes(mode) ? mode : 'wizard';
+    dom.btnInputWizard.classList.toggle('active', inputSubMode === 'wizard');
+    dom.btnInput3D.classList.toggle('active', inputSubMode === '3d');
+    dom.btnInputNet.classList.toggle('active', inputSubMode === 'net');
+    dom.wizardSection.style.display = inputSubMode === 'wizard' ? 'block' : 'none';
+    dom.netSection.style.display = inputSubMode === 'net' ? 'block' : 'none';
+    persistPrefs();
+
+    if (activeTab === 'input' && inputSubMode === 'wizard') {
+      const order = getWizardOrder();
+      const step = order[wizardStepIdx] || order[0];
       renderer.setHighlights([]);
-      return;
+      syncFrontalCubeState();
+      renderer.setQuat(step.quat, smoothTransition, 760);
+    } else if (activeTab === 'input') {
+      leaveFrontalTo3D(smoothTransition);
+      renderer.setHighlights([]);
     }
-    const order = getWizardOrder();
-    const step = order[wizardStepIdx];
-    if (!step) return;
-    const perFace = puzzle.faces[step.faceIdx].count;
-    const globalIdx = step.faceIdx * perFace + wizardCellIdx;
-    renderer.setHighlights([globalIdx]);
+    refreshInputUI();
   }
+
+  dom.btnInputWizard.addEventListener('click', () => setInputSubMode('wizard', true));
+  dom.btnInput3D.addEventListener('click', () => setInputSubMode('3d', true));
+  dom.btnInputNet.addEventListener('click', () => setInputSubMode('net', true));
 
   function selectWizardStep(idx, autoFindFirstEmpty = false, playTurnAnim = true) {
     const order = getWizardOrder();
@@ -9559,52 +9667,56 @@ function initApp() {
     wizardStepIdx = Math.max(0, Math.min(order.length - 1, idx));
     const step = order[wizardStepIdx];
     const prevStep = order[prevIdx];
-    const perFace = puzzle.faces[step.faceIdx].count;
+    const screenOrder = getScreenOrderedFaceStickers(puzzle, step.faceIdx, step.quat);
+
     if (autoFindFirstEmpty) {
       let firstEmpty = 0;
-      for (let i = 0; i < perFace; i++) {
-        if (editorState[step.faceIdx * perFace + i] < 0) { firstEmpty = i; break; }
+      for (let i = 0; i < screenOrder.length; i++) {
+        if (editorState[screenOrder[i]] < 0) { firstEmpty = i; break; }
       }
       wizardCellIdx = firstEmpty;
     } else {
       wizardCellIdx = 0;
     }
+
     renderWizard();
-    if (playTurnAnim && step.turnDir !== 'none' && activeTab === 'input' && inputSubMode === 'wizard') {
-      const fromV = prevStep && prevIdx !== wizardStepIdx ? prevStep.view : order[Math.max(0, wizardStepIdx - 1)].view;
-      renderer.playGuideTurn(step.turnDir, fromV, step.view, 1400);
-      highlightActiveWizardFace3D();
+    syncFrontalCubeState();
+
+    if (playTurnAnim && activeTab === 'input' && inputSubMode === 'wizard') {
+      let dir = step.turnDir;
+      let fromQ = prevStep ? prevStep.quat : null;
+      if (wizardStepIdx === prevIdx - 1) {
+        // Stepping backward: animate exact reverse physical turn!
+        dir = prevStep.revDir;
+        fromQ = prevStep.quat;
+      } else if (wizardStepIdx === prevIdx) {
+        fromQ = order[Math.max(0, wizardStepIdx - 1)].quat;
+      }
+      renderer.playFaceTransition(fromQ, step.quat, dir, 1080);
     } else {
       renderer.clearGuideTurn();
-      focusWizardFaceOn3D();
+      renderer.setQuat(step.quat, true, 780);
     }
   }
 
-  dom.btnWizPrev.addEventListener('click', () => selectWizardStep(wizardStepIdx - 1, false, false));
+  dom.btnWizPrev.addEventListener('click', () => selectWizardStep(wizardStepIdx - 1, false, true));
   dom.btnWizNext.addEventListener('click', () => selectWizardStep(wizardStepIdx + 1, true, true));
   dom.btnWizReplay.addEventListener('click', () => {
     const order = getWizardOrder();
     const step = order[wizardStepIdx];
     const prevStep = order[Math.max(0, wizardStepIdx - 1)];
-    if (!step) return;
-    if (step.turnDir === 'none') {
-      renderer.setView(step.view.rx, step.view.ry, true);
-      showToast('Nhìn thẳng vào Mặt 1 (Mặt Trên)');
-    } else {
-      renderer.playGuideTurn(step.turnDir, prevStep.view, step.view, 1500);
-      showToast(step.turnShort);
-    }
+    if (!step || step.turnDir === 'none') return;
+    renderer.playFaceTransition(prevStep.quat, step.quat, step.turnDir, 1150);
   });
 
-  // ---------- RENDER GUIDED SINGLE-FACE WIZARD ----------
+  // ---------- RENDER COMPACT WIZARD BAR (NO DUPLICATE GRID, NO TEXT WALLS!) ----------
   function renderWizard() {
     const order = getWizardOrder();
     if (wizardStepIdx >= order.length) wizardStepIdx = 0;
     const step = order[wizardStepIdx];
-    const perFace = puzzle.faces[step.faceIdx].count;
-    if (wizardCellIdx >= perFace) wizardCellIdx = 0;
+    const screenOrder = getScreenOrderedFaceStickers(puzzle, step.faceIdx, step.quat);
+    if (wizardCellIdx >= screenOrder.length) wizardCellIdx = 0;
 
-    // 1. Face step pills
     dom.wizardFacePills.innerHTML = order
       .map((item, idx) => {
         const pf = puzzle.faces[item.faceIdx].count;
@@ -9618,109 +9730,14 @@ function initApp() {
       .join('');
 
     dom.wizardFacePills.querySelectorAll('.wiz-face-pill').forEach(btn => {
-      btn.addEventListener('click', () => selectWizardStep(Number(btn.dataset.widx), true));
+      btn.addEventListener('click', () => selectWizardStep(Number(btn.dataset.widx), true, true));
     });
 
-    // 2. Animated visual turn icon + short label & nav buttons
-    dom.wizardAnimIcon.innerHTML = renderWizardAnimSvg(step.turnDir);
     dom.wizardFaceTitle.textContent = step.title;
-    dom.wizardCellProgress.textContent = `Ô ${wizardCellIdx + 1}/${perFace}`;
-    dom.wizardTurnHint.textContent = step.turnShort;
+    dom.wizardCellProgress.textContent = `Ô ${wizardCellIdx + 1}/${screenOrder.length}`;
     dom.btnWizReplay.style.display = step.turnDir === 'none' ? 'none' : 'inline-block';
     dom.btnWizPrev.disabled = wizardStepIdx === 0;
     dom.btnWizNext.disabled = wizardStepIdx === order.length - 1;
-
-    // 3. Large single-face interactive SVG
-    const offset = step.faceIdx * perFace;
-    let svgHtml = '';
-
-    if (puzzle.id === 'pyraminx') {
-      dom.wizardFaceSvg.setAttribute('viewBox', '-0.06 -0.04 2.12 1.92');
-      const A = [1.0, 0.04], B = [0.04, 1.78], C = [1.96, 1.78];
-      const N = 3;
-      const bary = (a, b, c) => [A[0] * a + B[0] * b + C[0] * c, A[1] * a + B[1] * b + C[1] * c];
-      let local = 0;
-      const tris = [];
-      for (let row = 0; row < N; row++) {
-        for (let col = 0; col <= row; col++) {
-          const pTop = bary((N - row) / N, (row - col) / N, col / N);
-          const pBL = bary((N - row - 1) / N, (row + 1 - col) / N, col / N);
-          const pBR = bary((N - row - 1) / N, (row - col) / N, (col + 1) / N);
-          tris.push({ idx: local++, pts: [pTop, pBL, pBR] });
-          if (col < row) {
-            const dTR = bary((N - row) / N, (row - col - 1) / N, (col + 1) / N);
-            tris.push({ idx: local++, pts: [pTop, pBR, dTR] });
-          }
-        }
-      }
-      for (const t of tris) {
-        const cid = editorState[offset + t.idx];
-        const col = puzzle.colors[cid];
-        const fill = col ? col.hex : '#334155';
-        const ptsStr = t.pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
-        const cx = (t.pts[0][0] + t.pts[1][0] + t.pts[2][0]) / 3;
-        const cy = (t.pts[0][1] + t.pts[1][1] + t.pts[2][1]) / 3;
-        svgHtml += `<polygon class="wiz-cell" data-local="${t.idx}" points="${ptsStr}" fill="${fill}" stroke="#0F172A" stroke-width="0.04" stroke-linejoin="round" />`;
-        svgHtml += `<text x="${cx.toFixed(2)}" y="${(cy + 0.06).toFixed(2)}" text-anchor="middle" pointer-events="none" font-size="0.17" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.65' : '0.9'}">${t.idx + 1}</text>`;
-      }
-      const activeTri = tris[wizardCellIdx];
-      if (activeTri) {
-        const ptsStr = activeTri.pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
-        svgHtml += `<polygon class="wiz-cell-cursor" points="${ptsStr}" fill="none" stroke="#38BDF8" stroke-width="0.08" stroke-linejoin="round" />`;
-      }
-    } else if (puzzle.id === 'skewb') {
-      dom.wizardFaceSvg.setAttribute('viewBox', '-0.06 -0.06 1.12 1.12');
-      const TL = [0, 0], T = [0.5, 0], TR = [1, 0];
-      const L = [0, 0.5], R = [1, 0.5];
-      const BL = [0, 1], B = [0.5, 1], BR = [1, 1];
-      const polys = [
-        { idx: 0, pts: [T, R, B, L], cx: 0.5, cy: 0.5, lbl: 'Tâm' },
-        { idx: 1, pts: [TL, T, L],   cx: 0.17, cy: 0.21, lbl: '2' },
-        { idx: 2, pts: [T, TR, R],   cx: 0.83, cy: 0.21, lbl: '3' },
-        { idx: 3, pts: [R, BR, B],   cx: 0.83, cy: 0.85, lbl: '4' },
-        { idx: 4, pts: [L, B, BL],   cx: 0.17, cy: 0.85, lbl: '5' },
-      ];
-      for (const p of polys) {
-        const cid = editorState[offset + p.idx];
-        const col = puzzle.colors[cid];
-        const fill = col ? col.hex : '#334155';
-        const ptsStr = p.pts.map(pt => `${pt[0]},${pt[1]}`).join(' ');
-        svgHtml += `<polygon class="wiz-cell" data-local="${p.idx}" points="${ptsStr}" fill="${fill}" stroke="#0F172A" stroke-width="0.03" stroke-linejoin="round" />`;
-        svgHtml += `<text x="${p.cx}" y="${p.cy + 0.04}" text-anchor="middle" pointer-events="none" font-size="${p.idx === 0 ? '0.13' : '0.11'}" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.68' : '0.9'}">${p.lbl}</text>`;
-      }
-      const ap = polys[wizardCellIdx];
-      if (ap) {
-        const ptsStr = ap.pts.map(pt => `${pt[0]},${pt[1]}`).join(' ');
-        svgHtml += `<polygon class="wiz-cell-cursor" points="${ptsStr}" fill="none" stroke="#38BDF8" stroke-width="0.05" stroke-linejoin="round" />`;
-      }
-    } else {
-      // NxN Grid (2x2, 3x3, 4x4)
-      const N = puzzle.id === '2x2' ? 2 : puzzle.id === '4x4' ? 4 : 3;
-      dom.wizardFaceSvg.setAttribute('viewBox', `-0.12 -0.12 ${N + 0.24} ${N + 0.24}`);
-      const gap = 0.09;
-      for (let i = 0; i < perFace; i++) {
-        const r = Math.floor(i / N);
-        const c = i % N;
-        const cid = editorState[offset + i];
-        const col = puzzle.colors[cid];
-        const fill = col ? col.hex : '#334155';
-        svgHtml += `<rect class="wiz-cell" data-local="${i}" x="${(c + gap / 2).toFixed(3)}" y="${(r + gap / 2).toFixed(3)}" width="${(1 - gap).toFixed(3)}" height="${(1 - gap).toFixed(3)}" rx="0.14" fill="${fill}" stroke="#0F172A" stroke-width="0.05" />`;
-        svgHtml += `<text x="${(c + 0.5).toFixed(2)}" y="${(r + 0.62).toFixed(2)}" text-anchor="middle" pointer-events="none" font-size="${N === 4 ? '0.36' : '0.34'}" font-weight="800" fill="${col ? col.text : '#cbd5e1'}" opacity="${col ? '0.52' : '0.88'}">${i + 1}</text>`;
-      }
-      // Highlight cursor ring on active cell
-      const ar = Math.floor(wizardCellIdx / N);
-      const ac = wizardCellIdx % N;
-      svgHtml += `<rect class="wiz-cell-cursor" x="${(ac + gap / 2 - 0.03).toFixed(3)}" y="${(ar + gap / 2 - 0.03).toFixed(3)}" width="${(1 - gap + 0.06).toFixed(3)}" height="${(1 - gap + 0.06).toFixed(3)}" rx="0.17" fill="none" stroke="#38BDF8" stroke-width="0.09" />`;
-    }
-
-    dom.wizardFaceSvg.innerHTML = svgHtml;
-    dom.wizardFaceSvg.querySelectorAll('.wiz-cell').forEach(el => {
-      el.addEventListener('click', () => {
-        wizardCellIdx = Number(el.dataset.local);
-        renderWizard();
-        highlightActiveWizardFace3D();
-      });
-    });
   }
 
   // ---------- PAINTING & 2D NET ----------
@@ -9736,14 +9753,14 @@ function initApp() {
     renderer.setState(editorState);
   }
 
-  // Rapid Wizard Tap: tapping a color swatch fills active cell and auto-advances!
+  // Rapid Frontal Wizard Tap: fills active cell in exact screen-reading order (left->right, top->bottom) on the ONE cube!
   function handlePaletteTap(colorId) {
     selectedColor = colorId;
     if (activeTab === 'input' && inputSubMode === 'wizard') {
       const order = getWizardOrder();
       const step = order[wizardStepIdx];
-      const perFace = puzzle.faces[step.faceIdx].count;
-      const globalIdx = step.faceIdx * perFace + wizardCellIdx;
+      const screenOrder = getScreenOrderedFaceStickers(puzzle, step.faceIdx, step.quat);
+      const globalIdx = screenOrder[wizardCellIdx];
 
       paintUndoStack.push(editorState.slice());
       if (paintUndoStack.length > 50) paintUndoStack.shift();
@@ -9752,27 +9769,28 @@ function initApp() {
       persistPuzzleState();
       renderer.setState(editorState);
 
-      if (wizardCellIdx + 1 < perFace) {
+      if (wizardCellIdx + 1 < screenOrder.length) {
         wizardCellIdx++;
         refreshInputUI();
-        highlightActiveWizardFace3D();
+        syncFrontalCubeState();
       } else {
-        // Finished this face! Auto-advance to next face with rotation prompt
+        // Finished this face!
         refreshInputUI();
         if (wizardStepIdx + 1 < order.length) {
-          const nextStep = order[wizardStepIdx + 1];
-          showToast(`✅ Xong ${step.title.split(':')[0]}! Chuyển sang ${nextStep.title}`);
+          // Smooth slow physical rotation to next face!
           clearTimeout(wizardAutoTimer);
           wizardAutoTimer = setTimeout(() => {
-            selectWizardStep(wizardStepIdx + 1, true);
-          }, 300);
+            selectWizardStep(wizardStepIdx + 1, true, true);
+          }, 340);
         } else {
-          const v = puzzle.validate(editorState);
-          if (v.valid) {
-            showToast('🎉 Đã nhập đủ tất cả các mặt — Sẵn sàng giải ngay!');
-          } else {
-            showToast('Đã nhập tới ô cuối — kiểm tra lại thông báo màu bên dưới nhé!');
-          }
+          // Finished the FINAL face -> switch smoothly to interactive 3D + sparkling celebration!
+          clearTimeout(wizardAutoTimer);
+          wizardAutoTimer = setTimeout(() => {
+            setInputSubMode('3d', true);
+            renderer.playCelebrateEffect(2200);
+            const v = puzzle.validate(editorState);
+            showToast(v.valid ? '✨ Đã nhập xong tất cả các mặt — Sẵn sàng giải!' : '✨ Đã nhập xong tất cả các mặt — xem kiểm tra màu bên dưới!');
+          }, 360);
         }
       }
     } else {
@@ -9884,6 +9902,9 @@ function initApp() {
   }
 
   function focusDiagStickers(stickers, view) {
+    if (inputSubMode === 'wizard') {
+      setInputSubMode('3d', false);
+    }
     renderer.setHighlights(stickers, 'error');
     if (view) renderer.setView(view.rx, view.ry, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9983,19 +10004,17 @@ function initApp() {
       dom.diagPanel.style.display = 'none';
       if (puzzle.isSolved(editorState)) {
         dom.validBanner.className = 'valid-banner info';
-        dom.validBanner.innerHTML = '✨ Khối đang ở trạng thái <strong>đã giải xong</strong>. Bấm <strong>🧹 Nhập mới</strong> để nhập khối thật từng mặt hoặc bấm <strong>🎲 Xáo trộn</strong> để luyện tập!';
+        dom.validBanner.innerHTML = '✨ Đã giải xong · Bấm <strong>🧹 Mới</strong> hoặc <strong>🎲 Trộn</strong>';
       } else {
         dom.validBanner.className = 'valid-banner ok';
-        dom.validBanner.innerHTML = '✅ <strong>Trạng thái hợp lệ 100%!</strong> Bấm <strong>Giải nhanh nhất</strong> hoặc <strong>Hướng dẫn cổ điển</strong> bên dưới.';
+        dom.validBanner.innerHTML = '✅ <strong>Hợp lệ 100%!</strong> Chọn chế độ giải bên dưới.';
       }
-      dom.btnSolveSimple.disabled = false;
       dom.btnSolveFast.disabled = false;
       dom.btnSolveClassic.disabled = false;
-      if (activeTab === 'input' && inputSubMode === 'wizard') highlightActiveWizardFace3D();
+      if (activeTab === 'input' && inputSubMode === 'wizard') syncFrontalCubeState();
     } else {
       lastDiag = diagnoseState(puzzle, editorState);
       const sig = `${activePuzzleId}:${editorState.join(',')}`;
-      // Auto-expand diagnostics once when state transitions to a structural error
       if (sig !== lastDiagSig) {
         lastDiagSig = sig;
         diagExpanded = lastDiag.errorCode !== 'EMPTY_CELLS';
@@ -10003,8 +10022,8 @@ function initApp() {
       dom.validBanner.className = 'valid-banner error';
       dom.validBanner.innerHTML = `
         <div class="valid-banner-row">
-          <span>⚠️ <strong>Chưa hợp lệ:</strong> ${v.error}</span>
-          <button type="button" id="btn-toggle-diag" class="btn-diag-toggle">${diagExpanded ? '✕ Ẩn soi lỗi' : '🔎 Tìm vị trí lỗi'}</button>
+          <span>⚠️ ${v.error}</span>
+          <button type="button" id="btn-toggle-diag" class="btn-diag-toggle">${diagExpanded ? '✕ Ẩn' : '🔎 Soi lỗi'}</button>
         </div>`;
       const btnToggle = document.getElementById('btn-toggle-diag');
       if (btnToggle) {
@@ -10020,7 +10039,6 @@ function initApp() {
       if (activeTab === 'input' && diagExpanded && lastDiag.highlightStickers.length > 0) {
         renderer.setHighlights(lastDiag.highlightStickers, 'error');
       }
-      dom.btnSolveSimple.disabled = true;
       dom.btnSolveFast.disabled = true;
       dom.btnSolveClassic.disabled = true;
     }
@@ -10029,7 +10047,7 @@ function initApp() {
   function refreshInputUI() {
     renderPalette();
     if (inputSubMode === 'wizard') renderWizard();
-    else render2DNet();
+    else if (inputSubMode === 'net') render2DNet();
     renderValidation();
     dom.btnUndoPaint.disabled = paintUndoStack.length === 0;
   }
@@ -10066,10 +10084,12 @@ function initApp() {
     invalidateSolution();
     persistPuzzleState();
     renderer.setState(editorState);
-    setInputSubMode('wizard');
-    selectWizardStep(0, false);
+    wizardStepIdx = 0;
+    wizardCellIdx = 0;
+    setInputSubMode('wizard', true);
+    selectWizardStep(0, false, false);
     refreshInputUI();
-    showToast('Đã xoá trống tất cả các ô — hãy chọn màu nhập từ Mặt 1/6!');
+    showToast('Đã xoá trống — hãy chạm màu lần lượt từ Mặt 1!');
   });
 
   dom.btnUndoPaint.addEventListener('click', () => {
@@ -10080,6 +10100,7 @@ function initApp() {
     persistPuzzleState();
     refreshInputUI();
     renderer.setState(editorState);
+    if (inputSubMode === 'wizard') syncFrontalCubeState();
   });
 
   dom.btnApplyCustomMoves.addEventListener('click', () => {
@@ -10124,26 +10145,22 @@ function initApp() {
     showToast(`Đã lưu thế ${puzzle.shortName} vào cache!`);
   });
 
-  // ---------- SOLVING ----------
-  function runSolve(mode, forceSimpleMode = null) {
+  // ---------- SOLVING (2 CLEAN MODES: FAST & CLASSIC) ----------
+  function runSolve(mode) {
     const v = puzzle.validate(editorState);
     if (!v.valid) {
       showToast(v.error);
       return;
     }
     if (puzzle.isSolved(editorState)) {
-      showToast('Khối Rubik đã ở trạng thái giải xong rồi!');
+      showToast('Khối Rubik đã giải xong rồi!');
       return;
     }
 
     solveMode = mode;
-    if (forceSimpleMode !== null) {
-      prefs.simpleMode = !!forceSimpleMode;
-      persistPrefs();
-    }
     stopPlayback();
 
-    showToast(mode === 'fast' ? 'Đang tìm lời giải ngắn nhất...' : 'Đang tạo hướng dẫn cổ điển từ mặt Trắng...');
+    showToast(mode === 'fast' ? 'Đang tìm lời giải nhanh...' : 'Đang tạo lời giải cổ điển...');
     setTimeout(() => {
       const res = mode === 'fast' ? puzzle.solveFast(editorState) : puzzle.solveClassic(editorState);
       if (!res.ok) {
@@ -10172,30 +10189,17 @@ function initApp() {
       renderCurrentStepVisual(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(
-        prefs.simpleMode
-          ? `👁️ Chế độ đơn giản: ${built.totalMoves} nhịp xoay 90°`
-          : mode === 'fast'
-            ? `⚡ Xong! ${built.totalMoves} bước (${res.timeMs}ms)`
-            : `🎓 Xong! ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
+        mode === 'fast'
+          ? `⚡ Giải nhanh: ${built.totalMoves} bước`
+          : `🎓 Giải cổ điển: ${res.stages.length} giai đoạn (${built.totalMoves} bước)`
       );
     }, 20);
   }
 
-  dom.btnSolveSimple.addEventListener('click', () => runSolve('fast', true));
-  dom.btnSolveFast.addEventListener('click', () => runSolve('fast', false));
-  dom.btnSolveClassic.addEventListener('click', () => runSolve('classic', false));
+  dom.btnSolveFast.addEventListener('click', () => runSolve('fast'));
+  dom.btnSolveClassic.addEventListener('click', () => runSolve('classic'));
   dom.btnModeFast.addEventListener('click', () => { if (solveMode !== 'fast') runSolve('fast'); });
   dom.btnModeClassic.addEventListener('click', () => { if (solveMode !== 'classic') runSolve('classic'); });
-  dom.btnViewSimple.addEventListener('click', () => {
-    prefs.simpleMode = true;
-    persistPrefs();
-    refreshSolveUI();
-  });
-  dom.btnViewDetail.addEventListener('click', () => {
-    prefs.simpleMode = false;
-    persistPrefs();
-    refreshSolveUI();
-  });
 
   // ---------- PLAYBACK ENGINE ----------
   function updateStageHud(mv, item = null) {
@@ -10205,7 +10209,7 @@ function initApp() {
     }
     dom.hudMoveCode.textContent = mv;
     const splitNote = item && item.splitTotal === 2 ? ` (${item.splitPart}/2)` : '';
-    dom.hudMoveDesc.textContent = (prefs.simpleMode ? shortMoveCue(activePuzzleId, mv) : describeMoveVi(activePuzzleId, mv)) + splitNote;
+    dom.hudMoveDesc.textContent = shortMoveCue(activePuzzleId, mv) + splitNote;
     dom.stageMoveHud.classList.add('visible');
   }
 
@@ -10233,6 +10237,9 @@ function initApp() {
         isAnimating = false;
         renderer.setState(item.stateAfter);
         renderer.setPreviewMove(nextItem ? nextItem.move : null);
+        if (currentStep >= solution.totalMoves && solution.totalMoves > 0) {
+          renderer.playCelebrateEffect(2400);
+        }
         if (isPlaying) scheduleNextAutoStep();
       });
     } else if (animateFromPrev && direction === -1) {
@@ -10293,7 +10300,7 @@ function initApp() {
     isPlaying = false;
     clearTimeout(playTimer);
     playTimer = null;
-    dom.btnPlay.innerHTML = '▶ Tự chạy';
+    dom.btnPlay.innerHTML = '▶ Chạy';
     dom.btnPlay.classList.remove('playing');
   }
 
@@ -10375,19 +10382,13 @@ function initApp() {
     dom.solveEmpty.style.display = 'none';
     dom.solveContent.style.display = 'block';
 
-    dom.btnViewSimple.classList.toggle('active', !!prefs.simpleMode);
-    dom.btnViewDetail.classList.toggle('active', !prefs.simpleMode);
     dom.btnModeFast.classList.toggle('active', solution.mode === 'fast');
     dom.btnModeClassic.classList.toggle('active', solution.mode === 'classic');
 
-    dom.simpleVisualCard.style.display = prefs.simpleMode ? 'block' : 'none';
-    dom.commentCard.style.display = prefs.simpleMode ? 'none' : 'block';
-    dom.detailedExtras.style.display = prefs.simpleMode ? 'none' : 'block';
-
     dom.solveSummaryStat.textContent =
       solution.mode === 'fast'
-        ? `⚡ ${solution.totalMoves} bước`
-        : `🎓 Cổ điển · ${solution.stages.length} giai đoạn`;
+        ? `⚡ Giải nhanh · ${solution.totalMoves} bước`
+        : `🎓 Cổ điển · ${solution.stages.length} tầng`;
 
     dom.inlineNotationBox.style.display = solution.mode === 'classic' ? 'block' : 'none';
     if (solution.mode === 'classic') {
@@ -10478,18 +10479,24 @@ function initApp() {
       dom.simpleTurnSvg.innerHTML = renderMoveDiagramSvg(activePuzzleId, null);
       dom.simpleMoveCode.textContent = '✓ Xong!';
       dom.simpleSplitPill.style.display = 'none';
+      dom.simpleStageTag.style.display = 'none';
       dom.simpleMoveShort.textContent = 'Hoàn tất khối Rubik!';
     } else if (focusItem && focusItem.move) {
       dom.simpleTurnSvg.innerHTML = renderMoveDiagramSvg(activePuzzleId, focusItem.move);
       dom.simpleMoveCode.textContent = focusItem.move;
       if (focusItem.splitTotal === 2) {
         dom.simpleSplitPill.style.display = 'inline-block';
-        dom.simpleSplitPill.textContent = `nhịp ${focusItem.splitPart}/2 của ${focusItem.originMove}`;
+        dom.simpleSplitPill.textContent = `${focusItem.splitPart}/2`;
       } else {
         dom.simpleSplitPill.style.display = 'none';
       }
-      dom.simpleMoveShort.textContent =
-        (currentStep === 0 ? 'Bước 1: ' : '') + shortMoveCue(activePuzzleId, focusItem.move);
+      if (solution.mode === 'classic' && focusItem.stageTitle) {
+        dom.simpleStageTag.style.display = 'inline-block';
+        dom.simpleStageTag.textContent = focusItem.stageTitle.replace(/\s*\(.*?\)\s*/g, '');
+      } else {
+        dom.simpleStageTag.style.display = 'none';
+      }
+      dom.simpleMoveShort.textContent = shortMoveCue(activePuzzleId, focusItem.move);
     }
 
     // Build upcoming 6-move strip for Simple Mode
@@ -10732,10 +10739,10 @@ function initApp() {
   dom.btnTheme.addEventListener('click', () => {
     prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = prefs.theme;
-    dom.btnTheme.textContent = prefs.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    dom.btnTheme.textContent = prefs.theme === 'dark' ? '☀️' : '🌙';
     persistPrefs();
   });
-  dom.btnTheme.textContent = prefs.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+  dom.btnTheme.textContent = prefs.theme === 'dark' ? '☀️' : '🌙';
 
   window.addEventListener('keydown', e => {
     if (activeTab !== 'solve' || !solution) return;
@@ -10749,7 +10756,7 @@ function initApp() {
   renderPuzzleTabs();
   renderer.setPuzzle(puzzle, editorState);
   applyLock3DState();
-  setInputSubMode(inputSubMode);
+  setInputSubMode(inputSubMode, false);
   refreshSolveUI();
   refreshGuideUI();
 }

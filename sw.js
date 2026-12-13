@@ -1,5 +1,5 @@
 // Service Worker for Rubik Master Offline PWA (iOS Safari hardened)
-const CACHE_NAME = 'rubik-master-pwa-v6';
+const CACHE_NAME = 'rubik-master-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
